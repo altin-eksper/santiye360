@@ -34,7 +34,7 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
 
   <!-- ===================================================================== -->
-  <!-- 1. GİRİŞ / ROL SEÇİM EKRANI                                           -->
+  <!-- 1. GİRİŞ / ROL SEÇİM EKRANI & KVKK SÖZLEŞME ONAYI                     -->
   <!-- ===================================================================== -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
     <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl space-y-6">
@@ -69,7 +69,7 @@
         </div>
       </div>
 
-      <!-- Kullanıcı Bilgileri -->
+      <!-- Kullanıcı Bilgileri & KVKK Onayı -->
       <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
         <div>
           <label class="block text-slate-400 mb-1 font-medium">Firma / Yetkili Adı *</label>
@@ -78,7 +78,7 @@
         </div>
 
         <div>
-          <label class="block text-slate-400 mb-1 font-medium">Cep Telefonu *</label>
+          <label class="block text-slate-400 mb-1 font-medium">Cep Telefonu (WhatsApp Bildirimleri İçin) *</label>
           <input type="tel" id="login-phone" required value="0539 932 18 93"
             class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
         </div>
@@ -87,6 +87,17 @@
           <label class="block text-slate-400 mb-1 font-medium">Yönetici Şifresi (Varsayılan: 1234)</label>
           <input type="password" id="admin-pin" value="1234"
             class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
+        </div>
+
+        <!-- KVKK & Çerçeve Sözleşme Onay Kutusu -->
+        <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-xl space-y-2">
+          <label class="flex items-start gap-2.5 cursor-pointer text-[11px] text-slate-300 leading-relaxed">
+            <input type="checkbox" id="login-kvkk-check" required class="mt-0.5 rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-500">
+            <span>
+              <button type="button" onclick="openLegalModal('kvkk')" class="text-amber-400 underline font-semibold hover:text-amber-300">KVKK Aydınlatma Metni</button>'ni ve 
+              <button type="button" onclick="openLegalModal('contract')" class="text-amber-400 underline font-semibold hover:text-amber-300">İş Makinesi Kiralama & GPS Puantaj Sözleşmesi</button>'ni okudum, onaylıyorum.
+            </span>
+          </label>
         </div>
 
         <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
@@ -132,7 +143,7 @@
     <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full no-print">
 
       <!-- ================================================================= -->
-      <!-- PANEL A: MÜTEAHHİT EKRANI (81 İL & İLÇE FİLTRELİ ARAMA MOTORU)     -->
+      <!-- PANEL A: MÜTEAHHİT EKRANI                                         -->
       <!-- ================================================================= -->
       <div id="panel-contractor" class="hidden space-y-8">
         
@@ -140,7 +151,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-xl font-extrabold text-white">Türkiye Geneli İş Makinesi Arama Motoru</h2>
-              <p class="text-xs text-slate-400">İl ve ilçe seçerek şantiyenize en yakın makineleri filtreleyin.</p>
+              <p class="text-xs text-slate-400">İl ve ilçe seçerek şantiyenize en yakın müsait makineleri filtreleyin.</p>
             </div>
             <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Listeyi Yenile
@@ -186,7 +197,7 @@
         <!-- Canlı Makine Listesi -->
         <div>
           <h3 class="text-sm font-bold text-slate-300 mb-3 flex items-center gap-2">
-            <i data-lucide="grid" class="w-4 h-4 text-amber-400"></i> Müsait İş Makineleri (<span id="mach-count">0</span>)
+            <i data-lucide="grid" class="w-4 h-4 text-amber-400"></i> İş Makineleri (<span id="mach-count">0</span>)
           </h3>
           <div id="contractor-machinery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
@@ -205,7 +216,7 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- PANEL B: TEDARİKÇİ EKRANI (81 İL & İLÇE SEÇİMLİ KAYIT)            -->
+      <!-- PANEL B: TEDARİKÇİ EKRANI (FİLO YÖNETİMİ + TALEPLER)              -->
       <!-- ================================================================= -->
       <div id="panel-supplier" class="hidden space-y-8">
         
@@ -293,15 +304,30 @@
             </form>
           </div>
 
-          <!-- Gelen Talepler -->
-          <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-              <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i> Gelen Talepler & Saha Operatör GPS Sayaç Girişi
-              </h3>
-              <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline">Yenile</button>
+          <!-- Sağ Kolon: Gelen Talepler & Filo Yönetimi -->
+          <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Gelen Talepler -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i> Gelen Talepler & Saha Operatör GPS Sayaç Girişi
+                </h3>
+                <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline">Yenile</button>
+              </div>
+              <div id="supplier-bookings-list" class="space-y-4"></div>
             </div>
-            <div id="supplier-bookings-list" class="space-y-4"></div>
+
+            <!-- Filo & Müsaitlik Yönetimi -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i data-lucide="settings-2" class="w-4 h-4 text-amber-400"></i> Filo & Müsaitlik Yönetimi (Fiyat / Durum Güncelle)
+                </h3>
+              </div>
+              <div id="supplier-fleet-list" class="space-y-3"></div>
+            </div>
+
           </div>
 
         </div>
@@ -434,6 +460,21 @@
     </div>
   </div>
 
+  <!-- MODAL 3: KVKK & KİRALAMA ÇERÇEVE SÖZLEŞMESİ -->
+  <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="legal-modal-title" class="text-base font-bold text-amber-400">Yasal Bilgilendirme</h3>
+        <button onclick="closeLegalModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="legal-modal-body" class="text-xs text-slate-300 space-y-2.5 max-h-80 overflow-y-auto pr-2 leading-relaxed">
+      </div>
+      <button onclick="acceptLegalAndClose()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
+        Okudum, Onaylıyorum
+      </button>
+    </div>
+  </div>
+
   <!-- PDF YAZDIRMA ŞABLONU -->
   <div id="printable-receipt" class="hidden">
     <div style="border: 2px solid #000; padding: 24px; font-family: sans-serif; max-width: 800px; margin: 0 auto; color: #000;">
@@ -495,11 +536,67 @@
     let currentUser = { role: 'contractor', name: '', phone: '' };
     let allMachines = [];
     let allBookings = [];
+    let localAvailabilityMap = JSON.parse(localStorage.getItem('santiye360_avail') || '{}');
     let selectedMachineToBook = null;
     let activeMeterContext = { bookingId: null, mode: 'start', startMeter: 0, rate: 0, minHours: 4, gps: null };
 
     // =========================================================================
-    // CANLI GPS UYDU KONUM YAKALAMA & GOOGLE HARİTA LİNKİ YARDIMCILARI
+    // WHATSAPP BİLDİRİM KÖPRÜSÜ (wa.me OTOMATİK MESAJ OLUŞTURUCU)
+    // =========================================================================
+    function formatTrPhoneForWa(rawPhone) {
+      if (!rawPhone) return '';
+      let digits = rawPhone.replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '9' + digits;
+      else if (!digits.startsWith('90') && digits.length === 10) digits = '90' + digits;
+      return digits;
+    }
+
+    function openWhatsAppMessage(phone, messageText) {
+      const cleanPhone = formatTrPhoneForWa(phone);
+      const url = cleanPhone 
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageText)}`
+        : `https://wa.me/?text=${encodeURIComponent(messageText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // KVKK & KİRALAMA ÇERÇEVE SÖZLEŞMESİ MODALI
+    // =========================================================================
+    function openLegalModal(type) {
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+
+      if (type === 'kvkk') {
+        titleEl.innerText = "6698 Sayılı KVKK Aydınlatma Metni";
+        bodyEl.innerHTML = `
+          <p><strong>1. Veri Sorumlusu:</strong> Şantiye360 İş Makinesi Kiralama ve Puantaj Platformu olarak kişisel verilerinizin güvenliğine önem veriyoruz.</p>
+          <p><strong>2. İşlenen Veriler:</strong> Yetkili adı/soyadı, firma ünvanı, cep telefonu numarası, şantiye adres bilgileri, makine horometre görselleri ve iş başlangıç/bitiş anındaki anlık GPS koordinatları.</p>
+          <p><strong>3. İşleme Amacı:</strong> Müteahhit ve makine tedarikçisi arasında dijital puantaj mutabakatı sağlamak, sahada gerçek çalışma süresini doğrulamak ve taraflar arası iletişimi kurmaktır.</p>
+          <p><strong>4. Veri Paylaşımı:</strong> İletişim ve konum verileri yalnızca ilgili iş emrinin tarafları (müteahhit ve makine tedarikçisi) ile paylaşılır, üçüncü taraflara ticari amaçla aktarılmaz.</p>
+        `;
+      } else {
+        titleEl.innerText = "İş Makinesi Kiralama & GPS Puantaj Sözleşmesi";
+        bodyEl.innerHTML = `
+          <p><strong>1. Taraflar ve Konu:</strong> İşbu çerçeve sözleşme, Şantiye360 platformu üzerinden makine talep eden Müteahhit ile makine/operatör sağlayan Tedarikçi arasındaki çalışma ve puantaj esaslarını düzenler.</p>
+          <p><strong>2. Horometre ve GPS Kanıtı:</strong> Operatör, şantiyeye varışta ve iş bitiminde makine göstergesinin fotoğrafını canlı uydu (GPS) konumu ile birlikte sisteme yüklemekle yükümlüdür.</p>
+          <p><strong>3. Minimum Çalışma ve Hakediş:</strong> Çalışma süresi minimum kiralama saatinin altında kalsa dahi sistem minimum saat üzerinden hesaplama yapar. Müteahhit onayından sonra resmi PDF puantaj fişi kesilir.</p>
+          <p><strong>4. Platform Komisyonu:</strong> Gerçekleşen ve onaylanan hakediş tutarı üzerinden %10 platform hizmet bedeli uygulanır.</p>
+        `;
+      }
+      document.getElementById('modal-legal').classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('modal-legal').classList.add('hidden');
+    }
+
+    function acceptLegalAndClose() {
+      document.getElementById('login-kvkk-check').checked = true;
+      closeLegalModal();
+    }
+
+    // =========================================================================
+    // CANLI GPS UYDU KONUM YAKALAMA (KADEMELİ YEDEKLİ)
     // =========================================================================
     function captureLiveGPS() {
       const dot = document.getElementById('gps-pulse-dot');
@@ -543,14 +640,12 @@
         activeMeterContext.gps = "Konum İzni Yok";
       };
 
-      // 1. Önce yüksek hassasiyetli (GPS) konum dene (5 sn sınır)
       navigator.geolocation.getCurrentPosition(
         onSuccess,
         (err) => {
           if (err.code === 1) {
-            onFinalError(err); // Kullanıcı izni reddettiyse bekleme
+            onFinalError(err);
           } else {
-            // Zaman aşımı veya uydu bulunamazsa standart ağ/Wi-Fi konumuna geç
             navigator.geolocation.getCurrentPosition(
               onSuccess,
               onFinalError,
@@ -667,6 +762,11 @@
 
     function handleLogin(e) {
       e.preventDefault();
+      if (!document.getElementById('login-kvkk-check').checked) {
+        alert("Devam etmek için KVKK Aydınlatma Metni ve Çerçeve Sözleşmeyi onaylamalısınız.");
+        return;
+      }
+
       if (currentUser.role === 'admin') {
         if (document.getElementById('admin-pin').value !== '1234') {
           alert("Yönetici şifresi hatalı! (Varsayılan: 1234)");
@@ -702,6 +802,12 @@
     // =========================================================================
     // 2. CANLI VERİ ÇEKME
     // =========================================================================
+    function isMachineAvailable(m) {
+      if (typeof m.is_available === 'boolean') return m.is_available;
+      if (typeof localAvailabilityMap[m.id] === 'boolean') return localAvailabilityMap[m.id];
+      return true;
+    }
+
     async function loadAllData() {
       const { data: machData } = await db.from('site_machineries').select('*').order('created_at', { ascending: false });
       allMachines = machData || [];
@@ -714,6 +820,7 @@
         renderContractorBookings();
       } else if (currentUser.role === 'supplier') {
         renderSupplierDashboard();
+        renderSupplierFleet();
       } else if (currentUser.role === 'admin') {
         renderAdminDashboard();
       }
@@ -740,19 +847,29 @@
       document.getElementById('mach-count').innerText = filtered.length;
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-xs bg-slate-900 rounded-2xl border border-slate-800">Seçtiğiniz il/ilçede müsait makine bulunamadı.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-xs bg-slate-900 rounded-2xl border border-slate-800">Seçtiğiniz il/ilçede kayıtlı makine bulunamadı.</div>`;
         return;
       }
 
       filtered.forEach(m => {
         const img = m.image_url || 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=600&q=80';
         const cityText = m.city || 'Antalya';
+        const available = isMachineAvailable(m);
+
+        const statusBadge = available
+          ? `<span class="absolute top-3 left-3 bg-emerald-500 text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Müsait</span>`
+          : `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Şantiyede / Kirada</span>`;
+
+        const actionBtn = available
+          ? `<button onclick='openBookModal(${JSON.stringify(m)})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
+          : `<button disabled class="bg-slate-800 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl cursor-not-allowed">Şu An Meşgul</button>`;
+
         grid.innerHTML += `
-          <div class="bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
+          <div class="bg-slate-900 border ${available ? 'border-slate-800 hover:border-amber-500/50' : 'border-slate-800/50 opacity-75'} rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
             <div>
               <div class="h-44 bg-slate-800 relative">
-                <img src="${img}" class="w-full h-full object-cover">
-                <span class="absolute top-3 left-3 bg-emerald-500 text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Müsait</span>
+                <img src="${img}" class="w-full h-full object-cover ${available ? '' : 'grayscale'}">
+                ${statusBadge}
                 <span class="absolute top-3 right-3 bg-slate-950/80 text-slate-200 text-[11px] px-2 py-0.5 rounded-md border border-slate-700">${cityText} / ${m.district}</span>
               </div>
               <div class="p-4 space-y-2">
@@ -771,9 +888,7 @@
                 <span class="text-[10px] text-slate-400 block">SAATLİK</span>
                 <span class="text-lg font-black text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺</span>
               </div>
-              <button onclick='openBookModal(${JSON.stringify(m)})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">
-                Şantiyeye Çağır
-              </button>
+              ${actionBtn}
             </div>
           </div>
         `;
@@ -820,8 +935,12 @@
       if (error) {
         alert("Hata: " + error.message);
       } else {
-        alert("Talep oluşturuldu!");
         loadAllData();
+        const sendWa = confirm("Talep başarıyla oluşturuldu! Tedarikçiye şimdi WhatsApp'tan hızlı bildirim göndermek ister misiniz?");
+        if (sendWa) {
+          const msg = `Merhaba ${selectedMachineToBook.supplier_name}, Şantiye360 üzerinden *${selectedMachineToBook.title}* makineniz için kiralama talebi açtık.\n📍 Şantiye: ${address}\n🏗️ Müteahhit: ${currentUser.name} (${currentUser.phone})\nPanelden onaylayabilirsiniz.`;
+          openWhatsAppMessage(selectedMachineToBook.supplier_phone, msg);
+        }
       }
     }
 
@@ -879,22 +998,34 @@
           `;
         }
 
+        const waReminderText = `Merhaba ${b.supplier_name}, ${b.site_address} şantiyemizdeki *${b.machine_title}* iş emri hakkında bilgi almak istiyoruz.`;
+        const waBtn = `
+          <button onclick='openWhatsAppMessage("${b.supplier_phone || ''}", ${JSON.stringify(waReminderText)})' 
+            class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-semibold text-xs flex items-center gap-1.5 transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp'tan Yaz
+          </button>
+        `;
+
         let actionBtns = '';
         if (b.status === 'completed') {
           actionBtns = `
-            <div class="flex items-center gap-2 mt-3">
-              <button onclick="contractorApproveBooking('${b.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-xs">Sayacı & Konumu Onayla</button>
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <button onclick="contractorApproveBooking('${b.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs">Sayacı & Konumu Onayla</button>
               <button onclick="contractorDisputeBooking('${b.id}')" class="px-4 bg-rose-500/20 text-rose-400 border border-rose-500/30 font-semibold py-2 rounded-xl text-xs">İtiraz Et</button>
+              ${waBtn}
             </div>
           `;
         } else if (b.status === 'approved') {
           actionBtns = `
-            <div class="mt-3">
+            <div class="flex flex-wrap items-center gap-2 mt-3">
               <button onclick='printBookingPdf(${JSON.stringify(b)})' class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
                 <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi Puantaj Fişi Yazdır / PDF İndir
               </button>
+              ${waBtn}
             </div>
           `;
+        } else {
+          actionBtns = `<div class="mt-3">${waBtn}</div>`;
         }
 
         container.innerHTML += `
@@ -915,8 +1046,12 @@
 
     async function contractorApproveBooking(id) {
       await db.from('site_bookings').update({ status: 'approved' }).eq('id', id);
-      alert("Sayaç ve GPS konumu onaylandı!");
+      const b = allBookings.find(item => item.id === id);
       loadAllData();
+      if (b && confirm("Sayaç ve GPS konumu onaylandı! Tedarikçiye WhatsApp'tan onay bildirimi göndermek ister misiniz?")) {
+        const msg = `Merhaba ${b.supplier_name}, ${b.site_address} şantiyesindeki *${b.machine_title}* puantajı (${b.billed_hours} saat / ${Number(b.total_amount).toLocaleString('tr-TR')} ₺) tarafımızca onaylanmıştır. Elinize sağlık.`;
+        openWhatsAppMessage(b.supplier_phone, msg);
+      }
     }
 
     async function contractorDisputeBooking(id) {
@@ -943,7 +1078,7 @@
     }
 
     // =========================================================================
-    // 4. TEDARİKÇİ & OPERATÖR FONKSİYONLARI
+    // 4. TEDARİKÇİ & OPERATÖR FONKSİYONLARI + FİLO YÖNETİMİ
     // =========================================================================
     async function handleSupplierAddMachine(e) {
       e.preventDefault();
@@ -992,6 +1127,80 @@
       }
     }
 
+    function renderSupplierFleet() {
+      const fleetContainer = document.getElementById('supplier-fleet-list');
+      fleetContainer.innerHTML = '';
+
+      if (allMachines.length === 0) {
+        fleetContainer.innerHTML = `<p class="text-xs text-slate-500">Filonuzda henüz kayıtlı makine bulunmuyor. Sol formdan ekleyebilirsiniz.</p>`;
+        return;
+      }
+
+      allMachines.forEach(m => {
+        const available = isMachineAvailable(m);
+        const cityText = m.city || 'Antalya';
+        fleetContainer.innerHTML += `
+          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <img src="${m.image_url || 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=200&q=80'}" class="w-12 h-12 rounded-lg object-cover border border-slate-800">
+              <div>
+                <div class="font-bold text-white flex items-center gap-2">
+                  <span>${m.title}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${available ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">
+                    ${available ? 'MÜSAİT' : 'MEŞGUL / KİRADA'}
+                  </span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${cityText} / ${m.district} • Saatlik: <strong class="text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺</strong></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="toggleMachineAvailability('${m.id}', ${!available})" 
+                class="px-3 py-1.5 rounded-lg font-semibold border transition ${available ? 'bg-rose-500/10 text-rose-400 border-rose-500/30 hover:bg-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'}">
+                ${available ? 'Meşgul Yap' : 'Müsait Yap'}
+              </button>
+              <button onclick="updateMachineRate('${m.id}', ${m.hourly_rate})" 
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold">
+                Fiyat Güncelle
+              </button>
+              <button onclick="deleteMachine('${m.id}')" title="Makineyi Sil"
+                class="p-1.5 rounded-lg bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-800">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      lucide.createIcons();
+    }
+
+    async function toggleMachineAvailability(id, nextState) {
+      localAvailabilityMap[id] = nextState;
+      localStorage.setItem('santiye360_avail', JSON.stringify(localAvailabilityMap));
+      
+      // Veritabanında is_available kolonu varsa orayı da güncelle
+      await db.from('site_machineries').update({ is_available: nextState }).eq('id', id);
+      loadAllData();
+    }
+
+    async function updateMachineRate(id, currentRate) {
+      const newRateStr = prompt("Yeni saatlik ücreti giriniz (₺):", currentRate);
+      if (!newRateStr) return;
+      const newRate = parseFloat(newRateStr);
+      if (isNaN(newRate) || newRate <= 0) return alert("Geçerli bir rakam giriniz.");
+
+      const { error } = await db.from('site_machineries').update({ hourly_rate: newRate }).eq('id', id);
+      if (error) alert("Hata: " + error.message);
+      else loadAllData();
+    }
+
+    async function deleteMachine(id) {
+      if (!confirm("Bu makineyi filodan tamamen silmek istediğinize emin misiniz?")) return;
+      const { error } = await db.from('site_machineries').delete().eq('id', id);
+      if (error) alert("Hata: " + error.message);
+      else loadAllData();
+    }
+
     function renderSupplierDashboard() {
       document.getElementById('sup-stat-machines').innerText = allMachines.length;
       const activeCount = allBookings.filter(b => ['pending', 'accepted', 'started'].includes(b.status)).length;
@@ -1011,15 +1220,41 @@
       }
 
       allBookings.forEach(b => {
+        let waNotifyBtn = '';
+        if (b.status === 'accepted') {
+          const msg = `Merhaba ${b.contractor_name}, Şantiye360 üzerinden talep ettiğiniz *${b.machine_title}* makinemiz onaylandı ve ${b.site_address} şantiyenize doğru yola çıkıyor.`;
+          waNotifyBtn = `<button onclick='openWhatsAppMessage("${b.contractor_phone}", ${JSON.stringify(msg)})' class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-semibold text-xs flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Müteahhite WhatsApp Bilgi Ver</button>`;
+        } else if (b.status === 'started') {
+          const mapLink = b.start_gps && b.start_gps.includes(',') ? `\n📍 Canlı Konum: https://www.google.com/maps?q=${b.start_gps}` : '';
+          const msg = `Merhaba ${b.contractor_name}, *${b.machine_title}* makinemiz ${b.site_address} şantiyesinde iş başı yapmıştır.\n⏱️ Başlangıç Sayacı: ${b.start_meter} h${mapLink}`;
+          waNotifyBtn = `<button onclick='openWhatsAppMessage("${b.contractor_phone}", ${JSON.stringify(msg)})' class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-semibold text-xs flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> İş Başı Kanıtını WhatsApp'tan At</button>`;
+        } else if (b.status === 'completed') {
+          const mapLink = b.end_gps && b.end_gps.includes(',') ? `\n📍 Bitiş Konumu: https://www.google.com/maps?q=${b.end_gps}` : '';
+          const msg = `Merhaba ${b.contractor_name}, *${b.machine_title}* şantiye çalışması tamamlanmıştır.\n⏱️ Başlangıç: ${b.start_meter} h | Bitiş: ${b.end_meter} h\n💰 Toplam Hakediş: ${Number(b.total_amount).toLocaleString('tr-TR')} ₺ (${b.billed_hours} Saat)${mapLink}\nŞantiye360 panelinden onaylayabilirsiniz.`;
+          waNotifyBtn = `<button onclick='openWhatsAppMessage("${b.contractor_phone}", ${JSON.stringify(msg)})' class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-semibold text-xs flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Hakediş & GPS Raporunu WhatsApp'tan At</button>`;
+        }
+
         let actionArea = '';
         if (b.status === 'pending') {
           actionArea = `<button onclick="supplierAcceptJob('${b.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs">Talebi Kabul Et & Operatör Ata</button>`;
         } else if (b.status === 'accepted') {
-          actionArea = `<button onclick='openMeterModal("${b.id}", "start", 0, ${b.hourly_rate}, ${b.min_hours})' class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 1. Şantiyeye Vardım: Sabah GPS & Sayacı Gir</button>`;
+          actionArea = `
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick='openMeterModal("${b.id}", "start", 0, ${b.hourly_rate}, ${b.min_hours})' class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 1. Şantiyeye Vardım: Sabah GPS & Sayacı Gir</button>
+              ${waNotifyBtn}
+            </div>`;
         } else if (b.status === 'started') {
-          actionArea = `<button onclick='openMeterModal("${b.id}", "end", ${b.start_meter}, ${b.hourly_rate}, ${b.min_hours})' class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 2. İş Bitti: Akşam GPS & Sayacı Gir</button>`;
+          actionArea = `
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick='openMeterModal("${b.id}", "end", ${b.start_meter}, ${b.hourly_rate}, ${b.min_hours})' class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 2. İş Bitti: Akşam GPS & Sayacı Gir</button>
+              ${waNotifyBtn}
+            </div>`;
         } else if (b.status === 'completed') {
-          actionArea = `<span class="text-xs text-amber-400 font-semibold">Müteahhit Sayaç & GPS Onayı Bekleniyor...</span>`;
+          actionArea = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-amber-400 font-semibold">Müteahhit Sayaç & GPS Onayı Bekleniyor...</span>
+              ${waNotifyBtn}
+            </div>`;
         } else if (b.status === 'approved') {
           actionArea = `<span class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Net Kazancınız: ${Number(b.supplier_payout).toLocaleString('tr-TR')} ₺</span>`;
         }
@@ -1048,7 +1283,12 @@
 
     async function supplierAcceptJob(id) {
       await db.from('site_bookings').update({ status: 'accepted' }).eq('id', id);
+      const b = allBookings.find(item => item.id === id);
       loadAllData();
+      if (b && confirm("Talep kabul edildi! Müteahhite WhatsApp'tan yola çıkış bilgisi göndermek ister misiniz?")) {
+        const msg = `Merhaba ${b.contractor_name}, Şantiye360 üzerinden talep ettiğiniz *${b.machine_title}* makinemiz onaylandı ve ${b.site_address} şantiyenize sevk ediliyor.`;
+        openWhatsAppMessage(b.contractor_phone, msg);
+      }
     }
 
     function openMeterModal(bookingId, mode, startMeter, rate, minHours) {
@@ -1065,8 +1305,6 @@
         document.getElementById('mtr-modal-title').innerText = `Bitiş Sayacı & GPS (Başlangıç: ${startMeter} h)`;
       }
       document.getElementById('modal-meter').classList.remove('hidden');
-      
-      // Modal açılır açılmaz uyduya bağlan
       captureLiveGPS();
     }
 
@@ -1103,6 +1341,7 @@
       }
 
       const recordedGps = activeMeterContext.gps || "Konum İzni Yok";
+      const bookingObj = allBookings.find(item => item.id === activeMeterContext.bookingId);
 
       if (activeMeterContext.mode === 'start') {
         await db.from('site_bookings').update({
@@ -1112,6 +1351,16 @@
           start_time: new Date().toISOString(),
           start_gps: recordedGps
         }).eq('id', activeMeterContext.bookingId);
+
+        btn.innerText = "Sayaç ve Canlı GPS Kanıtını Kaydet";
+        closeMeterModal();
+        loadAllData();
+
+        if (bookingObj && confirm("Sabah sayacı ve GPS konumu kaydedildi! Müteahhite WhatsApp'tan iş başı bilgisi göndermek ister misiniz?")) {
+          const mapLink = recordedGps.includes(',') ? `\n📍 Canlı Şantiye Konumu: https://www.google.com/maps?q=${recordedGps}` : '';
+          const msg = `Merhaba ${bookingObj.contractor_name}, *${bookingObj.machine_title}* makinemiz ${bookingObj.site_address} şantiyesinde iş başı yapmıştır.\n⏱️ Başlangıç Sayacı: ${meterVal} h${mapLink}`;
+          openWhatsAppMessage(bookingObj.contractor_phone, msg);
+        }
       } else {
         const worked = parseFloat((meterVal - activeMeterContext.startMeter).toFixed(2));
         const billed = Math.max(worked, activeMeterContext.minHours);
@@ -1131,11 +1380,17 @@
           platform_commission: commission,
           supplier_payout: payout
         }).eq('id', activeMeterContext.bookingId);
-      }
 
-      btn.innerText = "Sayaç ve Canlı GPS Kanıtını Kaydet";
-      closeMeterModal();
-      loadAllData();
+        btn.innerText = "Sayaç ve Canlı GPS Kanıtını Kaydet";
+        closeMeterModal();
+        loadAllData();
+
+        if (bookingObj && confirm("Akşam sayacı ve hakediş kaydedildi! Müteahhite WhatsApp'tan onay linki göndermek ister misiniz?")) {
+          const mapLink = recordedGps.includes(',') ? `\n📍 Bitiş GPS Konumu: https://www.google.com/maps?q=${recordedGps}` : '';
+          const msg = `Merhaba ${bookingObj.contractor_name}, *${bookingObj.machine_title}* çalışması tamamlanmıştır.\n⏱️ Başlangıç: ${activeMeterContext.startMeter} h | Bitiş: ${meterVal} h\n💰 Toplam Hakediş: ${Number(total).toLocaleString('tr-TR')} ₺ (${billed} Saat)${mapLink}\nŞantiye360 panelinden onaylayabilirsiniz.`;
+          openWhatsAppMessage(bookingObj.contractor_phone, msg);
+        }
+      }
     }
 
     // =========================================================================
@@ -1175,4 +1430,4 @@
     }
   </script>
 </body>
-</html> 
+</html>
