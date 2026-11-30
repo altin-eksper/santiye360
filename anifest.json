@@ -1,0 +1,24 @@
+{
+  "name": "Şantiye360 | İş Makinesi & Puantaj Platformu",
+  "short_name": "Şantiye360",
+  "description": "81 İl ve Tüm İlçelerde Canlı GPS Doğrulamalı İş Makinesi Kiralama ve Puantaj Sistemi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#f59e0b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2942/2942813.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2942/2942813.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
