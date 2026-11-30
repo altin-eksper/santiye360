@@ -28,78 +28,125 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
 
-  <!-- 1. GİRİŞ / ROL SEÇİM EKRANI & KVKK SÖZLEŞME ONAYI -->
+  <!-- ===================================================================== -->
+  <!-- 1. KALICI ÜYELİK & ŞİFRELİ GİRİŞ EKRANI                              -->
+  <!-- ===================================================================== -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
-    <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl space-y-6">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl space-y-5">
       
-      <div class="text-center space-y-2">
+      <div class="text-center space-y-1.5">
         <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/20">
           <i data-lucide="hard-hat" class="w-7 h-7"></i>
         </div>
         <h1 class="text-2xl font-black tracking-tight text-white">ŞANTİYE<span class="text-amber-500">360</span></h1>
-        <p class="text-xs text-slate-400">81 İl & Tüm İlçelerde GPS Doğrulamalı İş Makinesi Platformu</p>
+        <p class="text-xs text-slate-400">81 İl & Tüm İlçelerde GPS Doğrulamalı B2B Kiralama Ağı</p>
       </div>
 
-      <div class="space-y-2">
-        <label class="block text-xs font-semibold text-slate-400">Giriş Yapacağınız Rolü Seçin:</label>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="selectLoginRole('contractor')" id="role-btn-contractor" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center transition">
-            <i data-lucide="building-2" class="w-5 h-5 mx-auto text-amber-400 mb-1"></i>
-            <div class="text-xs font-bold text-white">Müteahhit</div>
-            <div class="text-[9px] text-slate-400">Makine Kirala</div>
-          </button>
-          <button type="button" onclick="selectLoginRole('supplier')" id="role-btn-supplier" class="p-3 rounded-xl border border-slate-800 bg-slate-950 text-center hover:border-slate-700 transition">
-            <i data-lucide="truck" class="w-5 h-5 mx-auto text-slate-400 mb-1"></i>
-            <div class="text-xs font-bold text-slate-300">Makine Sahibi</div>
-            <div class="text-[9px] text-slate-500">Filo & Operatör</div>
-          </button>
-          <button type="button" onclick="selectLoginRole('admin')" id="role-btn-admin" class="p-3 rounded-xl border border-slate-800 bg-slate-950 text-center hover:border-slate-700 transition">
-            <i data-lucide="shield" class="w-5 h-5 mx-auto text-slate-400 mb-1"></i>
-            <div class="text-xs font-bold text-slate-300">Yönetici</div>
-            <div class="text-[9px] text-slate-500">Platform Kasa</div>
-          </button>
-        </div>
+      <!-- Giriş Yap / Yeni Kayıt Sekmeleri -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-bold">
+        <button type="button" onclick="switchAuthTab('login')" id="tab-auth-login" class="py-2 rounded-lg bg-amber-500 text-slate-950 transition">
+          Giriş Yap
+        </button>
+        <button type="button" onclick="switchAuthTab('register')" id="tab-auth-register" class="py-2 rounded-lg text-slate-400 hover:text-white transition">
+          Yeni Firma Kaydı
+        </button>
       </div>
 
-      <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
+      <!-- FORM A: GİRİŞ YAP -->
+      <form id="form-login" onsubmit="handleAccountLogin(event)" class="space-y-4 text-xs">
         <div>
-          <label class="block text-slate-400 mb-1 font-medium">Firma / Yetkili Adı *</label>
-          <input type="text" id="login-name" required value="Adalı Yapı & İnşaat"
+          <label class="block text-slate-400 mb-1 font-medium">Kurumsal E-Posta *</label>
+          <input type="email" id="login-email" required placeholder="ornek@firma.com"
             class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-500 focus:outline-none">
         </div>
 
         <div>
-          <label class="block text-slate-400 mb-1 font-medium">Cep Telefonu *</label>
-          <input type="tel" id="login-phone" required value="0539 932 18 93"
+          <label class="block text-slate-400 mb-1 font-medium">Şifre *</label>
+          <input type="password" id="login-password" required placeholder="••••••••"
             class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
         </div>
 
-        <div id="admin-pin-group" class="hidden">
-          <label class="block text-slate-400 mb-1 font-medium">Yönetici Şifresi (Varsayılan: 1234)</label>
-          <input type="password" id="admin-pin" value="1234"
-            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
+        <button type="submit" id="btn-login-submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+          <span>Hesaba Giriş Yap</span>
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+        </button>
+
+        <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-2.5 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Yönetici Hızlı Giriş:</span>
+          <button type="button" onclick="fillAdminDemo()" class="text-amber-400 hover:underline font-mono">admin@santiye360.com</button>
+        </div>
+      </form>
+
+      <!-- FORM B: YENİ KAYIT -->
+      <form id="form-register" onsubmit="handleAccountRegister(event)" class="hidden space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1 font-medium">Hesap Türü Seçin *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectRegisterRole('contractor')" id="reg-role-contractor" class="p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center">
+              <div class="font-bold text-white">Müteahhit Firma</div>
+              <div class="text-[10px] text-slate-400">Makine Kiralayan</div>
+            </button>
+            <button type="button" onclick="selectRegisterRole('supplier')" id="reg-role-supplier" class="p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-center">
+              <div class="font-bold text-slate-300">Makine Sahibi</div>
+              <div class="text-[10px] text-slate-500">Filo / Operatör</div>
+            </button>
+          </div>
         </div>
 
-        <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-xl space-y-2">
-          <label class="flex items-start gap-2.5 cursor-pointer text-[11px] text-slate-300 leading-relaxed">
-            <input type="checkbox" id="login-kvkk-check" required class="mt-0.5 rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-500">
+        <div>
+          <label class="block text-slate-400 mb-1 font-medium">Firma / Yetkili Adı *</label>
+          <input type="text" id="reg-company" required placeholder="Örn: Adalı Yapı & İnşaat A.Ş."
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:border-amber-500 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1 font-medium">Cep Telefonu *</label>
+            <input type="tel" id="reg-phone" required placeholder="05XX XXX XX XX"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1 font-medium">Vergi Dairesi / No</label>
+            <input type="text" id="reg-tax" placeholder="Antalya / 1234567890"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1 font-medium">E-Posta *</label>
+            <input type="email" id="reg-email" required placeholder="firma@mail.com"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1 font-medium">Şifre Belirleyin *</label>
+            <input type="password" id="reg-password" required minlength="4" placeholder="En az 4 karakter"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 p-2.5 rounded-xl">
+          <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-300 leading-relaxed">
+            <input type="checkbox" id="reg-kvkk-check" required class="mt-0.5 rounded bg-slate-900 border-slate-700 text-amber-500">
             <span>
-              <button type="button" onclick="openLegalModal('kvkk')" class="text-amber-400 underline font-semibold hover:text-amber-300">KVKK Aydınlatma Metni</button>'ni ve 
-              <button type="button" onclick="openLegalModal('contract')" class="text-amber-400 underline font-semibold hover:text-amber-300">İş Makinesi Kiralama & GPS Puantaj Sözleşmesi</button>'ni okudum, onaylıyorum.
+              <button type="button" onclick="openLegalModal('kvkk')" class="text-amber-400 underline font-semibold">KVKK Aydınlatma Metni</button>'ni ve 
+              <button type="button" onclick="openLegalModal('contract')" class="text-amber-400 underline font-semibold">Kiralama & GPS Puantaj Sözleşmesi</button>'ni onaylıyorum.
             </span>
           </label>
         </div>
 
-        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
-          <span>Sisteme Giriş Yap</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <button type="submit" id="btn-register-submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+          <span>Kurumsal Hesabı Oluştur</span>
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
         </button>
       </form>
 
     </div>
   </div>
 
-  <!-- 2. ANA UYGULAMA ÇERÇEVESİ -->
+  <!-- ===================================================================== -->
+  <!-- 2. ANA UYGULAMA ÇERÇEVESİ                                             -->
+  <!-- ===================================================================== -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
     
     <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 no-print">
@@ -117,11 +164,11 @@
         <div class="flex items-center gap-4">
           <div class="text-right hidden sm:block">
             <div id="header-user-name" class="text-xs font-bold text-slate-200">-</div>
-            <div id="header-user-phone" class="text-[10px] text-slate-400 font-mono">-</div>
+            <div id="header-user-email" class="text-[10px] text-slate-400 font-mono">-</div>
           </div>
           <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span>Rol Değiştir / Çıkış</span>
+            <span>Çıkış Yap</span>
           </button>
         </div>
       </div>
@@ -136,7 +183,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-xl font-extrabold text-white">Türkiye Geneli İş Makinesi Arama Motoru</h2>
-              <p class="text-xs text-slate-400">İl ve ilçe seçerek şantiyenize en yakın müsait makineleri filtreleyin.</p>
+              <p class="text-xs text-slate-400">Tüm fiyatlar KDV hariç saatlik birim ücretlerdir; hakedişte %20 KDV otomatik hesaplanır.</p>
             </div>
             <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Listeyi Yenile
@@ -190,7 +237,7 @@
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <h3 class="text-base font-bold text-white flex items-center gap-2">
               <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-400"></i>
-              Şantiye İş Emirlerim, Canlı Mesajlar & Sayaç Onayları
+              Şantiye İş Emirlerim, Canlı Sohbet & KDV Hakediş Onayları
             </h3>
           </div>
           <div id="contractor-bookings-list" class="space-y-4"></div>
@@ -203,15 +250,15 @@
         
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Kayıtlı Makine Sayım</span>
+            <span class="text-xs text-slate-400">Filomdaki Makine Sayısı</span>
             <div id="sup-stat-machines" class="text-2xl font-black text-white font-mono mt-1">0</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Aktif Şantiye Görevleri</span>
+            <span class="text-xs text-slate-400">Aktif Şantiye Görevlerim</span>
             <div id="sup-stat-active" class="text-2xl font-black text-amber-400 font-mono mt-1">0</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Onaylanan Net Hakediş (%90)</span>
+            <span class="text-xs text-slate-400">Onaylanan Net Hakediş (%90 Matrah)</span>
             <div id="sup-stat-earnings" class="text-2xl font-black text-emerald-400 font-mono mt-1">0 ₺</div>
           </div>
         </div>
@@ -256,7 +303,7 @@
 
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-slate-400 mb-1">Saatlik Ücret (₺) *</label>
+                  <label class="block text-slate-400 mb-1">Saatlik Ücret (₺ + KDV) *</label>
                   <input type="number" id="sup-mach-rate" required placeholder="2500"
                     class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
                 </div>
@@ -289,7 +336,7 @@
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
               <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                 <h3 class="text-base font-bold text-white flex items-center gap-2">
-                  <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i> Gelen Talepler, Canlı Mesajlar & GPS Sayaç Girişi
+                  <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i> Gelen Talepler, Canlı Sohbet & GPS Sayaç Girişi
                 </h3>
                 <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline">Yenile</button>
               </div>
@@ -312,27 +359,32 @@
 
       <!-- PANEL C: YÖNETİCİ KOKPİTİ -->
       <div id="panel-admin" class="hidden space-y-6">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold text-white">Platform Yönetici Kokpiti (Canlı Veri)</h2>
-            <p class="text-xs text-slate-400">Türkiye geneli şantiye kiralamaları, yazışma kayıtları ve net komisyon kazancınız.</p>
+            <p class="text-xs text-slate-400">Tüm Türkiye şantiye kiralamaları, %20 KDV dökümü ve net komisyon kazancınız.</p>
           </div>
-          <button onclick="loadAllData()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Verileri Güncelle
-          </button>
+          <div class="flex items-center gap-2">
+            <span id="uptime-status-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-mono">
+              ● DB Uptime Koruması Aktif
+            </span>
+            <button onclick="loadAllData()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Güncelle
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Sistemdeki Toplam Makine</span>
+            <span class="text-xs text-slate-400">Kayıtlı Makine / Üye</span>
             <div id="adm-total-machines" class="text-2xl font-black text-white font-mono mt-1">0</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Toplam İş Hacmi (Ciro)</span>
+            <span class="text-xs text-slate-400">Toplam Ciro (KDV Dahil)</span>
             <div id="adm-total-volume" class="text-2xl font-black text-amber-400 font-mono mt-1">0 ₺</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Platform Net Komisyonu (%10)</span>
+            <span class="text-xs text-slate-400">Net Komisyon (%10 + KDV)</span>
             <div id="adm-total-commission" class="text-2xl font-black text-emerald-400 font-mono mt-1">0 ₺</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
@@ -342,7 +394,7 @@
         </div>
 
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-          <div class="p-4 border-b border-slate-800 font-bold text-sm text-white">Tüm Şantiye Hareketleri, GPS & Mesaj Kayıtları</div>
+          <div class="p-4 border-b border-slate-800 font-bold text-sm text-white">Tüm Şantiye Hareketleri, KDV Fatura Özeti & Sohbet Kayıtları</div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
@@ -350,8 +402,8 @@
                   <th class="p-3.5">Makine</th>
                   <th class="p-3.5">Müteahhit / Şantiye</th>
                   <th class="p-3.5">Sayaç & Canlı GPS</th>
-                  <th class="p-3.5">Net Süre</th>
-                  <th class="p-3.5">Toplam Tutar</th>
+                  <th class="p-3.5">Matrah + %20 KDV</th>
+                  <th class="p-3.5">Genel Toplam</th>
                   <th class="p-3.5">Komisyon (%10)</th>
                   <th class="p-3.5">Durum & Sohbet</th>
                 </tr>
@@ -374,7 +426,7 @@
       </div>
       <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
         <div class="font-bold text-amber-400 text-sm" id="bk-mach-title">-</div>
-        <div class="text-slate-400">Konum: <strong class="text-white" id="bk-mach-loc">-</strong> | Saatlik: <strong class="text-white font-mono" id="bk-mach-rate">-</strong></div>
+        <div class="text-slate-400">Konum: <strong class="text-white" id="bk-mach-loc">-</strong> | Saatlik: <strong class="text-white font-mono" id="bk-mach-rate">-</strong> (+ %20 KDV)</div>
       </div>
       <div class="text-xs">
         <label class="block text-slate-400 mb-1">Şantiye Açık Adresi *</label>
@@ -441,8 +493,7 @@
         <h3 id="legal-modal-title" class="text-base font-bold text-amber-400">Yasal Bilgilendirme</h3>
         <button onclick="closeLegalModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="legal-modal-body" class="text-xs text-slate-300 space-y-2.5 max-h-80 overflow-y-auto pr-2 leading-relaxed">
-      </div>
+      <div id="legal-modal-body" class="text-xs text-slate-300 space-y-2.5 max-h-80 overflow-y-auto pr-2 leading-relaxed"></div>
       <button onclick="acceptLegalAndClose()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
         Okudum, Onaylıyorum
       </button>
@@ -464,7 +515,6 @@
         <button onclick="closeChatModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Güvenlik Bilgi Şeridi -->
       <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 my-2.5 text-[11px] text-amber-300 flex items-center justify-between gap-2">
         <span>🛡️ Tüm yazışmalar puantaj mutabakatı için kayıt altındadır.</span>
         <button type="button" onclick="sendWhatsAppPingForChat()" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] flex items-center gap-1">
@@ -472,12 +522,10 @@
         </button>
       </div>
 
-      <!-- Mesaj Geçmişi -->
       <div id="chat-messages-box" class="flex-1 overflow-y-auto space-y-2.5 p-3 bg-slate-950 rounded-2xl border border-slate-800 min-h-[240px] max-h-[360px]">
         <div class="text-center text-xs text-slate-500 py-8">Mesajlar yükleniyor...</div>
       </div>
 
-      <!-- Mesaj Gönderme Formu -->
       <form onsubmit="sendChatMessage(event)" class="flex items-center gap-2 mt-3">
         <input type="text" id="chat-input" required placeholder="Şantiye notu, yakıt/operatör detayı yazın..."
           class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-500 focus:outline-none">
@@ -490,28 +538,30 @@
     </div>
   </div>
 
-  <!-- PDF YAZDIRMA ŞABLONU -->
+  <!-- ===================================================================== -->
+  <!-- RESMİ PUANTAJ & %20 KDV HAKEDİŞ FİŞİ (PDF YAZDIRMA ŞABLONU)          -->
+  <!-- ===================================================================== -->
   <div id="printable-receipt" class="hidden">
     <div style="border: 2px solid #000; padding: 24px; font-family: sans-serif; max-width: 800px; margin: 0 auto; color: #000;">
       <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 16px;">
         <div>
-          <h1 style="font-size: 20px; font-weight: bold; margin: 0;">ŞANTİYE 360 - RESMİ PUANTAJ & HAKEDİŞ FİŞİ</h1>
-          <p style="font-size: 12px; color: #555; margin: 4px 0 0 0;">Canlı Uydu (GPS) ve Horometre Fotoğraf Doğrulamalı Mutabakat</p>
+          <h1 style="font-size: 19px; font-weight: bold; margin: 0;">ŞANTİYE 360 - RESMİ PUANTAJ & HAKEDİŞ FİŞİ</h1>
+          <p style="font-size: 11px; color: #555; margin: 4px 0 0 0;">Canlı Uydu (GPS) ve Horometre Fotoğraf Doğrulamalı Mali Mutabakat Belgesi</p>
         </div>
         <div style="text-align: right; font-size: 12px;">
           <div><strong>Tarih:</strong> <span id="pdf-date">-</span></div>
-          <div><strong>Belge ID:</strong> <span id="pdf-id">-</span></div>
+          <div><strong>Belge No:</strong> <span id="pdf-id">-</span></div>
         </div>
       </div>
       <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.6;">
-        <strong>Müteahhit:</strong> <span id="pdf-contractor">-</span><br>
+        <strong>Hizmet Alan (Müteahhit):</strong> <span id="pdf-contractor">-</span><br>
         <strong>Şantiye Adresi:</strong> <span id="pdf-site">-</span><br>
-        <strong>Tedarikçi Firma:</strong> <span id="pdf-supplier">-</span><br>
+        <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
         <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span>
       </div>
-      <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px;">
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
         <tr style="background: #f0f0f0;">
-          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Kalem</th>
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Puantaj & Mali Kalem</th>
           <th style="border: 1px solid #000; padding: 8px; text-align: right;">Değer & GPS Doğrulama</th>
         </tr>
         <tr>
@@ -523,17 +573,28 @@
           <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-end">-</span> h <span id="pdf-end-gps" style="font-size: 11px; color: #444;"></span></td>
         </tr>
         <tr>
-          <td style="border: 1px solid #000; padding: 8px;">Faturalandırılan Süre</td>
-          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-hours">-</span> Saat</td>
+          <td style="border: 1px solid #000; padding: 8px;">Faturalandırılan Süre × Birim Ücret</td>
+          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-hours">-</span> Saat × <span id="pdf-rate">-</span> ₺</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #000; padding: 8px;">Ara Toplam (KDV Hariç Matrah)</td>
+          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-subtotal">-</span> ₺</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #000; padding: 8px;">Hesaplanan KDV (%20)</td>
+          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-vat">-</span> ₺</td>
         </tr>
         <tr style="background: #f0f0f0; font-weight: bold; font-size: 15px;">
-          <td style="border: 1px solid #000; padding: 10px;">TOPLAM HAKEDİŞ TUTARI</td>
-          <td style="border: 1px solid #000; padding: 10px; text-align: right;"><span id="pdf-total">-</span> ₺</td>
+          <td style="border: 1px solid #000; padding: 10px;">GENEL TOPLAM (KDV DAHİL FATURA TUTARI)</td>
+          <td style="border: 1px solid #000; padding: 10px; text-align: right;"><span id="pdf-grand-total">-</span> ₺</td>
         </tr>
       </table>
-      <div style="display: flex; justify-content: space-between; margin-top: 40px; font-size: 13px;">
-        <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Tedarikçi / Operatör İmza</div>
-        <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Müteahhit / Şantiye Şefi İmza</div>
+      <div style="font-size: 11px; color: #444; margin-bottom: 24px;">
+        * Platform Hizmet Bedeli (%10 + KDV): <span id="pdf-comm">-</span> ₺ | Tedarikçi Net Hakediş Ödemesi: <span id="pdf-payout">-</span> ₺
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 36px; font-size: 13px;">
+        <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Tedarikçi / Operatör Kaşe & İmza</div>
+        <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Müteahhit / Şantiye Şefi Kaşe & İmza</div>
       </div>
     </div>
   </div>
@@ -545,7 +606,8 @@
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2a2VvaGt3ZGdjaXRpeGNweWRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMzY5MzMsImV4cCI6MjEwOTkxMjkzM30.IjmRLwCIqVanOTXPjWqTOxLbpdWBy7reSrKkURXt8RY";
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let currentUser = { role: 'contractor', name: '', phone: '' };
+    let currentUser = null;
+    let registerRole = 'contractor';
     let allMachines = [];
     let allBookings = [];
     let messageCountsByBooking = {};
@@ -556,14 +618,206 @@
     let chatSubscription = null;
 
     // =========================================================================
+    // SUPABASE OTOMATİK CANLI TUTMA (UPTIME KEEP-ALIVE PING)
+    // =========================================================================
+    async function keepDatabaseAlive() {
+      try {
+        await db.from('site_machineries').select('id').limit(1);
+        console.log("[Şantiye360 Uptime] Veritabanı canlı tutma sinyali gönderildi:", new Date().toLocaleTimeString());
+      } catch (e) {
+        console.warn("Ping uyarısı:", e);
+      }
+    }
+
+    // URL'de ?ping=1 parametresi varsa (UptimeRobot için) hemen veritabanını uyandır
+    if (window.location.search.includes('ping=1')) {
+      keepDatabaseAlive();
+    }
+    // Uygulama açıkken her 10 dakikada bir otomatik ping at
+    setInterval(keepDatabaseAlive, 10 * 60 * 1000);
+
+    // =========================================================================
+    // KDV & MALİ HESAPLAMA YARDIMCISI (%20 KDV)
+    // =========================================================================
+    function calcFinancials(subtotalRaw) {
+      const subtotal = Number(subtotalRaw || 0);
+      const vat = parseFloat((subtotal * 0.20).toFixed(2));
+      const grandTotal = parseFloat((subtotal + vat).toFixed(2));
+      const commBase = parseFloat((subtotal * 0.10).toFixed(2));
+      const payoutBase = parseFloat((subtotal - commBase).toFixed(2));
+      return { subtotal, vat, grandTotal, commBase, payoutBase };
+    }
+
+    // =========================================================================
+    // KALICI ÜYELİK & ŞİFRELİ GİRİŞ SİSTEMİ
+    // =========================================================================
+    function switchAuthTab(tab) {
+      const isLogin = (tab === 'login');
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+
+      document.getElementById('tab-auth-login').className = isLogin
+        ? "py-2 rounded-lg bg-amber-500 text-slate-950 transition"
+        : "py-2 rounded-lg text-slate-400 hover:text-white transition";
+      document.getElementById('tab-auth-register').className = !isLogin
+        ? "py-2 rounded-lg bg-emerald-600 text-white transition"
+        : "py-2 rounded-lg text-slate-400 hover:text-white transition";
+    }
+
+    function selectRegisterRole(role) {
+      registerRole = role;
+      ['contractor', 'supplier'].forEach(r => {
+        const btn = document.getElementById(`reg-role-${r}`);
+        btn.className = (r === role)
+          ? "p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center"
+          : "p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-center";
+      });
+    }
+
+    function fillAdminDemo() {
+      document.getElementById('login-email').value = 'admin@santiye360.com';
+      document.getElementById('login-password').value = '1234';
+    }
+
+    async function handleAccountRegister(e) {
+      e.preventDefault();
+      if (!document.getElementById('reg-kvkk-check').checked) {
+        return alert("Lütfen KVKK ve Sözleşme onay kutusunu işaretleyin.");
+      }
+
+      const btn = document.getElementById('btn-register-submit');
+      btn.innerText = "Hesap Oluşturuluyor...";
+      btn.disabled = true;
+
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+      const company = document.getElementById('reg-company').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const tax = document.getElementById('reg-tax').value.trim();
+
+      const { data, error } = await db.from('site_users').insert([{
+        email,
+        password_hash: password,
+        role: registerRole,
+        company_name: company,
+        phone,
+        tax_info: tax
+      }]).select();
+
+      btn.innerText = "Kurumsal Hesabı Oluştur";
+      btn.disabled = false;
+
+      if (error) {
+        if (error.message.includes('duplicate')) {
+          alert("Bu e-posta adresi zaten kayıtlı! Giriş Yap sekmesinden giriş yapabilirsiniz.");
+        } else {
+          alert("Kayıt hatası: " + error.message);
+        }
+        return;
+      }
+
+      if (data && data[0]) {
+        startUserSession(data[0]);
+      }
+    }
+
+    async function handleAccountLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login-submit');
+      btn.innerText = "Kontrol Ediliyor...";
+      btn.disabled = true;
+
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      const { data, error } = await db
+        .from('site_users')
+        .select('*')
+        .eq('email', email)
+        .eq('password_hash', password)
+        .maybeSingle();
+
+      btn.innerText = "Hesaba Giriş Yap";
+      btn.disabled = false;
+
+      if (error) {
+        alert("Giriş hatası: " + error.message);
+        return;
+      }
+
+      if (!data) {
+        alert("E-posta adresi veya şifre hatalı! Yeni firmaysanız 'Yeni Firma Kaydı' sekmesinden hesap oluşturabilirsiniz.");
+        return;
+      }
+
+      startUserSession(data);
+    }
+
+    function startUserSession(userRecord) {
+      currentUser = {
+        id: userRecord.id,
+        email: userRecord.email,
+        role: userRecord.role,
+        name: userRecord.company_name,
+        phone: userRecord.phone,
+        tax: userRecord.tax_info || ''
+      };
+      localStorage.setItem('santiye360_session', JSON.stringify(currentUser));
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      const roleLabels = { contractor: 'Müteahhit Paneli', supplier: 'Makine Sahibi / Operatör', admin: 'Platform Yönetici' };
+      document.getElementById('header-role-badge').innerText = roleLabels[currentUser.role];
+      document.getElementById('header-user-name').innerText = currentUser.name;
+      document.getElementById('header-user-email').innerText = `${currentUser.email} • ${currentUser.phone}`;
+
+      document.getElementById('panel-contractor').classList.add('hidden');
+      document.getElementById('panel-supplier').classList.add('hidden');
+      document.getElementById('panel-admin').classList.add('hidden');
+      document.getElementById(`panel-${currentUser.role}`).classList.remove('hidden');
+
+      initCityDropdowns();
+      loadAllData();
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('santiye360_session');
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    // Sayfa yenilendiğinde oturumu hatırla
+    window.addEventListener('DOMContentLoaded', () => {
+      initCityDropdowns();
+      keepDatabaseAlive();
+      const saved = localStorage.getItem('santiye360_session');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.email && parsed.role) {
+            startUserSession({
+              id: parsed.id,
+              email: parsed.email,
+              role: parsed.role,
+              company_name: parsed.name,
+              phone: parsed.phone,
+              tax_info: parsed.tax
+            });
+          }
+        } catch (e) {}
+      }
+    });
+
+    // =========================================================================
     // TELEFON MASKELEME & HİBRİT WHATSAPP TETİKLEYİCİ
     // =========================================================================
     function maskPhoneIfNeeded(phone, status) {
       if (!phone) return '-';
-      if (currentUser.role === 'admin' || ['accepted', 'started', 'completed', 'approved'].includes(status)) {
+      if (currentUser && (currentUser.role === 'admin' || ['accepted', 'started', 'completed', 'approved'].includes(status))) {
         return phone;
       }
-      // Onay öncesi komisyon koruması için numarayı maskele
       const clean = phone.replace(/\s+/g, '');
       if (clean.length >= 10) {
         return clean.slice(0, 4) + ' *** ** ' + clean.slice(-2);
@@ -604,7 +858,6 @@
 
       await fetchChatMessages(bookingId);
 
-      // Gerçek zamanlı dinleyici başlat
       if (chatSubscription) {
         db.removeChannel(chatSubscription);
       }
@@ -635,7 +888,7 @@
         .order('created_at', { ascending: true });
 
       if (error) {
-        box.innerHTML = `<div class="text-center text-xs text-rose-400 py-6">Mesaj tablosu henüz kurulmadı veya bağlantı hatası: ${error.message}</div>`;
+        box.innerHTML = `<div class="text-center text-xs text-rose-400 py-6">Mesaj hatası: ${error.message}</div>`;
         return;
       }
 
@@ -648,7 +901,7 @@
       const roleLabels = { contractor: 'Müteahhit', supplier: 'Tedarikçi', admin: 'Yönetici' };
 
       data.forEach(msg => {
-        const isMine = (msg.sender_role === currentUser.role && msg.sender_name === currentUser.name);
+        const isMine = (currentUser && msg.sender_role === currentUser.role && msg.sender_name === currentUser.name);
         const timeStr = new Date(msg.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
         const roleTag = roleLabels[msg.sender_role] || msg.sender_role;
 
@@ -669,7 +922,7 @@
 
     async function sendChatMessage(e) {
       e.preventDefault();
-      if (!activeChatBooking) return;
+      if (!activeChatBooking || !currentUser) return;
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
@@ -694,14 +947,14 @@
     }
 
     function sendWhatsAppPingForChat() {
-      if (!activeChatBooking) return;
+      if (!activeChatBooking || !currentUser) return;
       const targetPhone = currentUser.role === 'contractor' ? activeChatBooking.supplier_phone : activeChatBooking.contractor_phone;
       const targetName = currentUser.role === 'contractor' ? activeChatBooking.supplier_name : activeChatBooking.contractor_name;
       openWhatsAppAlert(targetPhone, `Merhaba ${targetName}, Şantiye360 panelinde *${activeChatBooking.machine_title}* iş emriyle ilgili yeni bir mesajınız var.`);
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return str.replace(/[&<>"']/g, m => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m]));
     }
 
     // =========================================================================
@@ -714,17 +967,17 @@
       if (type === 'kvkk') {
         titleEl.innerText = "6698 Sayılı KVKK Aydınlatma Metni";
         bodyEl.innerHTML = `
-          <p><strong>1. Veri Sorumlusu:</strong> Şantiye360 İş Makinesi Kiralama ve Puantaj Platformu olarak kişisel verilerinizin güvenliğine önem veriyoruz.</p>
-          <p><strong>2. İşlenen Veriler:</strong> Yetkili adı/soyadı, firma ünvanı, cep telefonu numarası, şantiye adres bilgileri, uygulama içi yazışmalar, makine horometre görselleri ve iş başlangıç/bitiş anındaki anlık GPS koordinatları.</p>
-          <p><strong>3. İşleme Amacı:</strong> Müteahhit ve makine tedarikçisi arasında dijital puantaj mutabakatı sağlamak, sahada gerçek çalışma süresini doğrulamak ve taraflar arası iletişimi kurmaktır.</p>
+          <p><strong>1. Veri Sorumlusu:</strong> Şantiye360 İş Makinesi Kiralama ve Puantaj Platformu olarak kurumsal ve kişisel verilerinizin güvenliğine önem veriyoruz.</p>
+          <p><strong>2. İşlenen Veriler:</strong> Firma ünvanı, vergi dairesi/numarası, yetkili adı, e-posta, cep telefonu, şantiye adresi, uygulama içi yazışmalar ve anlık GPS koordinatları.</p>
+          <p><strong>3. İşleme Amacı:</strong> Müteahhit ve makine tedarikçisi arasında dijital puantaj ve fatura mutabakatı sağlamaktır.</p>
         `;
       } else {
         titleEl.innerText = "İş Makinesi Kiralama & GPS Puantaj Sözleşmesi";
         bodyEl.innerHTML = `
-          <p><strong>1. Taraflar ve Konu:</strong> İşbu çerçeve sözleşme, Şantiye360 platformu üzerinden makine talep eden Müteahhit ile makine/operatör sağlayan Tedarikçi arasındaki çalışma ve puantaj esaslarını düzenler.</p>
-          <p><strong>2. Platform İçi İletişim:</strong> Taraflar kiralama sürecindeki tüm şantiye talimatlarını platform içi mesajlaşma modülü üzerinden yürütmeyi kabul eder.</p>
-          <p><strong>3. Horometre ve GPS Kanıtı:</strong> Operatör, şantiyeye varışta ve iş bitiminde makine göstergesinin fotoğrafını canlı uydu (GPS) konumu ile birlikte sisteme yüklemekle yükümlüdür.</p>
-          <p><strong>4. Platform Komisyonu:</strong> Gerçekleşen ve onaylanan hakediş tutarı üzerinden %10 platform hizmet bedeli uygulanır.</p>
+          <p><strong>1. Taraflar ve Konu:</strong> İşbu çerçeve sözleşme, Şantiye360 platformu üzerinden makine talep eden Müteahhit ile makine sağlayan Tedarikçi arasındaki çalışma ve faturalandırma esaslarını düzenler.</p>
+          <p><strong>2. KDV ve Faturalandırma:</strong> Sistemde ilan edilen saatlik birim fiyatlara %20 KDV eklenerek resmi puantaj mutabakatı oluşturulur.</p>
+          <p><strong>3. Horometre ve GPS Kanıtı:</strong> Operatör, şantiyeye varışta ve iş bitiminde makine göstergesinin fotoğrafını canlı uydu (GPS) konumu ile sisteme yükler.</p>
+          <p><strong>4. Platform Komisyonu:</strong> Gerçekleşen ve onaylanan KDV hariç hakediş tutarı üzerinden %10 platform hizmet bedeli uygulanır.</p>
         `;
       }
       document.getElementById('modal-legal').classList.remove('hidden');
@@ -735,7 +988,7 @@
     }
 
     function acceptLegalAndClose() {
-      document.getElementById('login-kvkk-check').checked = true;
+      document.getElementById('reg-kvkk-check').checked = true;
       closeLegalModal();
     }
 
@@ -817,7 +1070,7 @@
     }
 
     // =========================================================================
-    // 81 İL VE 973 İLÇE YEREL BAŞLATMA MOTORU (TURKEY_CITIES_DATA)
+    // 81 İL VE 973 İLÇE YEREL BAŞLATMA MOTORU
     // =========================================================================
     function initCityDropdowns() {
       if (typeof TURKEY_CITIES_DATA === 'undefined') return;
@@ -877,70 +1130,8 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', initCityDropdowns);
-
     // =========================================================================
-    // 1. GİRİŞ & ROL YÖNETİMİ
-    // =========================================================================
-    function selectLoginRole(role) {
-      currentUser.role = role;
-      ['contractor', 'supplier', 'admin'].forEach(r => {
-        const btn = document.getElementById(`role-btn-${r}`);
-        btn.className = (r === role)
-          ? "p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center transition"
-          : "p-3 rounded-xl border border-slate-800 bg-slate-950 text-center hover:border-slate-700 transition";
-      });
-
-      if (role === 'admin') {
-        document.getElementById('admin-pin-group').classList.remove('hidden');
-        document.getElementById('login-name').value = "Platform Yöneticisi";
-      } else {
-        document.getElementById('admin-pin-group').classList.add('hidden');
-        document.getElementById('login-name').value = role === 'contractor' ? "Adalı Yapı & İnşaat" : "Akdeniz Vinç & Platform";
-      }
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      if (!document.getElementById('login-kvkk-check').checked) {
-        alert("Devam etmek için KVKK Aydınlatma Metni ve Çerçeve Sözleşmeyi onaylamalısınız.");
-        return;
-      }
-
-      if (currentUser.role === 'admin') {
-        if (document.getElementById('admin-pin').value !== '1234') {
-          alert("Yönetici şifresi hatalı! (Varsayılan: 1234)");
-          return;
-        }
-      }
-
-      currentUser.name = document.getElementById('login-name').value;
-      currentUser.phone = document.getElementById('login-phone').value;
-
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-
-      const roleLabels = { contractor: 'Müteahhit Paneli', supplier: 'Makine Sahibi / Operatör', admin: 'Platform Yönetici' };
-      document.getElementById('header-role-badge').innerText = roleLabels[currentUser.role];
-      document.getElementById('header-user-name').innerText = currentUser.name;
-      document.getElementById('header-user-phone').innerText = currentUser.phone;
-
-      document.getElementById('panel-contractor').classList.add('hidden');
-      document.getElementById('panel-supplier').classList.add('hidden');
-      document.getElementById('panel-admin').classList.add('hidden');
-      document.getElementById(`panel-${currentUser.role}`).classList.remove('hidden');
-
-      initCityDropdowns();
-      loadAllData();
-    }
-
-    function logout() {
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-    }
-
-    // =========================================================================
-    // 2. CANLI VERİ ÇEKME
+    // CANLI VERİ ÇEKME & ROL BAZLI FİLTRELEME
     // =========================================================================
     function isMachineAvailable(m) {
       if (typeof m.is_available === 'boolean') return m.is_available;
@@ -949,11 +1140,22 @@
     }
 
     async function loadAllData() {
+      if (!currentUser) return;
+
       const { data: machData } = await db.from('site_machineries').select('*').order('created_at', { ascending: false });
       allMachines = machData || [];
 
       const { data: bookData } = await db.from('site_bookings').select('*').order('created_at', { ascending: false });
-      allBookings = bookData || [];
+      const rawBookings = bookData || [];
+
+      // Rol bazlı izolasyon: Her firma sadece kendi iş emirlerini görür, Yönetici hepsini görür
+      if (currentUser.role === 'admin') {
+        allBookings = rawBookings;
+      } else if (currentUser.role === 'contractor') {
+        allBookings = rawBookings.filter(b => b.contractor_name === currentUser.name || b.contractor_phone === currentUser.phone);
+      } else if (currentUser.role === 'supplier') {
+        allBookings = rawBookings.filter(b => b.supplier_name === currentUser.name || b.supplier_phone === currentUser.phone);
+      }
 
       const { data: msgData } = await db.from('site_messages').select('booking_id');
       messageCountsByBooking = {};
@@ -976,7 +1178,7 @@
     }
 
     // =========================================================================
-    // 3. MÜTEAHHİT FONKSİYONLARI
+    // MÜTEAHHİT FONKSİYONLARI
     // =========================================================================
     function renderMarketplace() {
       const cat = document.getElementById('filter-cat').value;
@@ -1033,7 +1235,7 @@
             </div>
             <div class="p-4 pt-0 flex items-center justify-between border-t border-slate-800/60 mt-2">
               <div>
-                <span class="text-[10px] text-slate-400 block">SAATLİK</span>
+                <span class="text-[10px] text-slate-400 block">SAATLİK (+%20 KDV)</span>
                 <span class="text-lg font-black text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺</span>
               </div>
               ${actionBtn}
@@ -1083,7 +1285,6 @@
       if (error) {
         alert("Hata: " + error.message);
       } else {
-        // Otomatik karşılama sistem mesajı ekle
         if (data && data[0]) {
           await db.from('site_messages').insert([{
             booking_id: data[0].id,
@@ -1104,7 +1305,7 @@
       container.innerHTML = '';
 
       if (allBookings.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500">Henüz açılmış bir şantiye iş emriniz bulunmuyor.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-500">Hesabınıza ait açılmış bir şantiye iş emri bulunmuyor.</p>`;
         return;
       }
 
@@ -1113,8 +1314,8 @@
           pending: `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-[11px]">Tedarikçi Onayı Bekliyor</span>`,
           accepted: `<span class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 text-[11px]">Kabul Edildi - Şantiyeye Geliyor</span>`,
           started: `<span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[11px]">Şantiyede Çalışıyor (Başlangıç: ${b.start_meter}h)</span>`,
-          completed: `<span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-bold animate-pulse">İş Bitti - GPS & Sayaç Onayınız Bekleniyor!</span>`,
-          approved: `<span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold">Onaylandı & Ödendi</span>`,
+          completed: `<span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-bold animate-pulse">İş Bitti - GPS & KDV Onayınız Bekleniyor!</span>`,
+          approved: `<span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold">Onaylandı & Faturalandı</span>`,
           disputed: `<span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-400 text-[11px] font-bold">İtiraz Edildi</span>`
         };
 
@@ -1133,6 +1334,7 @@
             </div>
           `;
         } else if (b.status === 'completed' || b.status === 'approved') {
+          const fin = calcFinancials(b.total_amount);
           evidenceHtml = `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 mt-3 text-xs">
               <div class="space-y-1.5">
@@ -1145,9 +1347,14 @@
                 ${endGpsHtml}
                 ${b.end_photo_url ? `<img src="${b.end_photo_url}" class="h-28 w-full object-cover rounded-lg border border-slate-800 mt-1">` : ''}
               </div>
-              <div class="col-span-full flex items-center justify-between border-t border-slate-800 pt-2">
-                <span>Net Süre: <strong>${b.worked_hours} Saat</strong> (Faturalanan: ${b.billed_hours} Saat)</span>
-                <span class="text-base font-black text-emerald-400 font-mono">${Number(b.total_amount).toLocaleString('tr-TR')} ₺</span>
+              <div class="col-span-full bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-slate-300">
+                  Süre: <strong>${b.billed_hours} Saat</strong> • Matrah: <span class="font-mono">${fin.subtotal.toLocaleString('tr-TR')} ₺</span> + %20 KDV: <span class="font-mono">${fin.vat.toLocaleString('tr-TR')} ₺</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-400 block">KDV DAHİL GENEL TOPLAM</span>
+                  <span class="text-base font-black text-emerald-400 font-mono">${fin.grandTotal.toLocaleString('tr-TR')} ₺</span>
+                </div>
               </div>
             </div>
           `;
@@ -1166,7 +1373,7 @@
         if (b.status === 'completed') {
           actionBtns = `
             <div class="flex flex-wrap items-center gap-2 mt-3">
-              <button onclick="contractorApproveBooking('${b.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs">Sayacı & Konumu Onayla</button>
+              <button onclick="contractorApproveBooking('${b.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs">Sayacı & KDV Tutarı Onayla</button>
               <button onclick="contractorDisputeBooking('${b.id}')" class="px-4 bg-rose-500/20 text-rose-400 border border-rose-500/30 font-semibold py-2 rounded-xl text-xs">İtiraz Et</button>
               ${chatBtn}
             </div>
@@ -1175,7 +1382,7 @@
           actionBtns = `
             <div class="flex flex-wrap items-center gap-2 mt-3">
               <button onclick='printBookingPdf(${JSON.stringify(b)})' class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi Puantaj Fişi Yazdır / PDF İndir
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi Yazdır / PDF
               </button>
               ${chatBtn}
             </div>
@@ -1206,14 +1413,15 @@
       await db.from('site_bookings').update({ status: 'approved' }).eq('id', id);
       const b = allBookings.find(item => item.id === id);
       if (b) {
+        const fin = calcFinancials(b.total_amount);
         await db.from('site_messages').insert([{
           booking_id: id,
           sender_role: 'contractor',
           sender_name: currentUser.name,
-          message_text: `✓ Puantaj ve GPS kanıtları (${b.billed_hours} saat / ${Number(b.total_amount).toLocaleString('tr-TR')} ₺) tarafımızca onaylanmıştır.`
+          message_text: `✓ Puantaj ve %20 KDV dahil fatura tutarı (${b.billed_hours} saat / ${fin.grandTotal.toLocaleString('tr-TR')} ₺) tarafımızca onaylanmıştır.`
         }]);
       }
-      alert("Sayaç ve GPS konumu onaylandı!");
+      alert("Sayaç ve KDV dahil hakediş onaylandı!");
       loadAllData();
     }
 
@@ -1231,6 +1439,7 @@
     }
 
     function printBookingPdf(b) {
+      const fin = calcFinancials(b.total_amount);
       document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('tr-TR');
       document.getElementById('pdf-id').innerText = b.id.slice(0, 8).toUpperCase();
       document.getElementById('pdf-contractor').innerText = b.contractor_name;
@@ -1242,13 +1451,22 @@
       document.getElementById('pdf-end').innerText = b.end_meter;
       document.getElementById('pdf-end-gps').innerText = b.end_gps ? `(GPS: ${b.end_gps})` : '';
       document.getElementById('pdf-hours').innerText = b.billed_hours;
-      document.getElementById('pdf-total').innerText = Number(b.total_amount).toLocaleString('tr-TR');
+      document.getElementById('pdf-rate').innerText = Number(b.hourly_rate).toLocaleString('tr-TR');
+      document.getElementById('pdf-subtotal').innerText = fin.subtotal.toLocaleString('tr-TR');
+      document.getElementById('pdf-vat').innerText = fin.vat.toLocaleString('tr-TR');
+      document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
+      document.getElementById('pdf-comm').innerText = (fin.commBase * 1.20).toLocaleString('tr-TR');
+      document.getElementById('pdf-payout').innerText = (fin.payoutBase * 1.20).toLocaleString('tr-TR');
       window.print();
     }
 
     // =========================================================================
-    // 4. TEDARİKÇİ & OPERATÖR FONKSİYONLARI + FİLO YÖNETİMİ
+    // TEDARİKÇİ & OPERATÖR FONKSİYONLARI + FİLO YÖNETİMİ
     // =========================================================================
+    function getSupplierMachines() {
+      return allMachines.filter(m => m.supplier_name === currentUser.name || m.supplier_phone === currentUser.phone);
+    }
+
     async function handleSupplierAddMachine(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-sup-save');
@@ -1291,7 +1509,7 @@
         alert("Hata: " + error.message);
       } else {
         document.getElementById('supplier-add-form').reset();
-        alert(`Makineniz (${city} / ${district}) canlı veritabanına kaydedildi!`);
+        alert(`Makineniz (${city} / ${district}) filonuza ve canlı aramaya eklendi!`);
         loadAllData();
       }
     }
@@ -1299,13 +1517,14 @@
     function renderSupplierFleet() {
       const fleetContainer = document.getElementById('supplier-fleet-list');
       fleetContainer.innerHTML = '';
+      const myMachines = getSupplierMachines();
 
-      if (allMachines.length === 0) {
-        fleetContainer.innerHTML = `<p class="text-xs text-slate-500">Filonuzda henüz kayıtlı makine bulunmuyor.</p>`;
+      if (myMachines.length === 0) {
+        fleetContainer.innerHTML = `<p class="text-xs text-slate-500">Hesabınıza kayıtlı makine bulunmuyor. Sol formdan ekleyebilirsiniz.</p>`;
         return;
       }
 
-      allMachines.forEach(m => {
+      myMachines.forEach(m => {
         const available = isMachineAvailable(m);
         const cityText = m.city || 'Antalya';
         fleetContainer.innerHTML += `
@@ -1319,7 +1538,7 @@
                     ${available ? 'MÜSAİT' : 'MEŞGUL / KİRADA'}
                   </span>
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${cityText} / ${m.district} • Saatlik: <strong class="text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺</strong></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${cityText} / ${m.district} • Saatlik: <strong class="text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺ + KDV</strong></div>
               </div>
             </div>
 
@@ -1351,7 +1570,7 @@
     }
 
     async function updateMachineRate(id, currentRate) {
-      const newRateStr = prompt("Yeni saatlik ücreti giriniz (₺):", currentRate);
+      const newRateStr = prompt("Yeni saatlik ücreti giriniz (₺ - KDV Hariç):", currentRate);
       if (!newRateStr) return;
       const newRate = parseFloat(newRateStr);
       if (isNaN(newRate) || newRate <= 0) return alert("Geçerli bir rakam giriniz.");
@@ -1369,7 +1588,8 @@
     }
 
     function renderSupplierDashboard() {
-      document.getElementById('sup-stat-machines').innerText = allMachines.length;
+      const myMachines = getSupplierMachines();
+      document.getElementById('sup-stat-machines').innerText = myMachines.length;
       const activeCount = allBookings.filter(b => ['pending', 'accepted', 'started'].includes(b.status)).length;
       document.getElementById('sup-stat-active').innerText = activeCount;
 
@@ -1382,7 +1602,7 @@
       container.innerHTML = '';
 
       if (allBookings.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500">Henüz gelen bir iş talebi bulunmuyor.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-500">Firmanıza gelen henüz bir iş talebi bulunmuyor.</p>`;
         return;
       }
 
@@ -1418,13 +1638,14 @@
         } else if (b.status === 'completed') {
           actionArea = `
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-amber-400 font-semibold">Müteahhit Sayaç & GPS Onayı Bekleniyor...</span>
+              <span class="text-xs text-amber-400 font-semibold">Müteahhit Sayaç & KDV Onayı Bekleniyor...</span>
               ${chatBtn}
             </div>`;
         } else if (b.status === 'approved') {
+          const fin = calcFinancials(b.total_amount);
           actionArea = `
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Net Kazancınız: ${Number(b.supplier_payout).toLocaleString('tr-TR')} ₺</span>
+              <span class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Net Hakediş: ${fin.payoutBase.toLocaleString('tr-TR')} ₺ + KDV</span>
               ${chatBtn}
             </div>`;
         }
@@ -1440,7 +1661,7 @@
                 <p class="text-[11px] text-amber-400">Şantiye: ${b.site_address}</p>
               </div>
               <div class="text-right text-xs font-mono space-y-1">
-                <div class="text-white font-bold">${Number(b.hourly_rate).toLocaleString('tr-TR')} ₺ / saat</div>
+                <div class="text-white font-bold">${Number(b.hourly_rate).toLocaleString('tr-TR')} ₺ / saat (+KDV)</div>
                 ${b.start_meter ? `<div class="text-slate-400">Başlangıç: ${b.start_meter} h</div>` : ''}
                 ${b.start_gps ? `<div>${formatGpsBadge(b.start_gps)}</div>` : ''}
                 ${b.end_meter ? `<div class="text-slate-400">Bitiş: ${b.end_meter} h</div>` : ''}
@@ -1472,7 +1693,7 @@
 
       if (mode === 'start') {
         document.getElementById('mtr-step-badge').innerText = "1. Adım: Sabah İş Başlangıcı";
-        document.getElementById('mtr-modal-title').innerText = "Başlangıç Horometresini & Canlı GPS";
+        document.getElementById('mtr-modal-title').innerText = "Başlangıç Horometresi & Canlı GPS";
       } else {
         document.getElementById('mtr-step-badge').innerText = "2. Adım: Paydos / İş Bitimi";
         document.getElementById('mtr-modal-title').innerText = `Bitiş Sayacı & GPS (Başlangıç: ${startMeter} h)`;
@@ -1536,6 +1757,7 @@
         const total = billed * activeMeterContext.rate;
         const commission = total * 0.10;
         const payout = total - commission;
+        const fin = calcFinancials(total);
 
         await db.from('site_bookings').update({
           status: 'completed',
@@ -1554,7 +1776,7 @@
           booking_id: activeMeterContext.bookingId,
           sender_role: 'supplier',
           sender_name: currentUser.name,
-          message_text: `🏁 Çalışma tamamlandı. Bitiş Sayacı: ${meterVal} h (${billed} Saat) | Toplam Tutar: ${Number(total).toLocaleString('tr-TR')} ₺ | GPS: ${recordedGps}`
+          message_text: `🏁 Çalışma tamamlandı. Bitiş: ${meterVal} h (${billed} Saat) | Matrah: ${fin.subtotal.toLocaleString('tr-TR')} ₺ + KDV: ${fin.vat.toLocaleString('tr-TR')} ₺ = Genel Toplam: ${fin.grandTotal.toLocaleString('tr-TR')} ₺`
         }]);
       }
 
@@ -1564,18 +1786,18 @@
     }
 
     // =========================================================================
-    // 5. YÖNETİCİ KOKPİTİ
+    // YÖNETİCİ KOKPİTİ
     // =========================================================================
     function renderAdminDashboard() {
       document.getElementById('adm-total-machines').innerText = allMachines.length;
 
       const approvedList = allBookings.filter(b => b.status === 'approved');
-      const totalVolume = approvedList.reduce((sum, b) => sum + Number(b.total_amount || 0), 0);
-      const totalCommission = approvedList.reduce((sum, b) => sum + Number(b.platform_commission || 0), 0);
+      const totalVolumeWithVat = approvedList.reduce((sum, b) => sum + calcFinancials(b.total_amount).grandTotal, 0);
+      const totalCommissionWithVat = approvedList.reduce((sum, b) => sum + (Number(b.platform_commission || 0) * 1.20), 0);
       const disputedCount = allBookings.filter(b => b.status === 'disputed').length;
 
-      document.getElementById('adm-total-volume').innerText = totalVolume.toLocaleString('tr-TR') + " ₺";
-      document.getElementById('adm-total-commission').innerText = totalCommission.toLocaleString('tr-TR') + " ₺";
+      document.getElementById('adm-total-volume').innerText = totalVolumeWithVat.toLocaleString('tr-TR') + " ₺";
+      document.getElementById('adm-total-commission').innerText = totalCommissionWithVat.toLocaleString('tr-TR') + " ₺";
       document.getElementById('adm-disputed-count').innerText = disputedCount;
 
       const tbody = document.getElementById('admin-table-body');
@@ -1583,6 +1805,8 @@
 
       allBookings.forEach(b => {
         const msgCount = messageCountsByBooking[b.id] || 0;
+        const fin = calcFinancials(b.total_amount);
+
         tbody.innerHTML += `
           <tr class="hover:bg-slate-800/40">
             <td class="p-3.5 font-bold text-white">${b.machine_title}</td>
@@ -1591,9 +1815,11 @@
               <div>Başlangıç: ${b.start_meter || '-'}h ${b.start_gps ? formatGpsBadge(b.start_gps) : ''}</div>
               <div>Bitiş: ${b.end_meter || '-'}h ${b.end_gps ? formatGpsBadge(b.end_gps) : ''}</div>
             </td>
-            <td class="p-3.5 font-mono text-white">${b.billed_hours ? b.billed_hours + ' Saat' : '-'}</td>
-            <td class="p-3.5 font-mono text-amber-400 font-bold">${b.total_amount ? Number(b.total_amount).toLocaleString('tr-TR') + ' ₺' : '-'}</td>
-            <td class="p-3.5 font-mono text-emerald-400 font-bold">${b.platform_commission ? Number(b.platform_commission).toLocaleString('tr-TR') + ' ₺' : '-'}</td>
+            <td class="p-3.5 font-mono text-slate-300">
+              ${b.total_amount ? `${fin.subtotal.toLocaleString('tr-TR')} ₺<br><span class="text-[10px] text-slate-500">+ ${fin.vat.toLocaleString('tr-TR')} ₺ KDV</span>` : '-'}
+            </td>
+            <td class="p-3.5 font-mono text-amber-400 font-bold">${b.total_amount ? fin.grandTotal.toLocaleString('tr-TR') + ' ₺' : '-'}</td>
+            <td class="p-3.5 font-mono text-emerald-400 font-bold">${b.platform_commission ? (Number(b.platform_commission) * 1.20).toLocaleString('tr-TR') + ' ₺' : '-'}</td>
             <td class="p-3.5 space-y-1.5">
               <div><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 uppercase text-[10px]">${b.status}</span></div>
               <button onclick="openChatModal('${b.id}')" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold hover:bg-amber-500/30">
