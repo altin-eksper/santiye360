@@ -78,10 +78,7 @@
           <i data-lucide="log-in" class="w-4 h-4"></i>
         </button>
 
-        <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-2.5 text-[11px] text-slate-400 flex items-center justify-between">
-          <span>Yönetici Hızlı Giriş:</span>
-          <button type="button" onclick="fillAdminDemo()" class="text-amber-400 hover:underline font-mono">admin@santiye360.com</button>
-        </div>
+     
       </form>
 
       <!-- FORM B: YENİ KAYIT -->
@@ -642,7 +639,13 @@
     }
     // Uygulama açıkken her 10 dakikada bir otomatik ping at
     setInterval(keepDatabaseAlive, 10 * 60 * 1000);
-
+async function hashPasswordSHA256(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(plainText);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
     // =========================================================================
     // KDV & MALİ HESAPLAMA YARDIMCISI (%20 KDV)
     // =========================================================================
@@ -681,10 +684,7 @@
       });
     }
 
-    function fillAdminDemo() {
-      document.getElementById('login-email').value = 'admin@santiye360.com';
-      document.getElementById('login-password').value = '1234';
-    }
+    
 
     async function handleAccountRegister(e) {
       e.preventDefault();
@@ -697,19 +697,20 @@
       btn.disabled = true;
 
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
-      const password = document.getElementById('reg-password').value;
+      const rawPassword = document.getElementById('reg-password').value;
+      const passwordHash = await hashPasswordSHA256(rawPassword);
       const company = document.getElementById('reg-company').value.trim();
       const phone = document.getElementById('reg-phone').value.trim();
       const tax = document.getElementById('reg-tax').value.trim();
 
-      const { data, error } = await db.from('site_users').insert([{
+      const { error } = await db.from('site_users').insert([{
         email,
-        password_hash: password,
+        password_hash: passwordHash,
         role: registerRole,
         company_name: company,
         phone,
         tax_info: tax
-      }]).select();
+      }]);
 
       btn.innerText = "Kurumsal Hesabı Oluştur";
       btn.disabled = false;
@@ -723,8 +724,13 @@
         return;
       }
 
-      if (data && data[0]) {
-        startUserSession(data[0]);
+      const { data: loginData } = await db.rpc('verify_site_user', {
+        p_email: email,
+        p_password_hash: passwordHash
+      });
+
+      if (loginData && loginData[0]) {
+        startUserSession(loginData[0]);
       }
     }
 
@@ -735,14 +741,13 @@
       btn.disabled = true;
 
       const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const password = document.getElementById('login-password').value;
+      const rawPassword = document.getElementById('login-password').value;
+      const passwordHash = await hashPasswordSHA256(rawPassword);
 
-      const { data, error } = await db
-        .from('site_users')
-        .select('*')
-        .eq('email', email)
-        .eq('password_hash', password)
-        .maybeSingle();
+      const { data, error } = await db.rpc('verify_site_user', {
+        p_email: email,
+        p_password_hash: passwordHash
+      });
 
       btn.innerText = "Hesaba Giriş Yap";
       btn.disabled = false;
@@ -752,14 +757,13 @@
         return;
       }
 
-      if (!data) {
+      if (!data || data.length === 0) {
         alert("E-posta adresi veya şifre hatalı! Yeni firmaysanız 'Yeni Firma Kaydı' sekmesinden hesap oluşturabilirsiniz.");
         return;
       }
 
-      startUserSession(data);
+      startUserSession(data[0]);
     }
-
     function startUserSession(userRecord) {
       currentUser = {
         id: userRecord.id,
