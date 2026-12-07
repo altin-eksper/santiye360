@@ -71,7 +71,12 @@
         </div>
 
         <div>
-          <label class="block text-slate-400 mb-1 font-medium">Şifre *</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-slate-400 font-medium">Şifre *</label>
+            <button type="button" onclick="openForgotModal()" class="text-[11px] text-amber-400 hover:underline font-semibold">
+              Şifremi Unuttum / Yenile
+            </button>
+          </div>
           <input type="password" id="login-password" required placeholder="••••••••"
             class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
         </div>
@@ -155,7 +160,7 @@
   <div id="app-shell" class="hidden flex-1 flex flex-col">
     
     <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 no-print">
-      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black">
             <i data-lucide="hard-hat" class="w-5 h-5"></i>
@@ -163,18 +168,22 @@
           <div>
             <span class="font-extrabold text-base tracking-tight text-white">ŞANTİYE<span class="text-amber-500">360</span></span>
             <span id="header-role-badge" class="ml-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30">Müteahhit</span>
-            <span class="hidden md:inline-block ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Lansman Özel: %0 Komisyon</span>
+            <span class="hidden lg:inline-block ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Lansman Özel: %0 Komisyon</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-4">
-          <div class="text-right hidden sm:block">
+        <div class="flex items-center gap-2.5">
+          <div class="text-right hidden sm:block mr-1">
             <div id="header-user-name" class="text-xs font-bold text-slate-200">-</div>
             <div id="header-user-email" class="text-[10px] text-slate-400 font-mono">-</div>
           </div>
+          <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Ayarlar</span>
+          </button>
           <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span>Çıkış Yap</span>
+            <span class="hidden sm:inline">Çıkış Yap</span>
           </button>
         </div>
       </div>
@@ -426,6 +435,113 @@
     </main>
   </div>
 
+  <!-- MODAL 0A: ŞİFREMİ UNUTTUM / YENİLE -->
+  <div id="modal-forgot" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4 text-amber-400"></i>
+          <span>Şifre Sıfırlama / Yenileme</span>
+        </h3>
+        <button onclick="closeForgotModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <p class="text-slate-400 leading-relaxed">
+        Hesabınıza tanımlı <strong class="text-slate-200">E-Posta</strong> adresini ve kayıt sırasında girdiğiniz <strong class="text-slate-200">Cep Telefonu</strong> numarasını doğrulayarak yeni şifrenizi anında tanımlayabilirsiniz.
+      </p>
+
+      <form onsubmit="handleForgotPassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-slate-400 mb-1">Kayıtlı E-Posta Adresi *</label>
+          <input type="email" id="forgot-email" required placeholder="ornek@firma.com"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Kayıtlı Cep Telefonu *</label>
+          <input type="tel" id="forgot-phone" required placeholder="05XX XXX XX XX"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Yeni Şifreniz *</label>
+          <input type="password" id="forgot-new-password" required minlength="4" placeholder="En az 4 karakter"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono focus:border-amber-500 focus:outline-none">
+        </div>
+        <button type="submit" id="btn-forgot-submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-xs transition">
+          Şifremi Güncelle ve Girişe Dön
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 0B: HESAP & SİSTEM AYARLARI -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-xs max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4 text-amber-400"></i>
+          <span>Hesap, Güvenlik & Sistem Ayarları</span>
+        </h3>
+        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Kurumsal Profil & Şifre Güncelleme Formu -->
+      <form onsubmit="handleSaveSettings(event)" class="space-y-3">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+          <div class="font-bold text-amber-400 text-[11px] uppercase tracking-wider">1. Firma & İletişim Bilgileri</div>
+          <div>
+            <label class="block text-slate-400 mb-1">Firma / Yetkili Ünvanı *</label>
+            <input type="text" id="set-company" required
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">Yetkili Telefon (WhatsApp) *</label>
+              <input type="tel" id="set-phone" required
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Vergi Dairesi / VKN</label>
+              <input type="text" id="set-tax" placeholder="Antalya VD / 1234567890"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+          <div class="font-bold text-emerald-400 text-[11px] uppercase tracking-wider">2. Güvenlik & Şifre Değiştirme</div>
+          <div>
+            <label class="block text-slate-400 mb-1">Yeni Şifre (Değiştirmek istemiyorsanız boş bırakın)</label>
+            <input type="password" id="set-new-password" minlength="4" placeholder="••••••••"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+          <div class="font-bold text-sky-400 text-[11px] uppercase tracking-wider">3. Saha & Uygulama Tercihleri</div>
+          <label class="flex items-center justify-between cursor-pointer text-slate-300">
+            <span>Yüksek Hassasiyetli Uydu (GPS) Doğrulaması</span>
+            <input type="checkbox" id="set-pref-gps" checked class="accent-amber-500 w-4 h-4">
+          </label>
+          <label class="flex items-center justify-between cursor-pointer text-slate-300">
+            <span>Yeni İş Emri / Sohbet Mesajı Bildirim Sesi</span>
+            <input type="checkbox" id="set-pref-sound" checked class="accent-amber-500 w-4 h-4">
+          </label>
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-slate-400">Yasal Metinler & Sözleşme:</span>
+            <div class="space-x-2">
+              <button type="button" onclick="openLegalModal('kvkk')" class="text-amber-400 underline">KVKK</button>
+              <button type="button" onclick="openLegalModal('contract')" class="text-amber-400 underline">Sözleşme</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-save-settings" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-xs transition">
+          Ayarları Kaydet ve Uygula
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL 1: REZERVASYON TALEBİ -->
   <div id="modal-book" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
@@ -632,17 +748,12 @@
     async function keepDatabaseAlive() {
       try {
         await db.from('site_machineries').select('id').limit(1);
-        console.log("[Şantiye360 Uptime] Veritabanı canlı tutma sinyali gönderildi:", new Date().toLocaleTimeString());
-      } catch (e) {
-        console.warn("Ping uyarısı:", e);
-      }
+      } catch (e) {}
     }
 
-    // URL'de ?ping=1 parametresi varsa (UptimeRobot için) hemen veritabanını uyandır
     if (window.location.search.includes('ping=1')) {
       keepDatabaseAlive();
     }
-    // Uygulama açıkken her 10 dakikada bir otomatik ping at
     setInterval(keepDatabaseAlive, 10 * 60 * 1000);
 
     async function hashPasswordSHA256(plainText) {
@@ -666,7 +777,7 @@
     }
 
     // =========================================================================
-    // KALICI ÜYELİK & ŞİFRELİ GİRİŞ SİSTEMİ
+    // KALICI ÜYELİK, ŞİFRELİ GİRİŞ & ŞİFRE YENİLEME SİSTEMİ
     // =========================================================================
     function switchAuthTab(tab) {
       const isLogin = (tab === 'login');
@@ -689,6 +800,53 @@
           ? "p-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center"
           : "p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-center";
       });
+    }
+
+    function openForgotModal() {
+      const prefillEmail = document.getElementById('login-email').value.trim();
+      if (prefillEmail) document.getElementById('forgot-email').value = prefillEmail;
+      document.getElementById('modal-forgot').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeForgotModal() {
+      document.getElementById('modal-forgot').classList.add('hidden');
+    }
+
+    async function handleForgotPassword(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-forgot-submit');
+      btn.innerText = "Doğrulanıyor...";
+      btn.disabled = true;
+
+      const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+      const phone = document.getElementById('forgot-phone').value.trim();
+      const newPass = document.getElementById('forgot-new-password').value;
+      const newHash = await hashPasswordSHA256(newPass);
+
+      const { data, error } = await db.rpc('reset_site_user_password', {
+        p_email: email,
+        p_phone: phone,
+        p_new_password_hash: newHash
+      });
+
+      btn.innerText = "Şifremi Güncelle ve Girişe Dön";
+      btn.disabled = false;
+
+      if (error) {
+        alert("İşlem hatası: " + error.message);
+        return;
+      }
+
+      if (!data) {
+        alert("Girilen e-posta adresi ile cep telefonu numarası eşleşmedi. Lütfen kayıt olurken kullandığınız telefonu girin.");
+        return;
+      }
+
+      alert("Şifreniz başarıyla güncellendi! Yeni şifrenizle giriş yapabilirsiniz.");
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = '';
+      closeForgotModal();
     }
 
     async function handleAccountRegister(e) {
@@ -763,7 +921,7 @@
       }
 
       if (!data || data.length === 0) {
-        alert("E-posta adresi veya şifre hatalı! Yeni firmaysanız 'Yeni Firma Kaydı' sekmesinden hesap oluşturabilirsiniz.");
+        alert("E-posta adresi veya şifre hatalı! Şifrenizi unuttuysanız 'Şifremi Unuttum / Yenile' bağlantısını kullanabilirsiniz.");
         return;
       }
 
@@ -796,6 +954,7 @@
 
       initCityDropdowns();
       loadAllData();
+      lucide.createIcons();
     }
 
     function logout() {
@@ -803,6 +962,75 @@
       localStorage.removeItem('santiye360_session');
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // AYARLAR MODALI FONKSİYONLARI
+    // =========================================================================
+    function openSettingsModal() {
+      if (!currentUser) return;
+      document.getElementById('set-company').value = currentUser.name || '';
+      document.getElementById('set-phone').value = currentUser.phone || '';
+      document.getElementById('set-tax').value = currentUser.tax || '';
+      document.getElementById('set-new-password').value = '';
+
+      const prefs = JSON.parse(localStorage.getItem('santiye360_prefs') || '{"gps":true,"sound":true}');
+      document.getElementById('set-pref-gps').checked = prefs.gps !== false;
+      document.getElementById('set-pref-sound').checked = prefs.sound !== false;
+
+      document.getElementById('modal-settings').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('modal-settings').classList.add('hidden');
+    }
+
+    async function handleSaveSettings(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const btn = document.getElementById('btn-save-settings');
+      btn.innerText = "Kaydediliyor...";
+      btn.disabled = true;
+
+      const newCompany = document.getElementById('set-company').value.trim();
+      const newPhone = document.getElementById('set-phone').value.trim();
+      const newTax = document.getElementById('set-tax').value.trim();
+      const newPassRaw = document.getElementById('set-new-password').value;
+      const newPassHash = newPassRaw ? await hashPasswordSHA256(newPassRaw) : null;
+
+      localStorage.setItem('santiye360_prefs', JSON.stringify({
+        gps: document.getElementById('set-pref-gps').checked,
+        sound: document.getElementById('set-pref-sound').checked
+      }));
+
+      const { error } = await db.rpc('update_site_user_settings', {
+        p_id: currentUser.id,
+        p_company_name: newCompany,
+        p_phone: newPhone,
+        p_tax_info: newTax,
+        p_new_password_hash: newPassHash
+      });
+
+      btn.innerText = "Ayarları Kaydet ve Uygula";
+      btn.disabled = false;
+
+      if (error) {
+        alert("Ayarlar güncellenemedi: " + error.message);
+        return;
+      }
+
+      currentUser.name = newCompany;
+      currentUser.phone = newPhone;
+      currentUser.tax = newTax;
+      localStorage.setItem('santiye360_session', JSON.stringify(currentUser));
+
+      document.getElementById('header-user-name').innerText = currentUser.name;
+      document.getElementById('header-user-email').innerText = `${currentUser.email} • ${currentUser.phone}`;
+
+      alert(newPassRaw ? "Ayarlarınız ve yeni şifreniz kaydedildi!" : "Hesap ve sistem ayarlarınız güncellendi!");
+      closeSettingsModal();
     }
 
     // Sayfa yenilendiğinde oturumu hatırla
@@ -1007,7 +1235,8 @@
     }
 
     function acceptLegalAndClose() {
-      document.getElementById('reg-kvkk-check').checked = true;
+      const check = document.getElementById('reg-kvkk-check');
+      if (check) check.checked = true;
       closeLegalModal();
     }
 
@@ -1167,7 +1396,6 @@
       const { data: bookData } = await db.from('site_bookings').select('*').order('created_at', { ascending: false });
       const rawBookings = bookData || [];
 
-      // Rol bazlı izolasyon: Her firma sadece kendi iş emirlerini görür, Yönetici hepsini görür
       if (currentUser.role === 'admin') {
         allBookings = rawBookings;
       } else if (currentUser.role === 'contractor') {
