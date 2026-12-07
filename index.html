@@ -198,14 +198,20 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
+          <!-- Canlı Bildirim Zil & Rozet Göstergesi -->
+          <button onclick="loadAllData(true)" id="header-notif-btn" title="Bildirimleri Yenile" class="relative p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
+            <span id="header-notif-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center animate-bounce">0</span>
+          </button>
+
           <div class="text-right hidden sm:block mr-1">
             <div id="header-user-name" class="text-xs font-bold text-slate-200">-</div>
             <div id="header-user-email" class="text-[10px] text-slate-400 font-mono">-</div>
           </div>
           <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
             <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Ayarlar</span>
+            <span class="hidden sm:inline">Ayarlar</span>
           </button>
           <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -214,6 +220,20 @@
         </div>
       </div>
     </header>
+
+    <!-- Anlık Bildirim Toast Bandı -->
+    <div id="live-toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 border-2 border-amber-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 no-print">
+      <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+        <i data-lucide="bell-ring" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 text-xs">
+        <div id="live-toast-title" class="font-bold text-white">Yeni Şantiye Hareketi</div>
+        <div id="live-toast-body" class="text-slate-300 mt-0.5">-</div>
+      </div>
+      <button onclick="document.getElementById('live-toast-banner').classList.add('hidden')" class="text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
 
     <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full no-print">
 
@@ -226,7 +246,7 @@
               <h2 class="text-xl font-extrabold text-white">Türkiye Geneli İş Makinesi Arama Motoru</h2>
               <p class="text-xs text-slate-400">Tüm fiyatlar KDV hariç saatlik birim ücretlerdir; hakedişte %20 KDV otomatik hesaplanır. Lansman döneminde platform komisyonu %0'dır.</p>
             </div>
-            <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
+            <button onclick="loadAllData(true)" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Listeyi Yenile
             </button>
           </div>
@@ -367,6 +387,23 @@
                     class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
                 </div>
               </div>
+
+              <!-- Nakliye / Lowbed Durumu ve Sabit Sevk Ücreti -->
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                    <input type="checkbox" id="sup-mach-transport" checked onchange="toggleTransportFeeInput()" class="rounded bg-slate-900">
+                    <span>Nakliye / Sevk Dahil</span>
+                  </label>
+                  <span class="text-[10px] text-slate-500">Lowbed / Gidiş-Dönüş</span>
+                </div>
+                <div id="sup-transport-fee-box" class="hidden">
+                  <label class="block text-[11px] text-slate-400 mb-1">Sabit Nakliye / Lowbed Bedeli (₺ + KDV)</label>
+                  <input type="number" id="sup-mach-transport-fee" min="0" placeholder="Örn: 3500"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono">
+                </div>
+              </div>
+
               <div class="flex items-center gap-4 pt-1">
                 <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
                   <input type="checkbox" id="sup-mach-op" checked class="rounded bg-slate-950"> Operatör Dahil
@@ -392,7 +429,7 @@
                 <h3 class="text-base font-bold text-white flex items-center gap-2">
                   <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i> Gelen Talepler, Canlı Sohbet & GPS Sayaç Girişi
                 </h3>
-                <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline">Yenile</button>
+                <button onclick="loadAllData(true)" class="text-xs text-amber-400 hover:underline">Yenile</button>
               </div>
               <div id="supplier-bookings-list" class="space-y-4"></div>
             </div>
@@ -416,13 +453,13 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold text-white">Platform Yönetici Kokpiti (Canlı Veri)</h2>
-            <p class="text-xs text-slate-400">Tüm Türkiye şantiye kiralamaları, %20 KDV dökümü ve lansman dönemi (%0 komisyon) takibi.</p>
+            <p class="text-xs text-slate-400">Tüm Türkiye şantiye kiralamaları, firma doğrulama onayları ve lansman dönemi (%0 komisyon) takibi.</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="uptime-status-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-mono">
               ● DB Uptime Koruması Aktif
             </span>
-            <button onclick="loadAllData()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5">
+            <button onclick="loadAllData(true)" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-700 flex items-center gap-1.5">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Güncelle
             </button>
           </div>
@@ -447,6 +484,30 @@
           </div>
         </div>
 
+        <!-- Kayıtlı Firmalar & Doğrulanmış Rozet Yönetimi -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+            <span class="font-bold text-sm text-white flex items-center gap-2">
+              <i data-lucide="badge-check" class="w-4 h-4 text-sky-400"></i> Kayıtlı Firmalar & Doğrulama Rozeti Yönetimi
+            </span>
+            <span class="text-[11px] text-slate-400">Onaylanan firmalar vitrinde "Doğrulanmış Firma" rozetiyle görünür</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="p-3.5">Firma Ünvanı</th>
+                  <th class="p-3.5">Hesap Türü</th>
+                  <th class="p-3.5">Telefon / E-Posta</th>
+                  <th class="p-3.5">Vergi Dairesi / No</th>
+                  <th class="p-3.5">Doğrulama Durumu</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
           <div class="p-4 border-b border-slate-800 font-bold text-sm text-white">Tüm Şantiye Hareketleri, KDV Fatura Özeti & Sohbet Kayıtları</div>
           <div class="overflow-x-auto">
@@ -454,7 +515,7 @@
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
                 <tr>
                   <th class="p-3.5">Makine / Plaka & Operatör</th>
-                  <th class="p-3.5">Müteahhit / Şantiye</th>
+                  <th class="p-3.5">Müteahhit / Şantiye & Tarih</th>
                   <th class="p-3.5">Sayaç & Canlı GPS</th>
                   <th class="p-3.5">Matrah + %20 KDV</th>
                   <th class="p-3.5">Genel Toplam</th>
@@ -577,7 +638,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: REZERVASYON TALEBİ -->
+  <!-- MODAL 1: REZERVASYON TALEBİ (TARİH & SAAT PLANLAMALI) -->
   <div id="modal-book" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -587,7 +648,22 @@
       <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
         <div class="font-bold text-amber-400 text-sm" id="bk-mach-title">-</div>
         <div class="text-slate-400">Konum: <strong class="text-white" id="bk-mach-loc">-</strong> | Saatlik: <strong class="text-white font-mono" id="bk-mach-rate">-</strong> (+ %20 KDV)</div>
+        <div id="bk-mach-transport" class="text-[11px] text-sky-400"></div>
       </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">İş Başlangıç Tarihi *</label>
+          <input type="date" id="bk-work-date" required
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Şantiyede Olma Saati *</label>
+          <input type="time" id="bk-work-time" value="08:30" required
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+        </div>
+      </div>
+
       <div class="text-xs">
         <label class="block text-slate-400 mb-1">Şantiye Açık Adresi *</label>
         <input type="text" id="bk-site-address" placeholder="Mahalle, Sokak, Şantiye Adı giriniz" required
@@ -775,6 +851,7 @@
           <div style="margin-bottom: 14px; font-size: 12px; line-height: 1.6;">
             <strong>Hizmet Alan (Müteahhit):</strong> <span id="pdf-contractor">-</span><br>
             <strong>Şantiye Adresi:</strong> <span id="pdf-site">-</span><br>
+            <strong>Planlanan Başlangıç:</strong> <span id="pdf-schedule">-</span><br>
             <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
             <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span><br>
             <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span> &nbsp;|&nbsp; <strong>Operatör:</strong> <span id="pdf-operator">-</span>
@@ -793,8 +870,12 @@
               <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-end">-</span> h <span id="pdf-end-gps" style="font-size: 10px; color: #444;"></span></td>
             </tr>
             <tr>
-              <td style="border: 1px solid #000; padding: 7px;">Faturalandırılan Süre × Birim Ücret</td>
-              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-hours">-</span> Saat × <span id="pdf-rate">-</span> ₺</td>
+              <td style="border: 1px solid #000; padding: 7px;">Çalışma Bedeli (<span id="pdf-hours">0</span> Saat × <span id="pdf-rate">0</span> ₺)</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-work-subtotal">0</span> ₺</td>
+            </tr>
+            <tr id="pdf-transport-row">
+              <td style="border: 1px solid #000; padding: 7px;">Nakliye / Lowbed Sevk Bedeli</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-transport-fee">0</span> ₺</td>
             </tr>
             <tr>
               <td style="border: 1px solid #000; padding: 7px;">Ara Toplam (KDV Hariç Matrah)</td>
@@ -833,14 +914,19 @@
     let registerRole = 'contractor';
     let allMachines = [];
     let allBookings = [];
+    let allUsersList = [];
+    let verifiedCompanyNames = new Set();
+    let verifiedPhones = new Set();
     let messageCountsByBooking = {};
     let localAvailabilityMap = JSON.parse(localStorage.getItem('santiye360_avail') || '{}');
     let selectedMachineToBook = null;
     let pendingAssignBookingId = null;
-    let activeMeterContext = { bookingId: null, mode: 'start', startMeter: 0, rate: 0, minHours: 4, gps: null };
+    let activeMeterContext = { bookingId: null, mode: 'start', startMeter: 0, rate: 0, minHours: 4, transportFee: 0, gps: null };
     let activeChatBooking = null;
     let activeReceiptBooking = null;
     let chatSubscription = null;
+    let lastKnownBookingSignature = null;
+    let lastKnownMsgTotal = null;
 
     // Kategori Bazlı Varsayılan Görseller
     const CATEGORY_DEFAULT_IMAGES = {
@@ -857,7 +943,65 @@
     };
 
     // =========================================================================
-    // SUPABASE OTOMATİK CANLI TUTMA (UPTIME KEEP-ALIVE PING)
+    // SESLİ & GÖRSEL ANLIK BİLDİRİM MOTORU
+    // =========================================================================
+    function playNotificationBeep() {
+      const prefs = JSON.parse(localStorage.getItem('santiye360_prefs') || '{"gps":true,"sound":true}');
+      if (prefs.sound === false) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function showLiveToast(title, body) {
+      const banner = document.getElementById('live-toast-banner');
+      if (!banner) return;
+      document.getElementById('live-toast-title').innerText = title;
+      document.getElementById('live-toast-body').innerText = body;
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+      playNotificationBeep();
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 7000);
+    }
+
+    function updateNotificationBadge() {
+      const badge = document.getElementById('header-notif-badge');
+      if (!badge || !currentUser) return;
+
+      let actionNeededCount = 0;
+      if (currentUser.role === 'supplier') {
+        actionNeededCount = allBookings.filter(b => b.status === 'pending').length;
+      } else if (currentUser.role === 'contractor') {
+        actionNeededCount = allBookings.filter(b => b.status === 'completed').length;
+      } else if (currentUser.role === 'admin') {
+        actionNeededCount = allBookings.filter(b => b.status === 'disputed' || b.status === 'pending').length;
+      }
+
+      if (actionNeededCount > 0) {
+        badge.innerText = actionNeededCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // SUPABASE OTOMATİK CANLI TUTMA & 30 SANİYELİK CANLI TAKİP
     // =========================================================================
     async function keepDatabaseAlive() {
       try {
@@ -869,6 +1013,11 @@
       keepDatabaseAlive();
     }
     setInterval(keepDatabaseAlive, 10 * 60 * 1000);
+    setInterval(() => {
+      if (currentUser && !document.hidden) {
+        loadAllData(false);
+      }
+    }, 30 * 1000);
 
     async function hashPasswordSHA256(plainText) {
       const encoder = new TextEncoder();
@@ -1066,8 +1215,10 @@
       document.getElementById('panel-admin').classList.add('hidden');
       document.getElementById(`panel-${currentUser.role}`).classList.remove('hidden');
 
+      lastKnownBookingSignature = null;
+      lastKnownMsgTotal = null;
       initCityDropdowns();
-      loadAllData();
+      loadAllData(false);
       lucide.createIcons();
     }
 
@@ -1170,8 +1321,22 @@
     });
 
     // =========================================================================
-    // TELEFON MASKELEME & HİBRİT WHATSAPP TETİKLEYİCİ
+    // TELEFON MASKELEME, DOĞRULANMIŞ FİRMA ROZETİ & WHATSAPP TETİKLEYİCİ
     // =========================================================================
+    function isCompanyVerified(name, phone) {
+      if (name && verifiedCompanyNames.has(name.trim().toLowerCase())) return true;
+      if (phone) {
+        const clean = phone.replace(/\D/g, '').slice(-10);
+        if (clean && verifiedPhones.has(clean)) return true;
+      }
+      return false;
+    }
+
+    function renderVerifiedBadge(name, phone) {
+      if (!isCompanyVerified(name, phone)) return '';
+      return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30 text-[10px] font-bold" title="Şantiye360 Tarafından Belgeleri Doğrulanmış Firma">✓ Doğrulanmış</span>`;
+    }
+
     function maskPhoneIfNeeded(phone, status) {
       if (!phone) return '-';
       if (currentUser && (currentUser.role === 'admin' || ['accepted', 'started', 'completed', 'approved'].includes(status))) {
@@ -1203,9 +1368,12 @@
     }
 
     function renderVehicleOperatorBadge(b) {
-      if (!b.vehicle_plate && !b.operator_name) return '';
+      const hasSchedule = b.scheduled_date || b.scheduled_time;
+      const hasVehicle = b.vehicle_plate || b.operator_name;
+      if (!hasSchedule && !hasVehicle) return '';
       return `
         <div class="inline-flex flex-wrap items-center gap-2 mt-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px]">
+          ${hasSchedule ? `<span class="text-sky-400 font-semibold">📅 ${escapeHtml(b.scheduled_date || '')} ${escapeHtml(b.scheduled_time || '')}</span>` : ''}
           ${b.vehicle_plate ? `<span class="text-amber-400 font-mono font-bold">🚛 Plaka: ${escapeHtml(b.vehicle_plate)}</span>` : ''}
           ${b.operator_name ? `<span class="text-slate-200">👷 Operatör: <strong>${escapeHtml(b.operator_name)}</strong></span>` : ''}
         </div>
@@ -1245,7 +1413,7 @@
         db.removeChannel(chatSubscription);
         chatSubscription = null;
       }
-      loadAllData();
+      loadAllData(false);
     }
 
     async function fetchChatMessages(bookingId) {
@@ -1346,7 +1514,7 @@
         titleEl.innerText = "İş Makinesi Kiralama & GPS Puantaj Sözleşmesi";
         bodyEl.innerHTML = `
           <p><strong>1. Taraflar ve Konu:</strong> İşbu çerçeve sözleşme, Şantiye360 platformu üzerinden makine talep eden Müteahhit ile makine sağlayan Tedarikçi arasındaki çalışma ve faturalandırma esaslarını düzenler.</p>
-          <p><strong>2. KDV ve Faturalandırma:</strong> Sistemde ilan edilen saatlik birim fiyatlara %20 KDV eklenerek resmi puantaj mutabakatı oluşturulur. Kiralama faturası doğrudan makine tedarikçisi tarafından müteahhit firmaya kesilir.</p>
+          <p><strong>2. KDV ve Faturalandırma:</strong> Sistemde ilan edilen saatlik birim fiyatlara ve varsa sabit nakliye bedeline %20 KDV eklenerek resmi puantaj mutabakatı oluşturulur. Kiralama faturası doğrudan makine tedarikçisi tarafından müteahhit firmaya kesilir.</p>
           <p><strong>3. Horometre ve GPS Kanıtı:</strong> Operatör, şantiyeye varışta ve iş bitiminde makine göstergesinin fotoğrafını canlı uydu (GPS) konumu ile sisteme yükler.</p>
           <p><strong>4. Lansman Dönemi Hizmet Bedeli (%0 Komisyon):</strong> Platformumuzun açılış ve saha yaygınlaştırma sürecinde müteahhit ve makine tedarikçilerinden herhangi bir komisyon veya hizmet bedeli tahsil edilmemektedir.</p>
         `;
@@ -1502,6 +1670,12 @@
       }
     }
 
+    function toggleTransportFeeInput() {
+      const isIncluded = document.getElementById('sup-mach-transport').checked;
+      const box = document.getElementById('sup-transport-fee-box');
+      if (box) box.classList.toggle('hidden', isIncluded);
+    }
+
     // =========================================================================
     // CANLI VERİ ÇEKME & ROL BAZLI FİLTRELEME
     // =========================================================================
@@ -1511,8 +1685,19 @@
       return true;
     }
 
-    async function loadAllData() {
+    async function loadAllData(manualTrigger = false) {
       if (!currentUser) return;
+
+      const { data: usersData } = await db.from('site_users').select('id, email, role, company_name, phone, tax_info, is_verified').order('created_at', { ascending: false });
+      allUsersList = usersData || [];
+      verifiedCompanyNames = new Set();
+      verifiedPhones = new Set();
+      allUsersList.forEach(u => {
+        if (u.is_verified) {
+          if (u.company_name) verifiedCompanyNames.add(u.company_name.trim().toLowerCase());
+          if (u.phone) verifiedPhones.add(u.phone.replace(/\D/g, '').slice(-10));
+        }
+      });
 
       const { data: machData } = await db.from('site_machineries').select('*').order('created_at', { ascending: false });
       allMachines = machData || [];
@@ -1530,11 +1715,24 @@
 
       const { data: msgData } = await db.from('site_messages').select('booking_id');
       messageCountsByBooking = {};
+      let currentMsgTotal = 0;
       if (msgData) {
         msgData.forEach(row => {
           messageCountsByBooking[row.booking_id] = (messageCountsByBooking[row.booking_id] || 0) + 1;
         });
+        currentMsgTotal = allBookings.reduce((sum, b) => sum + (messageCountsByBooking[b.id] || 0), 0);
       }
+
+      // Yeni talep veya durum değişikliği olduğunda anlık sesli + görsel bildirim ver
+      const currentSig = allBookings.map(b => `${b.id}:${b.status}`).join('|');
+      if (lastKnownBookingSignature !== null && currentSig !== lastKnownBookingSignature && !manualTrigger) {
+        showLiveToast("Şantiye İş Emri Güncellendi", "Panelinizde yeni bir talep veya onay hareketi var.");
+      } else if (lastKnownMsgTotal !== null && currentMsgTotal > lastKnownMsgTotal && !manualTrigger && !activeChatBooking) {
+        showLiveToast("Yeni Şantiye Mesajı", "İş emri sohbetinize yeni bir mesaj geldi.");
+      }
+      lastKnownBookingSignature = currentSig;
+      lastKnownMsgTotal = currentMsgTotal;
+      updateNotificationBadge();
 
       if (currentUser.role === 'contractor') {
         renderMarketplace();
@@ -1576,6 +1774,11 @@
         const img = m.image_url || CATEGORY_DEFAULT_IMAGES[m.category] || CATEGORY_DEFAULT_IMAGES.manitou;
         const cityText = m.city || 'Antalya';
         const available = isMachineAvailable(m);
+        const verifiedHtml = renderVerifiedBadge(m.supplier_name, m.supplier_phone);
+        const tFee = Number(m.transport_fee || 0);
+        const transportLabel = (m.transport_included !== false && tFee === 0)
+          ? '• Nakliye / Sevk Dahil'
+          : (tFee > 0 ? `• Nakliye: +${tFee.toLocaleString('tr-TR')} ₺` : '• Nakliye Müteahhite Ait');
 
         const statusBadge = available
           ? `<span class="absolute top-3 left-3 bg-emerald-500 text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Müsait</span>`
@@ -1595,12 +1798,15 @@
               </div>
               <div class="p-4 space-y-2">
                 <h4 class="font-bold text-sm text-white">${m.title}</h4>
-                <p class="text-[11px] text-slate-400">Tedarikçi: ${m.supplier_name}</p>
+                <p class="text-[11px] text-slate-400 flex flex-wrap items-center gap-1.5">
+                  <span>Tedarikçi: ${m.supplier_name}</span>
+                  ${verifiedHtml}
+                </p>
                 <div class="grid grid-cols-2 gap-1.5 text-[11px] pt-2 border-t border-slate-800 text-slate-300">
                   <span>• ${m.operator_included ? 'Operatör Dahil' : 'Operatörsüz'}</span>
                   <span>• ${m.fuel_included ? 'Mazot Dahil' : 'Mazot Hariç'}</span>
                   <span>• Min. ${m.min_hours} Saat</span>
-                  <span>• Canlı GPS Doğrulamalı</span>
+                  <span>${transportLabel}</span>
                 </div>
               </div>
             </div>
@@ -1619,9 +1825,18 @@
     function openBookModal(machine) {
       selectedMachineToBook = machine;
       const cityText = machine.city || 'Antalya';
+      const tFee = Number(machine.transport_fee || 0);
       document.getElementById('bk-mach-title').innerText = machine.title;
       document.getElementById('bk-mach-loc').innerText = `${cityText} / ${machine.district}`;
       document.getElementById('bk-mach-rate').innerText = Number(machine.hourly_rate).toLocaleString('tr-TR') + " ₺";
+      document.getElementById('bk-mach-transport').innerText = (machine.transport_included !== false && tFee === 0)
+        ? "✓ Nakliye / Lowbed Sevk Ücrete Dahildir"
+        : (tFee > 0 ? `ℹ️ Sabit Nakliye / Lowbed Sevk Bedeli: +${tFee.toLocaleString('tr-TR')} ₺ (+ %20 KDV)` : "ℹ️ Nakliye / Sevk organizasyonu müteahhit firmaya aittir");
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('bk-work-date').value = tomorrow.toISOString().split('T')[0];
+      document.getElementById('bk-work-time').value = "08:30";
       document.getElementById('bk-site-address').value = `${cityText} - ${machine.district} Şantiyesi`;
       document.getElementById('modal-book').classList.remove('hidden');
     }
@@ -1631,20 +1846,28 @@
     }
 
     async function submitBookingRequest() {
-      const address = document.getElementById('bk-site-address').value;
+      const address = document.getElementById('bk-site-address').value.trim();
+      const workDate = document.getElementById('bk-work-date').value;
+      const workTime = document.getElementById('bk-work-time').value;
       if (!address) return alert("Şantiye adresi giriniz.");
+      if (!workDate || !workTime) return alert("Lütfen iş başlangıç tarihini ve saatini seçiniz.");
 
       const btn = document.getElementById('btn-confirm-book');
       btn.innerText = "İletiliyor...";
+
+      const transportFee = Number(selectedMachineToBook.transport_fee || 0);
 
       const { data, error } = await db.from('site_bookings').insert([{
         machinery_id: selectedMachineToBook.id,
         machine_title: selectedMachineToBook.title,
         hourly_rate: selectedMachineToBook.hourly_rate,
         min_hours: selectedMachineToBook.min_hours,
+        transport_fee: transportFee,
         contractor_name: currentUser.name,
         contractor_phone: currentUser.phone,
         site_address: address,
+        scheduled_date: workDate,
+        scheduled_time: workTime,
         supplier_name: selectedMachineToBook.supplier_name,
         supplier_phone: selectedMachineToBook.supplier_phone,
         status: 'pending'
@@ -1661,10 +1884,10 @@
             booking_id: data[0].id,
             sender_role: 'contractor',
             sender_name: currentUser.name,
-            message_text: `Yeni iş talebi oluşturuldu. Şantiye adresi: ${address}. Uygunluk durumunuzu buradan teyit edebilir misiniz?`
+            message_text: `Yeni iş talebi oluşturuldu. Planlanan Tarih/Saat: ${workDate} saat ${workTime} | Şantiye adresi: ${address}. Uygunluk durumunuzu buradan teyit edebilir misiniz?`
           }]);
         }
-        await loadAllData();
+        await loadAllData(false);
         if (data && data[0]) {
           openChatModal(data[0].id);
         }
@@ -1706,6 +1929,7 @@
           `;
         } else if (b.status === 'completed' || b.status === 'approved') {
           const fin = calcFinancials(b.total_amount);
+          const tFee = Number(b.transport_fee || 0);
           evidenceHtml = `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 mt-3 text-xs">
               <div class="space-y-1.5">
@@ -1720,7 +1944,7 @@
               </div>
               <div class="col-span-full bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="text-slate-300">
-                  Süre: <strong>${b.billed_hours} Saat</strong> • Matrah: <span class="font-mono">${fin.subtotal.toLocaleString('tr-TR')} ₺</span> + %20 KDV: <span class="font-mono">${fin.vat.toLocaleString('tr-TR')} ₺</span>
+                  Süre: <strong>${b.billed_hours} Saat</strong> ${tFee > 0 ? `• Nakliye: <span class="font-mono">${tFee.toLocaleString('tr-TR')} ₺</span>` : ''} • Matrah: <span class="font-mono">${fin.subtotal.toLocaleString('tr-TR')} ₺</span> + %20 KDV: <span class="font-mono">${fin.vat.toLocaleString('tr-TR')} ₺</span>
                 </div>
                 <div class="text-right">
                   <span class="text-[10px] text-slate-400 block">KDV DAHİL GENEL TOPLAM</span>
@@ -1763,13 +1987,17 @@
         }
 
         const displayPhone = maskPhoneIfNeeded(b.supplier_phone, b.status);
+        const verifiedHtml = renderVerifiedBadge(b.supplier_name, b.supplier_phone);
 
         container.innerHTML += `
           <div class="bg-slate-950/60 border border-slate-800 p-4 rounded-2xl">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h4 class="font-bold text-sm text-white">${b.machine_title}</h4>
-                <p class="text-[11px] text-slate-400">Şantiye: ${b.site_address} | Tedarikçi: ${b.supplier_name} (<span class="font-mono">${displayPhone}</span>)</p>
+                <p class="text-[11px] text-slate-400 flex flex-wrap items-center gap-1.5">
+                  <span>Şantiye: ${b.site_address} | Tedarikçi: ${b.supplier_name} (<span class="font-mono">${displayPhone}</span>)</span>
+                  ${verifiedHtml}
+                </p>
                 ${renderVehicleOperatorBadge(b)}
               </div>
               ${statusBadges[b.status] || ''}
@@ -1794,7 +2022,7 @@
         }]);
       }
       alert("Sayaç ve KDV dahil hakediş onaylandı!");
-      loadAllData();
+      loadAllData(false);
     }
 
     async function contractorDisputeBooking(id) {
@@ -1807,7 +2035,7 @@
         sender_name: currentUser.name,
         message_text: `⚠️ İTİRAZ KAYDI: ${reason}`
       }]);
-      loadAllData();
+      loadAllData(false);
     }
 
     // =========================================================================
@@ -1819,12 +2047,17 @@
       activeReceiptBooking = b;
 
       const fin = calcFinancials(b.total_amount);
+      const tFee = Number(b.transport_fee || 0);
+      const workSub = Math.max(0, fin.subtotal - tFee);
       const docDate = b.end_time ? new Date(b.end_time).toLocaleDateString('tr-TR') : new Date().toLocaleDateString('tr-TR');
 
       document.getElementById('pdf-date').innerText = docDate;
       document.getElementById('pdf-id').innerText = b.id.slice(0, 8).toUpperCase();
       document.getElementById('pdf-contractor').innerText = b.contractor_name || '-';
       document.getElementById('pdf-site').innerText = b.site_address || '-';
+      document.getElementById('pdf-schedule').innerText = (b.scheduled_date || b.scheduled_time)
+        ? `${b.scheduled_date || ''} ${b.scheduled_time || ''}`.trim()
+        : 'Anlık Sevk';
       document.getElementById('pdf-supplier').innerText = b.supplier_name || '-';
       document.getElementById('pdf-machine').innerText = b.machine_title || '-';
       document.getElementById('pdf-plate').innerText = b.vehicle_plate || 'Belirtilmedi';
@@ -1835,6 +2068,16 @@
       document.getElementById('pdf-end-gps').innerText = b.end_gps ? `(GPS: ${b.end_gps})` : '';
       document.getElementById('pdf-hours').innerText = b.billed_hours ?? 0;
       document.getElementById('pdf-rate').innerText = Number(b.hourly_rate || 0).toLocaleString('tr-TR');
+      document.getElementById('pdf-work-subtotal').innerText = workSub.toLocaleString('tr-TR');
+
+      const tRow = document.getElementById('pdf-transport-row');
+      if (tFee > 0) {
+        tRow.style.display = '';
+        document.getElementById('pdf-transport-fee').innerText = tFee.toLocaleString('tr-TR');
+      } else {
+        tRow.style.display = 'none';
+      }
+
       document.getElementById('pdf-subtotal').innerText = fin.subtotal.toLocaleString('tr-TR');
       document.getElementById('pdf-vat').innerText = fin.vat.toLocaleString('tr-TR');
       document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
@@ -1916,6 +2159,7 @@
       if (!activeReceiptBooking) return;
       const b = activeReceiptBooking;
       const fin = calcFinancials(b.total_amount);
+      const tFee = Number(b.transport_fee || 0);
       const docNo = b.id.slice(0, 8).toUpperCase();
 
       const summaryText =
@@ -1927,6 +2171,7 @@
         `• Plaka / Operatör: ${b.vehicle_plate || '-'} / ${b.operator_name || '-'}\n` +
         `• Şantiye: ${b.site_address}\n` +
         `• Sayaç: ${b.start_meter} h → ${b.end_meter} h (${b.billed_hours} Saat)\n` +
+        (tFee > 0 ? `• Nakliye Bedeli: ${tFee.toLocaleString('tr-TR')} ₺\n` : '') +
         `• Matrah: ${fin.subtotal.toLocaleString('tr-TR')} ₺ + %20 KDV: ${fin.vat.toLocaleString('tr-TR')} ₺\n` +
         `• *KDV Dahil Genel Toplam: ${fin.grandTotal.toLocaleString('tr-TR')} ₺*\n` +
         `• Platform Hizmet Bedeli: %0 (Lansman Özel)\n` +
@@ -1958,6 +2203,8 @@
       const district = document.getElementById('sup-mach-dist').value;
       const rate = parseFloat(document.getElementById('sup-mach-rate').value);
       const minHours = parseInt(document.getElementById('sup-mach-min').value) || 4;
+      const transportIncluded = document.getElementById('sup-mach-transport').checked;
+      const transportFee = transportIncluded ? 0 : (parseFloat(document.getElementById('sup-mach-transport-fee').value) || 0);
       const opInc = document.getElementById('sup-mach-op').checked;
       const fuelInc = document.getElementById('sup-mach-fuel').checked;
       const file = document.getElementById('sup-mach-file').files[0];
@@ -1979,6 +2226,8 @@
         title, category, city, district,
         hourly_rate: rate,
         min_hours: minHours,
+        transport_included: transportIncluded,
+        transport_fee: transportFee,
         operator_included: opInc,
         fuel_included: fuelInc,
         image_url: imageUrl
@@ -1989,8 +2238,9 @@
         alert("Hata: " + error.message);
       } else {
         document.getElementById('supplier-add-form').reset();
+        toggleTransportFeeInput();
         alert(`Makineniz (${city} / ${district}) filonuza ve canlı aramaya eklendi!`);
-        loadAllData();
+        loadAllData(false);
       }
     }
 
@@ -2008,6 +2258,9 @@
         const available = isMachineAvailable(m);
         const cityText = m.city || 'Antalya';
         const thumbImg = m.image_url || CATEGORY_DEFAULT_IMAGES[m.category] || CATEGORY_DEFAULT_IMAGES.manitou;
+        const tFee = Number(m.transport_fee || 0);
+        const transportNote = (m.transport_included !== false && tFee === 0) ? 'Nakliye Dahil' : (tFee > 0 ? `Nakliye: +${tFee.toLocaleString('tr-TR')} ₺` : 'Nakliye Hariç');
+
         fleetContainer.innerHTML += `
           <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-3">
@@ -2019,7 +2272,7 @@
                     ${available ? 'MÜSAİT' : 'MEŞGUL / KİRADA'}
                   </span>
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${cityText} / ${m.district} • Saatlik: <strong class="text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺ + KDV</strong></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${cityText} / ${m.district} • Saatlik: <strong class="text-amber-400 font-mono">${Number(m.hourly_rate).toLocaleString('tr-TR')} ₺ + KDV</strong> • ${transportNote}</div>
               </div>
             </div>
 
@@ -2047,7 +2300,7 @@
       localAvailabilityMap[id] = nextState;
       localStorage.setItem('santiye360_avail', JSON.stringify(localAvailabilityMap));
       await db.from('site_machineries').update({ is_available: nextState }).eq('id', id);
-      loadAllData();
+      loadAllData(false);
     }
 
     async function updateMachineRate(id, currentRate) {
@@ -2058,14 +2311,14 @@
 
       const { error } = await db.from('site_machineries').update({ hourly_rate: newRate }).eq('id', id);
       if (error) alert("Hata: " + error.message);
-      else loadAllData();
+      else loadAllData(false);
     }
 
     async function deleteMachine(id) {
       if (!confirm("Bu makineyi filodan tamamen silmek istediğinize emin misiniz?")) return;
       const { error } = await db.from('site_machineries').delete().eq('id', id);
       if (error) alert("Hata: " + error.message);
-      else loadAllData();
+      else loadAllData(false);
     }
 
     function renderSupplierDashboard() {
@@ -2089,6 +2342,7 @@
 
       allBookings.forEach(b => {
         const msgCount = messageCountsByBooking[b.id] || 0;
+        const tFee = Number(b.transport_fee || 0);
         const chatBtn = `
           <button onclick="openChatModal('${b.id}')" 
             class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 transition">
@@ -2107,14 +2361,14 @@
         } else if (b.status === 'accepted') {
           actionArea = `
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick='openMeterModal("${b.id}", "start", 0, ${b.hourly_rate}, ${b.min_hours})' class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 1. Şantiyeye Vardım: Sabah GPS & Sayacı Gir</button>
+              <button onclick='openMeterModal("${b.id}", "start", 0, ${b.hourly_rate}, ${b.min_hours}, ${tFee})' class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 1. Şantiyeye Vardım: Sabah GPS & Sayacı Gir</button>
               <button onclick="openAssignModal('${b.id}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs">Plaka/Operatör Düzenle</button>
               ${chatBtn}
             </div>`;
         } else if (b.status === 'started') {
           actionArea = `
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick='openMeterModal("${b.id}", "end", ${b.start_meter}, ${b.hourly_rate}, ${b.min_hours})' class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 2. İş Bitti: Akşam GPS & Sayacı Gir</button>
+              <button onclick='openMeterModal("${b.id}", "end", ${b.start_meter}, ${b.hourly_rate}, ${b.min_hours}, ${tFee})' class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 2. İş Bitti: Akşam GPS & Sayacı Gir</button>
               ${chatBtn}
             </div>`;
         } else if (b.status === 'completed') {
@@ -2143,18 +2397,23 @@
         }
 
         const displayPhone = maskPhoneIfNeeded(b.contractor_phone, b.status);
+        const verifiedHtml = renderVerifiedBadge(b.contractor_name, b.contractor_phone);
 
         container.innerHTML += `
           <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl space-y-3">
             <div class="flex flex-wrap justify-between gap-2">
               <div>
                 <h4 class="font-bold text-sm text-white">${b.machine_title}</h4>
-                <p class="text-[11px] text-slate-400">Müteahhit: ${b.contractor_name} (<span class="font-mono">${displayPhone}</span>)</p>
+                <p class="text-[11px] text-slate-400 flex flex-wrap items-center gap-1.5">
+                  <span>Müteahhit: ${b.contractor_name} (<span class="font-mono">${displayPhone}</span>)</span>
+                  ${verifiedHtml}
+                </p>
                 <p class="text-[11px] text-amber-400">Şantiye: ${b.site_address}</p>
                 ${renderVehicleOperatorBadge(b)}
               </div>
               <div class="text-right text-xs font-mono space-y-1">
                 <div class="text-white font-bold">${Number(b.hourly_rate).toLocaleString('tr-TR')} ₺ / saat (+KDV)</div>
+                ${tFee > 0 ? `<div class="text-sky-400 text-[11px]">Nakliye: +${tFee.toLocaleString('tr-TR')} ₺</div>` : ''}
                 ${b.start_meter ? `<div class="text-slate-400">Başlangıç: ${b.start_meter} h</div>` : ''}
                 ${b.start_gps ? `<div>${formatGpsBadge(b.start_gps)}</div>` : ''}
                 ${b.end_meter ? `<div class="text-slate-400">Bitiş: ${b.end_meter} h</div>` : ''}
@@ -2220,11 +2479,11 @@
       }]);
 
       closeAssignModal();
-      loadAllData();
+      loadAllData(false);
     }
 
-    function openMeterModal(bookingId, mode, startMeter, rate, minHours) {
-      activeMeterContext = { bookingId, mode, startMeter, rate, minHours, gps: null };
+    function openMeterModal(bookingId, mode, startMeter, rate, minHours, transportFee = 0) {
+      activeMeterContext = { bookingId, mode, startMeter, rate, minHours, transportFee: Number(transportFee || 0), gps: null };
       document.getElementById('mtr-reading-input').value = mode === 'start' ? '' : (Number(startMeter) + 7.5);
       document.getElementById('mtr-file-input').value = '';
       document.getElementById('mtr-file-label').innerText = "Fotoğraf Çekmek İçin Dokunun";
@@ -2292,7 +2551,8 @@
       } else {
         const worked = parseFloat((meterVal - activeMeterContext.startMeter).toFixed(2));
         const billed = Math.max(worked, activeMeterContext.minHours);
-        const total = billed * activeMeterContext.rate;
+        const tFee = Number(activeMeterContext.transportFee || 0);
+        const total = (billed * activeMeterContext.rate) + tFee;
         const commission = 0;
         const payout = total;
         const fin = calcFinancials(total);
@@ -2320,12 +2580,21 @@
 
       btn.innerText = "Sayaç ve Canlı GPS Kanıtını Kaydet";
       closeMeterModal();
-      loadAllData();
+      loadAllData(false);
     }
 
     // =========================================================================
-    // YÖNETİCİ KOKPİTİ
+    // YÖNETİCİ KOKPİTİ & DOĞRULANMIŞ FİRMA ONAYI
     // =========================================================================
+    async function toggleUserVerification(userId, nextVerified) {
+      const { error } = await db.from('site_users').update({ is_verified: nextVerified }).eq('id', userId);
+      if (error) {
+        alert("Doğrulama güncellenemedi: " + error.message);
+        return;
+      }
+      loadAllData(false);
+    }
+
     function renderAdminDashboard() {
       document.getElementById('adm-total-machines').innerText = allMachines.length;
 
@@ -2336,6 +2605,30 @@
       document.getElementById('adm-total-volume').innerText = totalVolumeWithVat.toLocaleString('tr-TR') + " ₺";
       document.getElementById('adm-total-commission').innerText = "0 ₺ (Lansman)";
       document.getElementById('adm-disputed-count').innerText = disputedCount;
+
+      // Firmalar & Doğrulama Tablosu
+      const usersBody = document.getElementById('admin-users-body');
+      if (usersBody) {
+        usersBody.innerHTML = '';
+        const roleLabels = { contractor: 'Müteahhit', supplier: 'Tedarikçi', admin: 'Yönetici' };
+        allUsersList.filter(u => u.role !== 'admin').forEach(u => {
+          const isVer = Boolean(u.is_verified);
+          usersBody.innerHTML += `
+            <tr class="hover:bg-slate-800/40">
+              <td class="p-3.5 font-bold text-white">${escapeHtml(u.company_name || '-')}</td>
+              <td class="p-3.5 text-slate-300">${roleLabels[u.role] || u.role}</td>
+              <td class="p-3.5 font-mono text-slate-300">${escapeHtml(u.phone || '-')}<br><span class="text-[10px] text-slate-500">${escapeHtml(u.email || '-')}</span></td>
+              <td class="p-3.5 text-slate-400">${escapeHtml(u.tax_info || '-')}</td>
+              <td class="p-3.5">
+                <button onclick="toggleUserVerification('${u.id}', ${!isVer})"
+                  class="px-3 py-1.5 rounded-lg font-bold text-[11px] border transition ${isVer ? 'bg-sky-500/20 text-sky-400 border-sky-500/40 hover:bg-rose-500/20 hover:text-rose-400' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-sky-500/20 hover:text-sky-400'}">
+                  ${isVer ? '✓ Doğrulanmış Firma (Kaldır)' : 'Doğrulama Rozeti Ver'}
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      }
 
       const tbody = document.getElementById('admin-table-body');
       tbody.innerHTML = '';
