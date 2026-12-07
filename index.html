@@ -658,7 +658,6 @@
         <div id="bk-mach-transport" class="text-[11px] text-sky-400"></div>
       </div>
 
-      <!-- Çalışma Tarife Tipi (Saatlik / Günlük Paket) -->
       <div id="bk-tariff-box" class="hidden text-xs">
         <label class="block text-slate-400 mb-1">Kiralama Tarifesi Seçin</label>
         <div class="grid grid-cols-2 gap-2">
@@ -878,7 +877,7 @@
             <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span><br>
             <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span>  |  <strong>Operatör:</strong> <span id="pdf-operator">-</span>
           </div>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px;">
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px;">
             <tr style="background: #f0f0f0;">
               <th style="border: 1px solid #000; padding: 7px; text-align: left;">Puantaj & Mali Kalem</th>
               <th style="border: 1px solid #000; padding: 7px; text-align: right;">Değer & GPS Doğrulama</th>
@@ -912,10 +911,28 @@
               <td style="border: 1px solid #000; padding: 9px; text-align: right;"><span id="pdf-grand-total">-</span> ₺</td>
             </tr>
           </table>
-          <div style="font-size: 11px; color: #333; margin-bottom: 20px;">
+
+          <!-- HOROMETRE GÖSTERGE FOTOĞRAF KANITLARI -->
+          <div id="pdf-photos-section" style="display: none; margin-bottom: 14px; border: 1px solid #000; padding: 10px; background: #fafafa;">
+            <div style="font-size: 11px; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 4px;">
+              Horometre Gösterge Paneli Fotoğraf Kanıtları
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: space-between;">
+              <div id="pdf-start-photo-box" style="display: none; width: 48%; text-align: center;">
+                <div style="font-size: 10px; font-weight: bold; margin-bottom: 4px;">1. İş Başı Sayacı (<span id="pdf-photo-start-val">-</span> h)</div>
+                <img id="pdf-start-photo-img" crossorigin="anonymous" src="" alt="Sabah Sayaç Fotoğrafı" style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #888; border-radius: 4px;">
+              </div>
+              <div id="pdf-end-photo-box" style="display: none; width: 48%; text-align: center;">
+                <div style="font-size: 10px; font-weight: bold; margin-bottom: 4px;">2. İş Bitimi Sayacı (<span id="pdf-photo-end-val">-</span> h)</div>
+                <img id="pdf-end-photo-img" crossorigin="anonymous" src="" alt="Akşam Sayaç Fotoğrafı" style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #888; border-radius: 4px;">
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size: 11px; color: #333; margin-bottom: 18px;">
             * Lansman Dönemi Kampanyası: Platform Hizmet Bedeli %0 (Ücretsiz) | Tedarikçi Toplam Hakediş Tutarı (KDV Dahil): <span id="pdf-payout">-</span> ₺
           </div>
-          <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; font-size: 12px;">
+          <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 24px; font-size: 12px;">
             <div style="text-align: center; width: 45%; border-top: 1px solid #000; padding-top: 6px;">Tedarikçi / Operatör Kaşe & İmza</div>
             <div style="text-align: center; width: 45%; border-top: 1px solid #000; padding-top: 6px;">Müteahhit / Şantiye Şefi Kaşe & İmza</div>
           </div>
@@ -1741,6 +1758,7 @@
 
     async function loadAllData(manualTrigger = false) {
       if (!currentUser) return;
+
       if (currentUser.id) {
         const { data: validUser, error: userErr } = await db
           .from('site_users')
@@ -2145,7 +2163,7 @@
     }
 
     // =========================================================================
-    // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME, PDF İNDİRME & PAYLAŞIM
+    // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME (HOROMETRE FOTOĞRAF KANITLI)
     // =========================================================================
     function openReceiptById(bookingId) {
       const b = allBookings.find(item => item.id === bookingId);
@@ -2189,6 +2207,36 @@
       document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
       document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
 
+      // Horometre Gösterge Fotoğraf Kanıtlarını Fişe Yerleştir
+      const photosSec = document.getElementById('pdf-photos-section');
+      const startBox = document.getElementById('pdf-start-photo-box');
+      const endBox = document.getElementById('pdf-end-photo-box');
+      const startImg = document.getElementById('pdf-start-photo-img');
+      const endImg = document.getElementById('pdf-end-photo-img');
+
+      const hasStartPhoto = Boolean(b.start_photo_url);
+      const hasEndPhoto = Boolean(b.end_photo_url);
+
+      if (hasStartPhoto || hasEndPhoto) {
+        photosSec.style.display = 'block';
+        if (hasStartPhoto) {
+          startBox.style.display = 'block';
+          document.getElementById('pdf-photo-start-val').innerText = b.start_meter ?? '-';
+          startImg.src = b.start_photo_url;
+        } else {
+          startBox.style.display = 'none';
+        }
+        if (hasEndPhoto) {
+          endBox.style.display = 'block';
+          document.getElementById('pdf-photo-end-val').innerText = b.end_meter ?? '-';
+          endImg.src = b.end_photo_url;
+        } else {
+          endBox.style.display = 'none';
+        }
+      } else {
+        photosSec.style.display = 'none';
+      }
+
       document.getElementById('modal-receipt').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -2216,8 +2264,8 @@
           const opt = {
             margin: 10,
             filename: fileName,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+            image: { type: 'jpeg', quality: 0.95 },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: false, backgroundColor: '#ffffff', scrollY: 0 },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
           };
 
