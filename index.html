@@ -31,7 +31,7 @@
         overflow: visible !important;
       }
       #auth-screen, #app-shell, .no-print,
-      #modal-forgot, #modal-settings, #modal-book, #modal-meter, #modal-legal, #modal-chat {
+      #modal-forgot, #modal-settings, #modal-book, #modal-assign, #modal-meter, #modal-legal, #modal-chat {
         display: none !important;
       }
       #modal-receipt {
@@ -443,7 +443,7 @@
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
                 <tr>
-                  <th class="p-3.5">Makine</th>
+                  <th class="p-3.5">Makine / Plaka & Operatör</th>
                   <th class="p-3.5">Müteahhit / Şantiye</th>
                   <th class="p-3.5">Sayaç & Canlı GPS</th>
                   <th class="p-3.5">Matrah + %20 KDV</th>
@@ -586,6 +586,40 @@
       <button onclick="submitBookingRequest()" id="btn-confirm-book" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-xs transition">
         Talebi Tedarikçiye İlet
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: TEDARİKÇİ İŞ KABULÜ — ARAÇ PLAKASI & OPERATÖR ATAMA -->
+  <div id="modal-assign" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">Şantiye Sevk Bilgisi</span>
+          <h3 class="text-base font-bold text-white mt-1">Araç Plakası & Operatör Bilgisi</h3>
+        </div>
+        <button onclick="closeAssignModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <p class="text-slate-400 leading-relaxed">
+        Şantiyeye gidecek aracın <strong class="text-slate-200">plakasını</strong> ve aracı kullanacak <strong class="text-slate-200">operatörün adını</strong> girin. Bu bilgiler müteahhit paneline ve resmi puantaj fişine işlenecektir.
+      </p>
+
+      <form onsubmit="submitSupplierAcceptWithDetails(event)" class="space-y-3">
+        <div>
+          <label class="block text-slate-400 mb-1">Giden Aracın Plakası / Seri No *</label>
+          <input type="text" id="assign-plate" required placeholder="Örn: 07 ABC 123"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono uppercase focus:border-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Aracı Kullanacak Operatörün Adı Soyadı *</label>
+          <input type="text" id="assign-operator" required placeholder="Örn: Ahmet Yılmaz"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-500 focus:outline-none">
+        </div>
+        <button type="submit" id="btn-confirm-assign" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-xs transition flex items-center justify-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Talebi Onayla ve Bilgileri Şantiyeye İlet</span>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -732,7 +766,8 @@
             <strong>Hizmet Alan (Müteahhit):</strong> <span id="pdf-contractor">-</span><br>
             <strong>Şantiye Adresi:</strong> <span id="pdf-site">-</span><br>
             <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
-            <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span>
+            <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span><br>
+            <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span>  |  <strong>Operatör:</strong> <span id="pdf-operator">-</span>
           </div>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px;">
             <tr style="background: #f0f0f0;">
@@ -791,6 +826,7 @@
     let messageCountsByBooking = {};
     let localAvailabilityMap = JSON.parse(localStorage.getItem('santiye360_avail') || '{}');
     let selectedMachineToBook = null;
+    let pendingAssignBookingId = null;
     let activeMeterContext = { bookingId: null, mode: 'start', startMeter: 0, rate: 0, minHours: 4, gps: null };
     let activeChatBooking = null;
     let activeReceiptBooking = null;
@@ -1142,6 +1178,16 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
+    function renderVehicleOperatorBadge(b) {
+      if (!b.vehicle_plate && !b.operator_name) return '';
+      return `
+        <div class="inline-flex flex-wrap items-center gap-2 mt-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px]">
+          ${b.vehicle_plate ? `<span class="text-amber-400 font-mono font-bold">🚛 Plaka: ${escapeHtml(b.vehicle_plate)}</span>` : ''}
+          ${b.operator_name ? `<span class="text-slate-200">👷 Operatör: <strong>${escapeHtml(b.operator_name)}</strong></span>` : ''}
+        </div>
+      `;
+    }
+
     // =========================================================================
     // UYGULAMA İÇİ GERÇEK ZAMANLI SOHBET SİSTEMİ
     // =========================================================================
@@ -1269,7 +1315,7 @@
         titleEl.innerText = "6698 Sayılı KVKK Aydınlatma Metni";
         bodyEl.innerHTML = `
           <p><strong>1. Veri Sorumlusu:</strong> Şantiye360 İş Makinesi Kiralama ve Puantaj Platformu olarak kurumsal ve kişisel verilerinizin güvenliğine önem veriyoruz.</p>
-          <p><strong>2. İşlenen Veriler:</strong> Firma ünvanı, vergi dairesi/numarası, yetkili adı, e-posta, cep telefonu, şantiye adresi, uygulama içi yazışmalar ve anlık GPS koordinatları.</p>
+          <p><strong>2. İşlenen Veriler:</strong> Firma ünvanı, vergi dairesi/numarası, yetkili adı, e-posta, cep telefonu, araç plakası, operatör adı, şantiye adresi, uygulama içi yazışmalar ve anlık GPS koordinatları.</p>
           <p><strong>3. İşleme Amacı:</strong> Müteahhit ve makine tedarikçisi arasında dijital puantaj ve fatura mutabakatı sağlamaktır.</p>
         `;
       } else {
@@ -1512,7 +1558,7 @@
           : `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Şantiyede / Kirada</span>`;
 
         const actionBtn = available
-          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
+          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "'")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
           : `<button disabled class="bg-slate-800 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl cursor-not-allowed">Şu An Meşgul</button>`;
 
         grid.innerHTML += `
@@ -1700,6 +1746,7 @@
               <div>
                 <h4 class="font-bold text-sm text-white">${b.machine_title}</h4>
                 <p class="text-[11px] text-slate-400">Şantiye: ${b.site_address} | Tedarikçi: ${b.supplier_name} (<span class="font-mono">${displayPhone}</span>)</p>
+                ${renderVehicleOperatorBadge(b)}
               </div>
               ${statusBadges[b.status] || ''}
             </div>
@@ -1756,6 +1803,8 @@
       document.getElementById('pdf-site').innerText = b.site_address || '-';
       document.getElementById('pdf-supplier').innerText = b.supplier_name || '-';
       document.getElementById('pdf-machine').innerText = b.machine_title || '-';
+      document.getElementById('pdf-plate').innerText = b.vehicle_plate || 'Belirtilmedi';
+      document.getElementById('pdf-operator').innerText = b.operator_name || 'Belirtilmedi';
       document.getElementById('pdf-start').innerText = b.start_meter ?? '-';
       document.getElementById('pdf-start-gps').innerText = b.start_gps ? `(GPS: ${b.start_gps})` : '';
       document.getElementById('pdf-end').innerText = b.end_meter ?? '-';
@@ -1802,7 +1851,6 @@
           const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
           const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
-          // 1. Öncelik (Mobil iOS/Android & PWA): Yerel Paylaş / Dosyalara Kaydet / WhatsApp'a PDF Gönder menüsü
           if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
             await navigator.share({
               files: [pdfFile],
@@ -1812,7 +1860,6 @@
             return;
           }
 
-          // 2. Öncelik: Blob URL ile doğrudan indirme veya yeni sekmede PDF açma
           const blobUrl = URL.createObjectURL(pdfBlob);
           const link = document.createElement('a');
           link.href = blobUrl;
@@ -1821,7 +1868,6 @@
           link.click();
           document.body.removeChild(link);
 
-          // Mobil tarayıcı download özelliğini engellediyse PDF'i doğrudan tam ekran aç
           if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
             window.open(blobUrl, '_blank');
           }
@@ -1854,6 +1900,7 @@
         `• Müteahhit: ${b.contractor_name}\n` +
         `• Tedarikçi: ${b.supplier_name}\n` +
         `• Makine: ${b.machine_title}\n` +
+        `• Plaka / Operatör: ${b.vehicle_plate || '-'} / ${b.operator_name || '-'}\n` +
         `• Şantiye: ${b.site_address}\n` +
         `• Sayaç: ${b.start_meter} h → ${b.end_meter} h (${b.billed_hours} Saat)\n` +
         `• Matrah: ${fin.subtotal.toLocaleString('tr-TR')} ₺ + %20 KDV: ${fin.vat.toLocaleString('tr-TR')} ₺\n` +
@@ -2029,13 +2076,14 @@
         if (b.status === 'pending') {
           actionArea = `
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="supplierAcceptJob('${b.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs">Talebi Kabul Et & Operatör Ata</button>
+              <button onclick="openAssignModal('${b.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs">Talebi Kabul Et & Plaka / Operatör Gir</button>
               ${chatBtn}
             </div>`;
         } else if (b.status === 'accepted') {
           actionArea = `
             <div class="flex flex-wrap items-center gap-2">
               <button onclick='openMeterModal("${b.id}", "start", 0, ${b.hourly_rate}, ${b.min_hours})' class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 1. Şantiyeye Vardım: Sabah GPS & Sayacı Gir</button>
+              <button onclick="openAssignModal('${b.id}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs">Plaka/Operatör Düzenle</button>
               ${chatBtn}
             </div>`;
         } else if (b.status === 'started') {
@@ -2078,6 +2126,7 @@
                 <h4 class="font-bold text-sm text-white">${b.machine_title}</h4>
                 <p class="text-[11px] text-slate-400">Müteahhit: ${b.contractor_name} (<span class="font-mono">${displayPhone}</span>)</p>
                 <p class="text-[11px] text-amber-400">Şantiye: ${b.site_address}</p>
+                ${renderVehicleOperatorBadge(b)}
               </div>
               <div class="text-right text-xs font-mono space-y-1">
                 <div class="text-white font-bold">${Number(b.hourly_rate).toLocaleString('tr-TR')} ₺ / saat (+KDV)</div>
@@ -2093,14 +2142,59 @@
       });
     }
 
-    async function supplierAcceptJob(id) {
-      await db.from('site_bookings').update({ status: 'accepted' }).eq('id', id);
+    function openAssignModal(bookingId) {
+      pendingAssignBookingId = bookingId;
+      const existing = allBookings.find(b => b.id === bookingId);
+      document.getElementById('assign-plate').value = existing && existing.vehicle_plate ? existing.vehicle_plate : '';
+      document.getElementById('assign-operator').value = existing && existing.operator_name ? existing.operator_name : '';
+      document.getElementById('modal-assign').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAssignModal() {
+      document.getElementById('modal-assign').classList.add('hidden');
+      pendingAssignBookingId = null;
+    }
+
+    async function submitSupplierAcceptWithDetails(e) {
+      e.preventDefault();
+      if (!pendingAssignBookingId) return;
+
+      const plate = document.getElementById('assign-plate').value.trim().toUpperCase();
+      const operatorName = document.getElementById('assign-operator').value.trim();
+      if (!plate || !operatorName) return alert("Lütfen araç plakasını ve operatör adını girin.");
+
+      const btn = document.getElementById('btn-confirm-assign');
+      btn.disabled = true;
+      btn.innerText = "Kaydediliyor...";
+
+      const existing = allBookings.find(b => b.id === pendingAssignBookingId);
+      const isAlreadyAccepted = existing && existing.status !== 'pending';
+
+      const { error } = await db.from('site_bookings').update({
+        status: isAlreadyAccepted ? existing.status : 'accepted',
+        vehicle_plate: plate,
+        operator_name: operatorName
+      }).eq('id', pendingAssignBookingId);
+
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Talebi Onayla ve Bilgileri Şantiyeye İlet</span>`;
+
+      if (error) {
+        alert("Kayıt hatası: " + error.message);
+        return;
+      }
+
       await db.from('site_messages').insert([{
-        booking_id: id,
+        booking_id: pendingAssignBookingId,
         sender_role: 'supplier',
         sender_name: currentUser.name,
-        message_text: `✓ Talebiniz kabul edildi. Operatörümüz ve makinemiz şantiyeye sevk ediliyor.`
+        message_text: isAlreadyAccepted
+          ? `🔄 Sevk bilgileri güncellendi — Araç Plakası: ${plate} | Operatör: ${operatorName}`
+          : `✓ Talebiniz kabul edildi. Şantiyeye gelecek araç plakası: ${plate} | Operatör: ${operatorName}`
       }]);
+
+      closeAssignModal();
       loadAllData();
     }
 
@@ -2112,7 +2206,7 @@
 
       if (mode === 'start') {
         document.getElementById('mtr-step-badge').innerText = "1. Adım: Sabah İş Başlangıcı";
-        document.getElementById('mtr-modal-title').innerText = "Başlangıç Horometresi & Canlı GPS";
+        document.getElementById('mtr-modal-title').innerText = "Başlangıç Horometresini Girin";
       } else {
         document.getElementById('mtr-step-badge').innerText = "2. Adım: Paydos / İş Bitimi";
         document.getElementById('mtr-modal-title').innerText = `Bitiş Sayacı & GPS (Başlangıç: ${startMeter} h)`;
@@ -2227,7 +2321,10 @@
 
         tbody.innerHTML += `
           <tr class="hover:bg-slate-800/40">
-            <td class="p-3.5 font-bold text-white">${b.machine_title}</td>
+            <td class="p-3.5">
+              <div class="font-bold text-white">${b.machine_title}</div>
+              ${renderVehicleOperatorBadge(b)}
+            </td>
             <td class="p-3.5 text-slate-300">${b.contractor_name}<br><span class="text-[10px] text-slate-500">${b.site_address}</span></td>
             <td class="p-3.5 font-mono text-slate-300 space-y-1">
               <div>Başlangıç: ${b.start_meter || '-'}h ${b.start_gps ? formatGpsBadge(b.start_gps) : ''}</div>
