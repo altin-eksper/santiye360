@@ -1741,6 +1741,18 @@
 
     async function loadAllData(manualTrigger = false) {
       if (!currentUser) return;
+      if (currentUser.id) {
+        const { data: validUser, error: userErr } = await db
+          .from('site_users')
+          .select('id')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+
+        if (!userErr && !validUser) {
+          logout();
+          return;
+        }
+      }
 
       const { data: usersData } = await db.from('site_users').select('id, email, role, company_name, phone, tax_info, is_verified').order('created_at', { ascending: false });
       allUsersList = usersData || [];
