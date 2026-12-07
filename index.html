@@ -238,8 +238,13 @@
                 <option value="all">Tüm Makineler</option>
                 <option value="manitou">Teleskopik Yükleyici (Manitou)</option>
                 <option value="crane">Mobil Vinç / Hiyap</option>
+                <option value="aerial_lift">Sepetli Vinç / Makaslı Platform</option>
                 <option value="backhoe_loader">Beko Loder (Kepçe)</option>
-                <option value="excavator">Ekskavatör</option>
+                <option value="excavator">Ekskavatör (Paletli / Lastikli)</option>
+                <option value="mini_excavator">Mini Ekskavatör / Bobcat</option>
+                <option value="forklift">Forklift (Dizel / Akülü)</option>
+                <option value="dump_truck">Hafriyat Kamyonu / Kırkayak</option>
+                <option value="roller_grader">Silindir / Greyder / Dozer</option>
                 <option value="lowbed">Lowbed Nakliye</option>
               </select>
             </div>
@@ -324,9 +329,14 @@
                 <select id="sup-mach-cat" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
                   <option value="manitou">Teleskopik Yükleyici (Manitou)</option>
                   <option value="crane">Mobil Vinç / Hiyap</option>
+                  <option value="aerial_lift">Sepetli Vinç / Makaslı Platform</option>
                   <option value="backhoe_loader">Beko Loder (Kepçe)</option>
-                  <option value="excavator">Ekskavatör</option>
-                  <option value="lowbed">Lowbed</option>
+                  <option value="excavator">Ekskavatör (Paletli / Lastikli)</option>
+                  <option value="mini_excavator">Mini Ekskavatör / Bobcat</option>
+                  <option value="forklift">Forklift (Dizel / Akülü)</option>
+                  <option value="dump_truck">Hafriyat Kamyonu / Kırkayak</option>
+                  <option value="roller_grader">Silindir / Greyder / Dozer</option>
+                  <option value="lowbed">Lowbed Nakliye</option>
                 </select>
               </div>
               
@@ -767,7 +777,7 @@
             <strong>Şantiye Adresi:</strong> <span id="pdf-site">-</span><br>
             <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
             <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span><br>
-            <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span>  |  <strong>Operatör:</strong> <span id="pdf-operator">-</span>
+            <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span> &nbsp;|&nbsp; <strong>Operatör:</strong> <span id="pdf-operator">-</span>
           </div>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px;">
             <tr style="background: #f0f0f0;">
@@ -831,6 +841,20 @@
     let activeChatBooking = null;
     let activeReceiptBooking = null;
     let chatSubscription = null;
+
+    // Kategori Bazlı Varsayılan Görseller
+    const CATEGORY_DEFAULT_IMAGES = {
+      manitou: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=600&q=80",
+      crane: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+      aerial_lift: "https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=600&q=80",
+      backhoe_loader: "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80",
+      excavator: "https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=600&q=80",
+      mini_excavator: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80",
+      forklift: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+      dump_truck: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80",
+      roller_grader: "https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=600&q=80",
+      lowbed: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=600&q=80"
+    };
 
     // =========================================================================
     // SUPABASE OTOMATİK CANLI TUTMA (UPTIME KEEP-ALIVE PING)
@@ -1549,7 +1573,7 @@
       }
 
       filtered.forEach(m => {
-        const img = m.image_url || 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=600&q=80';
+        const img = m.image_url || CATEGORY_DEFAULT_IMAGES[m.category] || CATEGORY_DEFAULT_IMAGES.manitou;
         const cityText = m.city || 'Antalya';
         const available = isMachineAvailable(m);
 
@@ -1558,7 +1582,7 @@
           : `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Şantiyede / Kirada</span>`;
 
         const actionBtn = available
-          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "'")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
+          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
           : `<button disabled class="bg-slate-800 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl cursor-not-allowed">Şu An Meşgul</button>`;
 
         grid.innerHTML += `
@@ -1938,7 +1962,7 @@
       const fuelInc = document.getElementById('sup-mach-fuel').checked;
       const file = document.getElementById('sup-mach-file').files[0];
 
-      let imageUrl = "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80";
+      let imageUrl = CATEGORY_DEFAULT_IMAGES[category] || CATEGORY_DEFAULT_IMAGES.manitou;
 
       if (file) {
         const fileName = `mach_${Date.now()}_${file.name}`;
@@ -1983,10 +2007,11 @@
       myMachines.forEach(m => {
         const available = isMachineAvailable(m);
         const cityText = m.city || 'Antalya';
+        const thumbImg = m.image_url || CATEGORY_DEFAULT_IMAGES[m.category] || CATEGORY_DEFAULT_IMAGES.manitou;
         fleetContainer.innerHTML += `
           <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-3">
-              <img src="${m.image_url || 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=200&q=80'}" class="w-12 h-12 rounded-lg object-cover border border-slate-800">
+              <img src="${thumbImg}" class="w-12 h-12 rounded-lg object-cover border border-slate-800">
               <div>
                 <div class="font-bold text-white flex items-center gap-2">
                   <span>${m.title}</span>
