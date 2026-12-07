@@ -22,14 +22,39 @@
     .font-mono { font-family: 'JetBrains+Mono', monospace; }
 
     @media print {
-      body * { visibility: hidden; }
-      #printable-receipt, #printable-receipt * { visibility: visible; }
-      #printable-receipt {
-        position: absolute; left: 0; top: 0; width: 100%;
-        background: #ffffff !important; color: #000000 !important;
-        padding: 24px; display: block !important;
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        height: auto !important;
+        overflow: visible !important;
       }
-      .no-print { display: none !important; }
+      #auth-screen, #app-shell, .no-print,
+      #modal-forgot, #modal-settings, #modal-book, #modal-meter, #modal-legal, #modal-chat {
+        display: none !important;
+      }
+      #modal-receipt {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+        max-height: none !important;
+      }
+      #receipt-modal-card {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      #printable-receipt {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
     }
   </style>
 </head>
@@ -436,7 +461,7 @@
   </div>
 
   <!-- MODAL 0A: ŞİFREMİ UNUTTUM / YENİLE -->
-  <div id="modal-forgot" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-forgot" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -474,7 +499,7 @@
   </div>
 
   <!-- MODAL 0B: HESAP & SİSTEM AYARLARI -->
-  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-xs max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -484,7 +509,6 @@
         <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Kurumsal Profil & Şifre Güncelleme Formu -->
       <form onsubmit="handleSaveSettings(event)" class="space-y-3">
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-3">
           <div class="font-bold text-amber-400 text-[11px] uppercase tracking-wider">1. Firma & İletişim Bilgileri</div>
@@ -543,7 +567,7 @@
   </div>
 
   <!-- MODAL 1: REZERVASYON TALEBİ -->
-  <div id="modal-book" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-book" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-base font-bold text-white">Şantiyeye Makine Çağır</h3>
@@ -565,7 +589,7 @@
   </div>
 
   <!-- MODAL 2: OPERATÖR CANLI GPS & SAYAÇ -->
-  <div id="modal-meter" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-meter" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
@@ -612,7 +636,7 @@
   </div>
 
   <!-- MODAL 3: KVKK & KİRALAMA ÇERÇEVE SÖZLEŞMESİ -->
-  <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 id="legal-modal-title" class="text-base font-bold text-amber-400">Yasal Bilgilendirme</h3>
@@ -626,7 +650,7 @@
   </div>
 
   <!-- MODAL 4: UYGULAMA İÇİ CANLI İŞ EMRİ SOHBETİ -->
-  <div id="modal-chat" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-chat" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-5 shadow-2xl flex flex-col max-h-[85vh]">
       
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -664,63 +688,95 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- RESMİ PUANTAJ & %20 KDV HAKEDİŞ FİŞİ (PDF YAZDIRMA ŞABLONU)          -->
+  <!-- MODAL 5: MOBİL & MASAÜSTÜ UYUMLU RESMİ PUANTAJ & HAKEDİŞ FİŞİ         -->
   <!-- ===================================================================== -->
-  <div id="printable-receipt" class="hidden">
-    <div style="border: 2px solid #000; padding: 24px; font-family: sans-serif; max-width: 800px; margin: 0 auto; color: #000;">
-      <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 16px;">
-        <div>
-          <h1 style="font-size: 19px; font-weight: bold; margin: 0;">ŞANTİYE 360 - RESMİ PUANTAJ & HAKEDİŞ FİŞİ</h1>
-          <p style="font-size: 11px; color: #555; margin: 4px 0 0 0;">Canlı Uydu (GPS) ve Horometre Fotoğraf Doğrulamalı Mali Mutabakat Belgesi</p>
+  <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div id="receipt-modal-card" class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
+      
+      <!-- Üst Aksiyon Barı (Yazdırırken Gizlenir) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 no-print">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-check-2" class="w-5 h-5 text-amber-400"></i>
+          <span class="text-sm font-bold text-white">Resmi Puantaj & Hakediş Fişi</span>
         </div>
-        <div style="text-align: right; font-size: 12px;">
-          <div><strong>Tarih:</strong> <span id="pdf-date">-</span></div>
-          <div><strong>Belge No:</strong> <span id="pdf-id">-</span></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="shareReceiptViaWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>WhatsApp / Paylaş</span>
+          </button>
+          <button type="button" onclick="triggerReceiptPrint()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>PDF / Yazdır</span>
+          </button>
+          <button type="button" onclick="closeReceiptModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
-      <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.6;">
-        <strong>Hizmet Alan (Müteahhit):</strong> <span id="pdf-contractor">-</span><br>
-        <strong>Şantiye Adresi:</strong> <span id="pdf-site">-</span><br>
-        <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
-        <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span>
+
+      <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 text-[11px] text-amber-300 no-print">
+        📱 <strong>Mobil İpucu:</strong> Telefonunuzda PDF olarak kaydetmek için <strong>"PDF / Yazdır"</strong> butonuna basıp açılan ekranda <em>"PDF Olarak Kaydet"</em> seçebilir veya <strong>"WhatsApp / Paylaş"</strong> ile doğrudan karşı firmaya gönderebilirsiniz.
       </div>
-      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
-        <tr style="background: #f0f0f0;">
-          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Puantaj & Mali Kalem</th>
-          <th style="border: 1px solid #000; padding: 8px; text-align: right;">Değer & GPS Doğrulama</th>
-        </tr>
-        <tr>
-          <td style="border: 1px solid #000; padding: 8px;">İş Başı Horometre Sayacı</td>
-          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-start">-</span> h <span id="pdf-start-gps" style="font-size: 11px; color: #444;"></span></td>
-        </tr>
-        <tr>
-          <td style="border: 1px solid #000; padding: 8px;">İş Sonu Horometre Sayacı</td>
-          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-end">-</span> h <span id="pdf-end-gps" style="font-size: 11px; color: #444;"></span></td>
-        </tr>
-        <tr>
-          <td style="border: 1px solid #000; padding: 8px;">Faturalandırılan Süre × Birim Ücret</td>
-          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-hours">-</span> Saat × <span id="pdf-rate">-</span> ₺</td>
-        </tr>
-        <tr>
-          <td style="border: 1px solid #000; padding: 8px;">Ara Toplam (KDV Hariç Matrah)</td>
-          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-subtotal">-</span> ₺</td>
-        </tr>
-        <tr>
-          <td style="border: 1px solid #000; padding: 8px;">Hesaplanan KDV (%20)</td>
-          <td style="border: 1px solid #000; padding: 8px; text-align: right;"><span id="pdf-vat">-</span> ₺</td>
-        </tr>
-        <tr style="background: #f0f0f0; font-weight: bold; font-size: 15px;">
-          <td style="border: 1px solid #000; padding: 10px;">GENEL TOPLAM (KDV DAHİL FATURA TUTARI)</td>
-          <td style="border: 1px solid #000; padding: 10px; text-align: right;"><span id="pdf-grand-total">-</span> ₺</td>
-        </tr>
-      </table>
-      <div style="font-size: 11px; color: #444; margin-bottom: 24px;">
-        * Lansman Dönemi Kampanyası: Platform Hizmet Bedeli %0 (Ücretsiz) | Tedarikçi Toplam Hakediş Tutarı (KDV Dahil): <span id="pdf-payout">-</span> ₺
+
+      <!-- Yazdırılabilir Beyaz Belge Alanı -->
+      <div id="printable-receipt" class="bg-white text-black rounded-2xl overflow-x-auto">
+        <div style="border: 2px solid #000; padding: 20px; font-family: sans-serif; color: #000; min-width: 300px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 14px;">
+            <div>
+              <h1 style="font-size: 17px; font-weight: bold; margin: 0;">ŞANTİYE 360 - RESMİ PUANTAJ & HAKEDİŞ FİŞİ</h1>
+              <p style="font-size: 11px; color: #444; margin: 4px 0 0 0;">Canlı Uydu (GPS) ve Horometre Fotoğraf Doğrulamalı Mali Mutabakat Belgesi</p>
+            </div>
+            <div style="text-align: right; font-size: 12px;">
+              <div><strong>Tarih:</strong> <span id="pdf-date">-</span></div>
+              <div><strong>Belge No:</strong> <span id="pdf-id">-</span></div>
+            </div>
+          </div>
+          <div style="margin-bottom: 14px; font-size: 12px; line-height: 1.6;">
+            <strong>Hizmet Alan (Müteahhit):</strong> <span id="pdf-contractor">-</span><br>
+            <strong>Şantiye Adresi:</strong> <span id="pdf-site">-</span><br>
+            <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
+            <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px;">
+            <tr style="background: #f0f0f0;">
+              <th style="border: 1px solid #000; padding: 7px; text-align: left;">Puantaj & Mali Kalem</th>
+              <th style="border: 1px solid #000; padding: 7px; text-align: right;">Değer & GPS Doğrulama</th>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 7px;">İş Başı Horometre Sayacı</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-start">-</span> h <span id="pdf-start-gps" style="font-size: 10px; color: #444;"></span></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 7px;">İş Sonu Horometre Sayacı</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-end">-</span> h <span id="pdf-end-gps" style="font-size: 10px; color: #444;"></span></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 7px;">Faturalandırılan Süre × Birim Ücret</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-hours">-</span> Saat × <span id="pdf-rate">-</span> ₺</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 7px;">Ara Toplam (KDV Hariç Matrah)</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-subtotal">-</span> ₺</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 7px;">Hesaplanan KDV (%20)</td>
+              <td style="border: 1px solid #000; padding: 7px; text-align: right;"><span id="pdf-vat">-</span> ₺</td>
+            </tr>
+            <tr style="background: #f0f0f0; font-weight: bold; font-size: 14px;">
+              <td style="border: 1px solid #000; padding: 9px;">GENEL TOPLAM (KDV DAHİL FATURA TUTARI)</td>
+              <td style="border: 1px solid #000; padding: 9px; text-align: right;"><span id="pdf-grand-total">-</span> ₺</td>
+            </tr>
+          </table>
+          <div style="font-size: 11px; color: #333; margin-bottom: 20px;">
+            * Lansman Dönemi Kampanyası: Platform Hizmet Bedeli %0 (Ücretsiz) | Tedarikçi Toplam Hakediş Tutarı (KDV Dahil): <span id="pdf-payout">-</span> ₺
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; font-size: 12px;">
+            <div style="text-align: center; width: 45%; border-top: 1px solid #000; padding-top: 6px;">Tedarikçi / Operatör Kaşe & İmza</div>
+            <div style="text-align: center; width: 45%; border-top: 1px solid #000; padding-top: 6px;">Müteahhit / Şantiye Şefi Kaşe & İmza</div>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; justify-content: space-between; margin-top: 36px; font-size: 13px;">
-        <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Tedarikçi / Operatör Kaşe & İmza</div>
-        <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Müteahhit / Şantiye Şefi Kaşe & İmza</div>
-      </div>
+
     </div>
   </div>
 
@@ -740,6 +796,7 @@
     let selectedMachineToBook = null;
     let activeMeterContext = { bookingId: null, mode: 'start', startMeter: 0, rate: 0, minHours: 4, gps: null };
     let activeChatBooking = null;
+    let activeReceiptBooking = null;
     let chatSubscription = null;
 
     // =========================================================================
@@ -1458,7 +1515,7 @@
           : `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Şantiyede / Kirada</span>`;
 
         const actionBtn = available
-          ? `<button onclick='openBookModal(${JSON.stringify(m)})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
+          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "'")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
           : `<button disabled class="bg-slate-800 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl cursor-not-allowed">Şu An Meşgul</button>`;
 
         grid.innerHTML += `
@@ -1628,8 +1685,8 @@
         } else if (b.status === 'approved') {
           actionBtns = `
             <div class="flex flex-wrap items-center gap-2 mt-3">
-              <button onclick='printBookingPdf(${JSON.stringify(b)})' class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi Yazdır / PDF
+              <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
               </button>
               ${chatBtn}
             </div>
@@ -1685,25 +1742,74 @@
       loadAllData();
     }
 
-    function printBookingPdf(b) {
+    // =========================================================================
+    // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME, PDF YAZDIRMA & WHATSAPP PAYLAŞIM
+    // =========================================================================
+    function openReceiptById(bookingId) {
+      const b = allBookings.find(item => item.id === bookingId);
+      if (!b) return alert("Puantaj kaydı bulunamadı.");
+      activeReceiptBooking = b;
+
       const fin = calcFinancials(b.total_amount);
-      document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('tr-TR');
+      const docDate = b.end_time ? new Date(b.end_time).toLocaleDateString('tr-TR') : new Date().toLocaleDateString('tr-TR');
+
+      document.getElementById('pdf-date').innerText = docDate;
       document.getElementById('pdf-id').innerText = b.id.slice(0, 8).toUpperCase();
-      document.getElementById('pdf-contractor').innerText = b.contractor_name;
-      document.getElementById('pdf-site').innerText = b.site_address;
-      document.getElementById('pdf-supplier').innerText = b.supplier_name;
-      document.getElementById('pdf-machine').innerText = b.machine_title;
-      document.getElementById('pdf-start').innerText = b.start_meter;
+      document.getElementById('pdf-contractor').innerText = b.contractor_name || '-';
+      document.getElementById('pdf-site').innerText = b.site_address || '-';
+      document.getElementById('pdf-supplier').innerText = b.supplier_name || '-';
+      document.getElementById('pdf-machine').innerText = b.machine_title || '-';
+      document.getElementById('pdf-start').innerText = b.start_meter ?? '-';
       document.getElementById('pdf-start-gps').innerText = b.start_gps ? `(GPS: ${b.start_gps})` : '';
-      document.getElementById('pdf-end').innerText = b.end_meter;
+      document.getElementById('pdf-end').innerText = b.end_meter ?? '-';
       document.getElementById('pdf-end-gps').innerText = b.end_gps ? `(GPS: ${b.end_gps})` : '';
-      document.getElementById('pdf-hours').innerText = b.billed_hours;
-      document.getElementById('pdf-rate').innerText = Number(b.hourly_rate).toLocaleString('tr-TR');
+      document.getElementById('pdf-hours').innerText = b.billed_hours ?? 0;
+      document.getElementById('pdf-rate').innerText = Number(b.hourly_rate || 0).toLocaleString('tr-TR');
       document.getElementById('pdf-subtotal').innerText = fin.subtotal.toLocaleString('tr-TR');
       document.getElementById('pdf-vat').innerText = fin.vat.toLocaleString('tr-TR');
       document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
       document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
-      window.print();
+
+      document.getElementById('modal-receipt').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('modal-receipt').classList.add('hidden');
+      activeReceiptBooking = null;
+    }
+
+    function triggerReceiptPrint() {
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    function shareReceiptViaWhatsApp() {
+      if (!activeReceiptBooking) return;
+      const b = activeReceiptBooking;
+      const fin = calcFinancials(b.total_amount);
+      const docNo = b.id.slice(0, 8).toUpperCase();
+
+      const summaryText =
+        `📄 *ŞANTİYE360 RESMİ PUANTAJ & HAKEDİŞ FİŞİ*\n` +
+        `• Belge No: #${docNo}\n` +
+        `• Müteahhit: ${b.contractor_name}\n` +
+        `• Tedarikçi: ${b.supplier_name}\n` +
+        `• Makine: ${b.machine_title}\n` +
+        `• Şantiye: ${b.site_address}\n` +
+        `• Sayaç: ${b.start_meter} h → ${b.end_meter} h (${b.billed_hours} Saat)\n` +
+        `• Matrah: ${fin.subtotal.toLocaleString('tr-TR')} ₺ + %20 KDV: ${fin.vat.toLocaleString('tr-TR')} ₺\n` +
+        `• *KDV Dahil Genel Toplam: ${fin.grandTotal.toLocaleString('tr-TR')} ₺*\n` +
+        `• Platform Hizmet Bedeli: %0 (Lansman Özel)\n` +
+        `🔗 ${window.location.origin}`;
+
+      const targetPhone = (currentUser && currentUser.role === 'supplier') ? b.contractor_phone : b.supplier_phone;
+      const cleanPhone = formatTrPhoneForWa(targetPhone);
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(summaryText)}`
+        : `https://wa.me/?text=${encodeURIComponent(summaryText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
     // =========================================================================
@@ -1885,14 +1991,24 @@
           actionArea = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs text-amber-400 font-semibold">Müteahhit Sayaç & KDV Onayı Bekleniyor...</span>
-              ${chatBtn}
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-400"></i> Puantaj Taslağı
+                </button>
+                ${chatBtn}
+              </div>
             </div>`;
         } else if (b.status === 'approved') {
           const fin = calcFinancials(b.total_amount);
           actionArea = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Hakediş (%0 Komisyon): ${fin.subtotal.toLocaleString('tr-TR')} ₺ + KDV</span>
-              ${chatBtn}
+            <div class="space-y-2.5">
+              <div class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Hakediş (%0 Komisyon): ${fin.subtotal.toLocaleString('tr-TR')} ₺ + KDV = ${fin.grandTotal.toLocaleString('tr-TR')} ₺</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
+                </button>
+                ${chatBtn}
+              </div>
             </div>`;
         }
 
@@ -2067,9 +2183,12 @@
             <td class="p-3.5 font-mono text-emerald-400 font-bold">0 ₺ (%0)</td>
             <td class="p-3.5 space-y-1.5">
               <div><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 uppercase text-[10px]">${b.status}</span></div>
-              <button onclick="openChatModal('${b.id}')" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold hover:bg-amber-500/30">
-                Sohbeti İncele (${msgCount})
-              </button>
+              <div class="flex flex-wrap gap-1">
+                <button onclick="openChatModal('${b.id}')" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold hover:bg-amber-500/30">
+                  Sohbet (${msgCount})
+                </button>
+                ${b.total_amount ? `<button onclick="openReceiptById('${b.id}')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold hover:bg-emerald-500/30">Fiş</button>` : ''}
+              </div>
             </td>
           </tr>
         `;
