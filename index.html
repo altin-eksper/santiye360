@@ -17,6 +17,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="turkey-data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     body { font-family: 'Inter', sans-serif; }
     .font-mono { font-family: 'JetBrains+Mono', monospace; }
@@ -701,21 +702,17 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="shareReceiptViaWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-            <span>WhatsApp / Paylaş</span>
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>WhatsApp Özet</span>
           </button>
-          <button type="button" onclick="triggerReceiptPrint()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
-            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-            <span>PDF / Yazdır</span>
+          <button type="button" id="btn-download-pdf" onclick="triggerReceiptPrint()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>PDF İndir / Paylaş</span>
           </button>
           <button type="button" onclick="closeReceiptModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
-      </div>
-
-      <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 text-[11px] text-amber-300 no-print">
-        📱 <strong>Mobil İpucu:</strong> Telefonunuzda PDF olarak kaydetmek için <strong>"PDF / Yazdır"</strong> butonuna basıp açılan ekranda <em>"PDF Olarak Kaydet"</em> seçebilir veya <strong>"WhatsApp / Paylaş"</strong> ile doğrudan karşı firmaya gönderebilirsiniz.
       </div>
 
       <!-- Yazdırılabilir Beyaz Belge Alanı -->
@@ -1515,7 +1512,7 @@
           : `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Şantiyede / Kirada</span>`;
 
         const actionBtn = available
-          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "'")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
+          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
           : `<button disabled class="bg-slate-800 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl cursor-not-allowed">Şu An Meşgul</button>`;
 
         grid.innerHTML += `
@@ -1686,7 +1683,7 @@
           actionBtns = `
             <div class="flex flex-wrap items-center gap-2 mt-3">
               <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
+                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
               </button>
               ${chatBtn}
             </div>
@@ -1743,7 +1740,7 @@
     }
 
     // =========================================================================
-    // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME, PDF YAZDIRMA & WHATSAPP PAYLAŞIM
+    // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME, PDF İNDİRME & PAYLAŞIM
     // =========================================================================
     function openReceiptById(bookingId) {
       const b = allBookings.find(item => item.id === bookingId);
@@ -1779,10 +1776,70 @@
       activeReceiptBooking = null;
     }
 
-    function triggerReceiptPrint() {
-      setTimeout(() => {
-        window.print();
-      }, 150);
+    async function triggerReceiptPrint() {
+      const element = document.getElementById('printable-receipt');
+      const btn = document.getElementById('btn-download-pdf');
+      if (!element) return;
+
+      const docNo = activeReceiptBooking ? activeReceiptBooking.id.slice(0, 8).toUpperCase() : 'FIS';
+      const fileName = `Santiye360_Puantaj_${docNo}.pdf`;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>Hazırlanıyor...</span>`;
+      }
+
+      try {
+        if (typeof html2pdf !== 'undefined') {
+          const opt = {
+            margin: 10,
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          };
+
+          const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
+          const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+          // 1. Öncelik (Mobil iOS/Android & PWA): Yerel Paylaş / Dosyalara Kaydet / WhatsApp'a PDF Gönder menüsü
+          if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+            await navigator.share({
+              files: [pdfFile],
+              title: `Şantiye360 Puantaj Fişi #${docNo}`,
+              text: `Şantiye360 Resmi Puantaj & Hakediş Belgesi (#${docNo})`
+            });
+            return;
+          }
+
+          // 2. Öncelik: Blob URL ile doğrudan indirme veya yeni sekmede PDF açma
+          const blobUrl = URL.createObjectURL(pdfBlob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          // Mobil tarayıcı download özelliğini engellediyse PDF'i doğrudan tam ekran aç
+          if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            window.open(blobUrl, '_blank');
+          }
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        console.warn("PDF oluşturma uyarısı:", err);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<i data-lucide="download" class="w-3.5 h-3.5"></i><span>PDF İndir / Paylaş</span>`;
+          lucide.createIcons();
+        }
+      }
+
+      window.print();
     }
 
     function shareReceiptViaWhatsApp() {
@@ -2005,7 +2062,7 @@
               <div class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Hakediş (%0 Komisyon): ${fin.subtotal.toLocaleString('tr-TR')} ₺ + KDV = ${fin.grandTotal.toLocaleString('tr-TR')} ₺</div>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
-                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
+                  <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
                 </button>
                 ${chatBtn}
               </div>
