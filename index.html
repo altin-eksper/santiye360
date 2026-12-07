@@ -2165,78 +2165,98 @@
     // =========================================================================
     // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME (HOROMETRE FOTOĞRAF KANITLI)
     // =========================================================================
-    function openReceiptById(bookingId) {
-      const b = allBookings.find(item => item.id === bookingId);
-      if (!b) return alert("Puantaj kaydı bulunamadı.");
-      activeReceiptBooking = b;
+    async function imageUrlToBase64(url) {
+  if (!url) return '';
+  try {
+    const res = await fetch(url, { mode: 'cors' });
+    const blob = await res.blob();
+    return await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result || url);
+      reader.onerror = () => resolve(url);
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) {
+    return url;
+  }
+}
 
-      const fin = calcFinancials(b.total_amount);
-      const tFee = Number(b.transport_fee || 0);
-      const workSub = Math.max(0, fin.subtotal - tFee);
-      const docDate = b.end_time ? new Date(b.end_time).toLocaleDateString('tr-TR') : new Date().toLocaleDateString('tr-TR');
+async function openReceiptById(bookingId) {
+  const b = allBookings.find(item => item.id === bookingId);
+  if (!b) return alert("Puantaj kaydı bulunamadı.");
+  activeReceiptBooking = b;
 
-      document.getElementById('pdf-date').innerText = docDate;
-      document.getElementById('pdf-id').innerText = b.id.slice(0, 8).toUpperCase();
-      document.getElementById('pdf-contractor').innerText = b.contractor_name || '-';
-      document.getElementById('pdf-site').innerText = b.site_address || '-';
-      document.getElementById('pdf-schedule').innerText = (b.scheduled_date || b.scheduled_time)
-        ? `${b.scheduled_date || ''} ${b.scheduled_time || ''}`.trim()
-        : 'Anlık Sevk';
-      document.getElementById('pdf-supplier').innerText = b.supplier_name || '-';
-      document.getElementById('pdf-machine').innerText = b.machine_title || '-';
-      document.getElementById('pdf-plate').innerText = b.vehicle_plate || 'Belirtilmedi';
-      document.getElementById('pdf-operator').innerText = b.operator_name || 'Belirtilmedi';
-      document.getElementById('pdf-start').innerText = b.start_meter ?? '-';
-      document.getElementById('pdf-start-gps').innerText = b.start_gps ? `(GPS: ${b.start_gps})` : '';
-      document.getElementById('pdf-end').innerText = b.end_meter ?? '-';
-      document.getElementById('pdf-end-gps').innerText = b.end_gps ? `(GPS: ${b.end_gps})` : '';
-      document.getElementById('pdf-hours').innerText = b.billed_hours ?? 0;
-      document.getElementById('pdf-rate').innerText = Number(b.hourly_rate || 0).toLocaleString('tr-TR');
-      document.getElementById('pdf-work-subtotal').innerText = workSub.toLocaleString('tr-TR');
+  const fin = calcFinancials(b.total_amount);
+  const tFee = Number(b.transport_fee || 0);
+  const workSub = Math.max(0, fin.subtotal - tFee);
+  const docDate = b.end_time ? new Date(b.end_time).toLocaleDateString('tr-TR') : new Date().toLocaleDateString('tr-TR');
 
-      const tRow = document.getElementById('pdf-transport-row');
-      if (tFee > 0) {
-        tRow.style.display = '';
-        document.getElementById('pdf-transport-fee').innerText = tFee.toLocaleString('tr-TR');
-      } else {
-        tRow.style.display = 'none';
-      }
+  document.getElementById('pdf-date').innerText = docDate;
+  document.getElementById('pdf-id').innerText = b.id.slice(0, 8).toUpperCase();
+  document.getElementById('pdf-contractor').innerText = b.contractor_name || '-';
+  document.getElementById('pdf-site').innerText = b.site_address || '-';
+  document.getElementById('pdf-schedule').innerText = (b.scheduled_date || b.scheduled_time)
+    ? `${b.scheduled_date || ''} ${b.scheduled_time || ''}`.trim()
+    : 'Anlık Sevk';
+  document.getElementById('pdf-supplier').innerText = b.supplier_name || '-';
+  document.getElementById('pdf-machine').innerText = b.machine_title || '-';
+  document.getElementById('pdf-plate').innerText = b.vehicle_plate || 'Belirtilmedi';
+  document.getElementById('pdf-operator').innerText = b.operator_name || 'Belirtilmedi';
+  document.getElementById('pdf-start').innerText = b.start_meter ?? '-';
+  document.getElementById('pdf-start-gps').innerText = b.start_gps ? `(GPS: ${b.start_gps})` : '';
+  document.getElementById('pdf-end').innerText = b.end_meter ?? '-';
+  document.getElementById('pdf-end-gps').innerText = b.end_gps ? `(GPS: ${b.end_gps})` : '';
+  document.getElementById('pdf-hours').innerText = b.billed_hours ?? 0;
+  document.getElementById('pdf-rate').innerText = Number(b.hourly_rate || 0).toLocaleString('tr-TR');
+  document.getElementById('pdf-work-subtotal').innerText = workSub.toLocaleString('tr-TR');
 
-      document.getElementById('pdf-subtotal').innerText = fin.subtotal.toLocaleString('tr-TR');
-      document.getElementById('pdf-vat').innerText = fin.vat.toLocaleString('tr-TR');
-      document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
-      document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
+  const tRow = document.getElementById('pdf-transport-row');
+  if (tFee > 0) {
+    tRow.style.display = '';
+    document.getElementById('pdf-transport-fee').innerText = tFee.toLocaleString('tr-TR');
+  } else {
+    tRow.style.display = 'none';
+  }
 
-      // Horometre Gösterge Fotoğraf Kanıtlarını Fişe Yerleştir
-      const photosSec = document.getElementById('pdf-photos-section');
-      const startBox = document.getElementById('pdf-start-photo-box');
-      const endBox = document.getElementById('pdf-end-photo-box');
-      const startImg = document.getElementById('pdf-start-photo-img');
-      const endImg = document.getElementById('pdf-end-photo-img');
+  document.getElementById('pdf-subtotal').innerText = fin.subtotal.toLocaleString('tr-TR');
+  document.getElementById('pdf-vat').innerText = fin.vat.toLocaleString('tr-TR');
+  document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
+  document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
 
-      const hasStartPhoto = Boolean(b.start_photo_url);
-      const hasEndPhoto = Boolean(b.end_photo_url);
+  const photosSec = document.getElementById('pdf-photos-section');
+  const startBox = document.getElementById('pdf-start-photo-box');
+  const endBox = document.getElementById('pdf-end-photo-box');
+  const startImg = document.getElementById('pdf-start-photo-img');
+  const endImg = document.getElementById('pdf-end-photo-img');
 
-      if (hasStartPhoto || hasEndPhoto) {
-        photosSec.style.display = 'block';
-        if (hasStartPhoto) {
-          startBox.style.display = 'block';
-          document.getElementById('pdf-photo-start-val').innerText = b.start_meter ?? '-';
-          startImg.src = b.start_photo_url;
-        } else {
-          startBox.style.display = 'none';
-        }
-        if (hasEndPhoto) {
-          endBox.style.display = 'block';
-          document.getElementById('pdf-photo-end-val').innerText = b.end_meter ?? '-';
-          endImg.src = b.end_photo_url;
-        } else {
-          endBox.style.display = 'none';
-        }
-      } else {
-        photosSec.style.display = 'none';
-      }
+  const hasStartPhoto = Boolean(b.start_photo_url);
+  const hasEndPhoto = Boolean(b.end_photo_url);
 
+  document.getElementById('modal-receipt').classList.remove('hidden');
+  lucide.createIcons();
+
+  if (hasStartPhoto || hasEndPhoto) {
+    photosSec.style.display = 'block';
+    if (hasStartPhoto) {
+      startBox.style.display = 'block';
+      document.getElementById('pdf-photo-start-val').innerText = b.start_meter ?? '-';
+      startImg.removeAttribute('crossorigin');
+      startImg.src = await imageUrlToBase64(b.start_photo_url);
+    } else {
+      startBox.style.display = 'none';
+    }
+    if (hasEndPhoto) {
+      endBox.style.display = 'block';
+      document.getElementById('pdf-photo-end-val').innerText = b.end_meter ?? '-';
+      endImg.removeAttribute('crossorigin');
+      endImg.src = await imageUrlToBase64(b.end_photo_url);
+    } else {
+      endBox.style.display = 'none';
+    }
+  } else {
+    photosSec.style.display = 'none';
+  }
+}
       document.getElementById('modal-receipt').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -2691,15 +2711,20 @@
       btn.innerText = "Kaydediliyor...";
 
       let photoUrl = null;
-      if (file) {
-        const fileName = `meter_${activeMeterContext.mode}_${Date.now()}_${file.name}`;
-        const { error: upErr } = await db.storage.from('meter-photos').upload(fileName, file);
-        if (!upErr) {
-          const { data: urlData } = db.storage.from('meter-photos').getPublicUrl(fileName);
-          photoUrl = urlData.publicUrl;
-        }
-      }
-
+  if (file) {
+    const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '');
+    const fileName = `meter_${activeMeterContext.mode}_${Date.now()}.${ext}`;
+    const { error: upErr } = await db.storage.from('meter-photos').upload(fileName, file, {
+      contentType: file.type || 'image/jpeg',
+      upsert: true
+    });
+    if (upErr) {
+      alert("Fotoğraf yükleme hatası: " + upErr.message);
+    } else {
+      const { data: urlData } = db.storage.from('meter-photos').getPublicUrl(fileName);
+      photoUrl = urlData.publicUrl;
+    }
+  }
       const recordedGps = activeMeterContext.gps || "Konum İzni Yok";
 
       if (activeMeterContext.mode === 'start') {
