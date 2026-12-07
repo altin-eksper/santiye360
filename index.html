@@ -47,6 +47,9 @@
         </div>
         <h1 class="text-2xl font-black tracking-tight text-white">ŞANTİYE<span class="text-amber-500">360</span></h1>
         <p class="text-xs text-slate-400">81 İl & Tüm İlçelerde GPS Doğrulamalı B2B Kiralama Ağı</p>
+        <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">
+          🚀 Lansman Dönemine Özel %0 Komisyon (Ücretsiz Kullanım)
+        </div>
       </div>
 
       <!-- Giriş Yap / Yeni Kayıt Sekmeleri -->
@@ -77,8 +80,6 @@
           <span>Hesaba Giriş Yap</span>
           <i data-lucide="log-in" class="w-4 h-4"></i>
         </button>
-
-     
       </form>
 
       <!-- FORM B: YENİ KAYIT -->
@@ -162,6 +163,7 @@
           <div>
             <span class="font-extrabold text-base tracking-tight text-white">ŞANTİYE<span class="text-amber-500">360</span></span>
             <span id="header-role-badge" class="ml-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30">Müteahhit</span>
+            <span class="hidden md:inline-block ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Lansman Özel: %0 Komisyon</span>
           </div>
         </div>
 
@@ -187,7 +189,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-xl font-extrabold text-white">Türkiye Geneli İş Makinesi Arama Motoru</h2>
-              <p class="text-xs text-slate-400">Tüm fiyatlar KDV hariç saatlik birim ücretlerdir; hakedişte %20 KDV otomatik hesaplanır.</p>
+              <p class="text-xs text-slate-400">Tüm fiyatlar KDV hariç saatlik birim ücretlerdir; hakedişte %20 KDV otomatik hesaplanır. Lansman döneminde platform komisyonu %0'dır.</p>
             </div>
             <button onclick="loadAllData()" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Listeyi Yenile
@@ -262,7 +264,7 @@
             <div id="sup-stat-active" class="text-2xl font-black text-amber-400 font-mono mt-1">0</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Onaylanan Net Hakediş (%90 Matrah)</span>
+            <span class="text-xs text-slate-400">Onaylanan Toplam Hakediş (%0 Komisyon)</span>
             <div id="sup-stat-earnings" class="text-2xl font-black text-emerald-400 font-mono mt-1">0 ₺</div>
           </div>
         </div>
@@ -270,9 +272,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 h-fit">
-            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-2.5 flex items-center gap-2">
-              <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i> Filoya Makine Ekle
-            </h3>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i> Filoya Makine Ekle
+              </h3>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">Ücretsiz</span>
+            </div>
             <form id="supplier-add-form" onsubmit="handleSupplierAddMachine(event)" class="space-y-3 text-xs">
               <div>
                 <label class="block text-slate-400 mb-1">Makine Marka / Model *</label>
@@ -366,7 +371,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold text-white">Platform Yönetici Kokpiti (Canlı Veri)</h2>
-            <p class="text-xs text-slate-400">Tüm Türkiye şantiye kiralamaları, %20 KDV dökümü ve net komisyon kazancınız.</p>
+            <p class="text-xs text-slate-400">Tüm Türkiye şantiye kiralamaları, %20 KDV dökümü ve lansman dönemi (%0 komisyon) takibi.</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="uptime-status-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-mono">
@@ -388,7 +393,7 @@
             <div id="adm-total-volume" class="text-2xl font-black text-amber-400 font-mono mt-1">0 ₺</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs text-slate-400">Net Komisyon (%10 + KDV)</span>
+            <span class="text-xs text-slate-400">Lansman Komisyon (%0)</span>
             <div id="adm-total-commission" class="text-2xl font-black text-emerald-400 font-mono mt-1">0 ₺</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
@@ -408,7 +413,7 @@
                   <th class="p-3.5">Sayaç & Canlı GPS</th>
                   <th class="p-3.5">Matrah + %20 KDV</th>
                   <th class="p-3.5">Genel Toplam</th>
-                  <th class="p-3.5">Komisyon (%10)</th>
+                  <th class="p-3.5">Komisyon (%0)</th>
                   <th class="p-3.5">Durum & Sohbet</th>
                 </tr>
               </thead>
@@ -594,7 +599,7 @@
         </tr>
       </table>
       <div style="font-size: 11px; color: #444; margin-bottom: 24px;">
-        * Platform Hizmet Bedeli (%10 + KDV): <span id="pdf-comm">-</span> ₺ | Tedarikçi Net Hakediş Ödemesi: <span id="pdf-payout">-</span> ₺
+        * Lansman Dönemi Kampanyası: Platform Hizmet Bedeli %0 (Ücretsiz) | Tedarikçi Toplam Hakediş Tutarı (KDV Dahil): <span id="pdf-payout">-</span> ₺
       </div>
       <div style="display: flex; justify-content: space-between; margin-top: 36px; font-size: 13px;">
         <div style="text-align: center; width: 200px; border-top: 1px solid #000; padding-top: 8px;">Tedarikçi / Operatör Kaşe & İmza</div>
@@ -639,22 +644,24 @@
     }
     // Uygulama açıkken her 10 dakikada bir otomatik ping at
     setInterval(keepDatabaseAlive, 10 * 60 * 1000);
-async function hashPasswordSHA256(plainText) {
+
+    async function hashPasswordSHA256(plainText) {
       const encoder = new TextEncoder();
       const data = encoder.encode(plainText);
       const hashBuffer = await crypto.subtle.digest('SHA-256', data);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
+
     // =========================================================================
-    // KDV & MALİ HESAPLAMA YARDIMCISI (%20 KDV)
+    // KDV & MALİ HESAPLAMA YARDIMCISI (%20 KDV, LANSMAN DÖNEMİ %0 KOMİSYON)
     // =========================================================================
     function calcFinancials(subtotalRaw) {
       const subtotal = Number(subtotalRaw || 0);
       const vat = parseFloat((subtotal * 0.20).toFixed(2));
       const grandTotal = parseFloat((subtotal + vat).toFixed(2));
-      const commBase = parseFloat((subtotal * 0.10).toFixed(2));
-      const payoutBase = parseFloat((subtotal - commBase).toFixed(2));
+      const commBase = 0;
+      const payoutBase = subtotal;
       return { subtotal, vat, grandTotal, commBase, payoutBase };
     }
 
@@ -683,8 +690,6 @@ async function hashPasswordSHA256(plainText) {
           : "p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-center";
       });
     }
-
-    
 
     async function handleAccountRegister(e) {
       e.preventDefault();
@@ -764,6 +769,7 @@ async function hashPasswordSHA256(plainText) {
 
       startUserSession(data[0]);
     }
+
     function startUserSession(userRecord) {
       currentUser = {
         id: userRecord.id,
@@ -965,10 +971,10 @@ async function hashPasswordSHA256(plainText) {
     }
 
     function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
 
     // =========================================================================
     // KVKK & KİRALAMA ÇERÇEVE SÖZLEŞMESİ MODALI
@@ -988,9 +994,9 @@ async function hashPasswordSHA256(plainText) {
         titleEl.innerText = "İş Makinesi Kiralama & GPS Puantaj Sözleşmesi";
         bodyEl.innerHTML = `
           <p><strong>1. Taraflar ve Konu:</strong> İşbu çerçeve sözleşme, Şantiye360 platformu üzerinden makine talep eden Müteahhit ile makine sağlayan Tedarikçi arasındaki çalışma ve faturalandırma esaslarını düzenler.</p>
-          <p><strong>2. KDV ve Faturalandırma:</strong> Sistemde ilan edilen saatlik birim fiyatlara %20 KDV eklenerek resmi puantaj mutabakatı oluşturulur.</p>
+          <p><strong>2. KDV ve Faturalandırma:</strong> Sistemde ilan edilen saatlik birim fiyatlara %20 KDV eklenerek resmi puantaj mutabakatı oluşturulur. Kiralama faturası doğrudan makine tedarikçisi tarafından müteahhit firmaya kesilir.</p>
           <p><strong>3. Horometre ve GPS Kanıtı:</strong> Operatör, şantiyeye varışta ve iş bitiminde makine göstergesinin fotoğrafını canlı uydu (GPS) konumu ile sisteme yükler.</p>
-          <p><strong>4. Platform Komisyonu:</strong> Gerçekleşen ve onaylanan KDV hariç hakediş tutarı üzerinden %10 platform hizmet bedeli uygulanır.</p>
+          <p><strong>4. Lansman Dönemi Hizmet Bedeli (%0 Komisyon):</strong> Platformumuzun açılış ve saha yaygınlaştırma sürecinde müteahhit ve makine tedarikçilerinden herhangi bir komisyon veya hizmet bedeli tahsil edilmemektedir.</p>
         `;
       }
       document.getElementById('modal-legal').classList.remove('hidden');
@@ -1468,8 +1474,7 @@ async function hashPasswordSHA256(plainText) {
       document.getElementById('pdf-subtotal').innerText = fin.subtotal.toLocaleString('tr-TR');
       document.getElementById('pdf-vat').innerText = fin.vat.toLocaleString('tr-TR');
       document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
-      document.getElementById('pdf-comm').innerText = (fin.commBase * 1.20).toLocaleString('tr-TR');
-      document.getElementById('pdf-payout').innerText = (fin.payoutBase * 1.20).toLocaleString('tr-TR');
+      document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
       window.print();
     }
 
@@ -1608,7 +1613,7 @@ async function hashPasswordSHA256(plainText) {
 
       const totalNet = allBookings
         .filter(b => b.status === 'approved')
-        .reduce((sum, b) => sum + Number(b.supplier_payout || 0), 0);
+        .reduce((sum, b) => sum + Number(b.total_amount || 0), 0);
       document.getElementById('sup-stat-earnings').innerText = totalNet.toLocaleString('tr-TR') + " ₺";
 
       const container = document.getElementById('supplier-bookings-list');
@@ -1658,7 +1663,7 @@ async function hashPasswordSHA256(plainText) {
           const fin = calcFinancials(b.total_amount);
           actionArea = `
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Net Hakediş: ${fin.payoutBase.toLocaleString('tr-TR')} ₺ + KDV</span>
+              <span class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Hakediş (%0 Komisyon): ${fin.subtotal.toLocaleString('tr-TR')} ₺ + KDV</span>
               ${chatBtn}
             </div>`;
         }
@@ -1768,8 +1773,8 @@ async function hashPasswordSHA256(plainText) {
         const worked = parseFloat((meterVal - activeMeterContext.startMeter).toFixed(2));
         const billed = Math.max(worked, activeMeterContext.minHours);
         const total = billed * activeMeterContext.rate;
-        const commission = total * 0.10;
-        const payout = total - commission;
+        const commission = 0;
+        const payout = total;
         const fin = calcFinancials(total);
 
         await db.from('site_bookings').update({
@@ -1806,11 +1811,10 @@ async function hashPasswordSHA256(plainText) {
 
       const approvedList = allBookings.filter(b => b.status === 'approved');
       const totalVolumeWithVat = approvedList.reduce((sum, b) => sum + calcFinancials(b.total_amount).grandTotal, 0);
-      const totalCommissionWithVat = approvedList.reduce((sum, b) => sum + (Number(b.platform_commission || 0) * 1.20), 0);
       const disputedCount = allBookings.filter(b => b.status === 'disputed').length;
 
       document.getElementById('adm-total-volume').innerText = totalVolumeWithVat.toLocaleString('tr-TR') + " ₺";
-      document.getElementById('adm-total-commission').innerText = totalCommissionWithVat.toLocaleString('tr-TR') + " ₺";
+      document.getElementById('adm-total-commission').innerText = "0 ₺ (Lansman)";
       document.getElementById('adm-disputed-count').innerText = disputedCount;
 
       const tbody = document.getElementById('admin-table-body');
@@ -1832,7 +1836,7 @@ async function hashPasswordSHA256(plainText) {
               ${b.total_amount ? `${fin.subtotal.toLocaleString('tr-TR')} ₺<br><span class="text-[10px] text-slate-500">+ ${fin.vat.toLocaleString('tr-TR')} ₺ KDV</span>` : '-'}
             </td>
             <td class="p-3.5 font-mono text-amber-400 font-bold">${b.total_amount ? fin.grandTotal.toLocaleString('tr-TR') + ' ₺' : '-'}</td>
-            <td class="p-3.5 font-mono text-emerald-400 font-bold">${b.platform_commission ? (Number(b.platform_commission) * 1.20).toLocaleString('tr-TR') + ' ₺' : '-'}</td>
+            <td class="p-3.5 font-mono text-emerald-400 font-bold">0 ₺ (%0)</td>
             <td class="p-3.5 space-y-1.5">
               <div><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 uppercase text-[10px]">${b.status}</span></div>
               <button onclick="openChatModal('${b.id}')" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold hover:bg-amber-500/30">
@@ -1843,15 +1847,13 @@ async function hashPasswordSHA256(plainText) {
         `;
       });
     }
+
     // Mobil Uygulama (PWA) Service Worker Kaydı
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
       });
     }
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
