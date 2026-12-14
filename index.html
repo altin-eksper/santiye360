@@ -6,7 +6,6 @@
   <title>Şantiye360 | Türkiye Geneli İş Makinesi Kiralama & GPS Puantaj Platformu</title>
   <meta name="description" content="Antalya ve 81 ilde saatlik ve günlük kiralık vinç, Manitou, beko loder, ekskavatör ve forklift platformu. Canlı GPS ve sayaç doğrulamalı resmi puantaj sistemi.">
   <meta name="keywords" content="kiralık vinç, kiralık manitou, antalya iş makinesi kiralama, döşemealtı vinç, kepez kepçe kiralama, şantiye puantaj">
-  <!-- Mobil Uygulama (PWA) Meta & Manifest Etiketleri -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#f59e0b">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -63,12 +62,9 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
 
-  <!-- ===================================================================== -->
-  <!-- 1. KALICI ÜYELİK & ŞİFRELİ GİRİŞ EKRANI                              -->
-  <!-- ===================================================================== -->
+  <!-- 1. KALICI ÜYELİK & ŞİFRELİ GİRİŞ EKRANI -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
     <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl space-y-5">
-      
       <div class="text-center space-y-1.5">
         <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/20">
           <i data-lucide="hard-hat" class="w-7 h-7"></i>
@@ -80,7 +76,6 @@
         </div>
       </div>
 
-      <!-- Giriş Yap / Yeni Kayıt Sekmeleri -->
       <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-bold">
         <button type="button" onclick="switchAuthTab('login')" id="tab-auth-login" class="py-2 rounded-lg bg-amber-500 text-slate-950 transition">
           Giriş Yap
@@ -90,7 +85,6 @@
         </button>
       </div>
 
-      <!-- FORM A: GİRİŞ YAP -->
       <form id="form-login" onsubmit="handleAccountLogin(event)" class="space-y-4 text-xs">
         <div>
           <label class="block text-slate-400 mb-1 font-medium">Kurumsal E-Posta *</label>
@@ -115,7 +109,6 @@
         </button>
       </form>
 
-      <!-- FORM B: YENİ KAYIT -->
       <form id="form-register" onsubmit="handleAccountRegister(event)" class="hidden space-y-3 text-xs">
         <div>
           <label class="block text-slate-400 mb-1 font-medium">Hesap Türü Seçin *</label>
@@ -178,15 +171,11 @@
           <i data-lucide="user-plus" class="w-4 h-4"></i>
         </button>
       </form>
-
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. ANA UYGULAMA ÇERÇEVESİ                                             -->
-  <!-- ===================================================================== -->
+  <!-- 2. ANA UYGULAMA ÇERÇEVESİ -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
-    
     <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 no-print">
       <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
@@ -222,7 +211,6 @@
       </div>
     </header>
 
-    <!-- Anlık Bildirim Toast Bandı -->
     <div id="live-toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 border-2 border-amber-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 no-print">
       <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
         <i data-lucide="bell-ring" class="w-4 h-4"></i>
@@ -237,10 +225,7 @@
     </div>
 
     <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full no-print">
-
-      <!-- PANEL A: MÜTEAHHİT EKRANI -->
       <div id="panel-contractor" class="hidden space-y-8">
-        
         <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -309,12 +294,9 @@
           </div>
           <div id="contractor-bookings-list" class="space-y-4"></div>
         </div>
-
       </div>
 
-      <!-- PANEL B: TEDARİKÇİ EKRANI -->
       <div id="panel-supplier" class="hidden space-y-8">
-        
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
             <span class="text-xs text-slate-400">Filomdaki Makine Sayısı</span>
@@ -331,7 +313,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
           <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 h-fit">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -360,7 +341,7 @@
                   <option value="lowbed">Lowbed Nakliye</option>
                 </select>
               </div>
-              
+
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-slate-400 mb-1">Bulunduğu İl *</label>
@@ -395,7 +376,6 @@
                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
               </div>
 
-              <!-- Nakliye / Lowbed Durumu ve Sabit Sevk Ücreti -->
               <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between">
                   <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
@@ -430,7 +410,6 @@
           </div>
 
           <div class="lg:col-span-8 space-y-6">
-            
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
               <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                 <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -449,13 +428,10 @@
               </div>
               <div id="supplier-fleet-list" class="space-y-3"></div>
             </div>
-
           </div>
-
         </div>
       </div>
 
-      <!-- PANEL C: YÖNETİCİ KOKPİTİ -->
       <div id="panel-admin" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -491,7 +467,6 @@
           </div>
         </div>
 
-        <!-- Kayıtlı Firmalar & Doğrulanmış Rozet Yönetimi -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
           <div class="p-4 border-b border-slate-800 flex items-center justify-between">
             <span class="font-bold text-sm text-white flex items-center gap-2">
@@ -535,7 +510,6 @@
           </div>
         </div>
       </div>
-
     </main>
   </div>
 
@@ -645,7 +619,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: REZERVASYON TALEBİ (TARİH, SAAT & SAATLİK/GÜNLÜK SEÇİMLİ) -->
+  <!-- MODAL 1: REZERVASYON TALEBİ -->
   <div id="modal-book" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -696,7 +670,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1B: TEDARİKÇİ İŞ KABULÜ — ARAÇ PLAKASI & OPERATÖR ATAMA -->
+  <!-- MODAL 1B: TEDARİKÇİ İŞ KABULÜ -->
   <div id="modal-assign" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -708,7 +682,7 @@
       </div>
 
       <p class="text-slate-400 leading-relaxed">
-        Şantiyeye gidecek aracın <strong class="text-slate-200">plakasını</strong> ve aracı kullanacak <strong class="text-slate-200">operatörün adını</strong> girin. Bu bilgiler müteahhit paneline ve resmi puantaj fişine işlenecektir.
+        Şantiyeye gidecek aracın <strong class="text-slate-200">plakasını</strong> ve aracı kullanacak <strong class="text-slate-200">operatörün adını</strong> girin.
       </p>
 
       <form onsubmit="submitSupplierAcceptWithDetails(event)" class="space-y-3">
@@ -794,7 +768,6 @@
   <!-- MODAL 4: UYGULAMA İÇİ CANLI İŞ EMRİ SOHBETİ -->
   <div id="modal-chat" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-5 shadow-2xl flex flex-col max-h-[85vh]">
-      
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
           <h3 id="chat-modal-title" class="text-sm font-bold text-white flex items-center gap-2">
@@ -825,17 +798,12 @@
           <i data-lucide="send" class="w-3.5 h-3.5"></i>
         </button>
       </form>
-
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 5: MOBİL & MASAÜSTÜ UYUMLU RESMİ PUANTAJ & HAKEDİŞ FİŞİ         -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 5: RESMİ PUANTAJ & HAKEDİŞ FİŞİ -->
   <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div id="receipt-modal-card" class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
-      
-      <!-- Üst Aksiyon Barı (Yazdırırken Gizlenir) -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 no-print">
         <div class="flex items-center gap-2">
           <i data-lucide="file-check-2" class="w-5 h-5 text-amber-400"></i>
@@ -856,7 +824,6 @@
         </div>
       </div>
 
-      <!-- Yazdırılabilir Beyaz Belge Alanı -->
       <div id="printable-receipt" class="bg-white text-black rounded-2xl overflow-x-auto">
         <div style="border: 2px solid #000; padding: 20px; font-family: sans-serif; color: #000; min-width: 300px;">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 14px;">
@@ -875,7 +842,7 @@
             <strong>Planlanan Başlangıç:</strong> <span id="pdf-schedule">-</span><br>
             <strong>Hizmet Veren (Tedarikçi):</strong> <span id="pdf-supplier">-</span><br>
             <strong>İş Makinesi:</strong> <span id="pdf-machine">-</span><br>
-            <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span>  |  <strong>Operatör:</strong> <span id="pdf-operator">-</span>
+            <strong>Araç Plakası / Seri No:</strong> <span id="pdf-plate">-</span> &nbsp;|&nbsp; <strong>Operatör:</strong> <span id="pdf-operator">-</span>
           </div>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px;">
             <tr style="background: #f0f0f0;">
@@ -912,7 +879,6 @@
             </tr>
           </table>
 
-          <!-- HOROMETRE GÖSTERGE FOTOĞRAF KANITLARI -->
           <div id="pdf-photos-section" style="display: none; margin-bottom: 14px; border: 1px solid #000; padding: 10px; background: #fafafa;">
             <div style="font-size: 11px; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 4px;">
               Horometre Gösterge Paneli Fotoğraf Kanıtları
@@ -920,11 +886,11 @@
             <div style="display: flex; gap: 12px; justify-content: space-between;">
               <div id="pdf-start-photo-box" style="display: none; width: 48%; text-align: center;">
                 <div style="font-size: 10px; font-weight: bold; margin-bottom: 4px;">1. İş Başı Sayacı (<span id="pdf-photo-start-val">-</span> h)</div>
-                <img id="pdf-start-photo-img" crossorigin="anonymous" src="" alt="Sabah Sayaç Fotoğrafı" style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #888; border-radius: 4px;">
+                <img id="pdf-start-photo-img" src="" alt="Sabah Sayaç Fotoğrafı" style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #888; border-radius: 4px;">
               </div>
               <div id="pdf-end-photo-box" style="display: none; width: 48%; text-align: center;">
                 <div style="font-size: 10px; font-weight: bold; margin-bottom: 4px;">2. İş Bitimi Sayacı (<span id="pdf-photo-end-val">-</span> h)</div>
-                <img id="pdf-end-photo-img" crossorigin="anonymous" src="" alt="Akşam Sayaç Fotoğrafı" style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #888; border-radius: 4px;">
+                <img id="pdf-end-photo-img" src="" alt="Akşam Sayaç Fotoğrafı" style="width: 100%; height: 150px; object-fit: cover; border: 1px solid #888; border-radius: 4px;">
               </div>
             </div>
           </div>
@@ -938,7 +904,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 
@@ -968,7 +933,6 @@
     let lastKnownBookingSignature = null;
     let lastKnownMsgTotal = null;
 
-    // Kategori Bazlı Varsayılan Görseller
     const CATEGORY_DEFAULT_IMAGES = {
       manitou: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=600&q=80",
       crane: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
@@ -982,9 +946,6 @@
       lowbed: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=600&q=80"
     };
 
-    // =========================================================================
-    // SESLİ & GÖRSEL ANLIK BİLDİRİM MOTORU
-    // =========================================================================
     function playNotificationBeep() {
       const prefs = JSON.parse(localStorage.getItem('santiye360_prefs') || '{"gps":true,"sound":true}');
       if (prefs.sound === false) return;
@@ -1040,9 +1001,6 @@
       }
     }
 
-    // =========================================================================
-    // SUPABASE OTOMATİK CANLI TUTMA & 30 SANİYELİK CANLI TAKİP
-    // =========================================================================
     async function keepDatabaseAlive() {
       try {
         await db.from('site_machineries').select('id').limit(1);
@@ -1067,9 +1025,6 @@
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    // =========================================================================
-    // KDV & MALİ HESAPLAMA YARDIMCISI (%20 KDV, LANSMAN DÖNEMİ %0 KOMİSYON)
-    // =========================================================================
     function calcFinancials(subtotalRaw) {
       const subtotal = Number(subtotalRaw || 0);
       const vat = parseFloat((subtotal * 0.20).toFixed(2));
@@ -1079,9 +1034,6 @@
       return { subtotal, vat, grandTotal, commBase, payoutBase };
     }
 
-    // =========================================================================
-    // KALICI ÜYELİK, ŞİFRELİ GİRİŞ & ŞİFRE YENİLEME SİSTEMİ
-    // =========================================================================
     function switchAuthTab(tab) {
       const isLogin = (tab === 'login');
       document.getElementById('form-login').classList.toggle('hidden', !isLogin);
@@ -1269,9 +1221,6 @@
       document.getElementById('auth-screen').classList.remove('hidden');
     }
 
-    // =========================================================================
-    // AYARLAR MODALI FONKSİYONLARI
-    // =========================================================================
     function openSettingsModal() {
       if (!currentUser) return;
       document.getElementById('set-company').value = currentUser.name || '';
@@ -1338,7 +1287,6 @@
       closeSettingsModal();
     }
 
-    // Sayfa yenilendiğinde oturumu hatırla
     window.addEventListener('DOMContentLoaded', () => {
       initCityDropdowns();
       keepDatabaseAlive();
@@ -1360,9 +1308,6 @@
       }
     });
 
-    // =========================================================================
-    // TELEFON MASKELEME, DOĞRULANMIŞ FİRMA ROZETİ & WHATSAPP TETİKLEYİCİ
-    // =========================================================================
     function isCompanyVerified(name, phone) {
       if (name && verifiedCompanyNames.has(name.trim().toLowerCase())) return true;
       if (phone) {
@@ -1420,9 +1365,6 @@
       `;
     }
 
-    // =========================================================================
-    // İŞ EMRİ İPTAL MEKANİZMASI (PENDING / ACCEPTED AŞAMASINDA)
-    // =========================================================================
     async function cancelBookingOrder(bookingId) {
       const reason = prompt("İptal gerekçesini yazınız (İş saatine 2 saatten az kaldıysa kuru çıkış / sevk bedeli doğabilir):");
       if (!reason || !reason.trim()) return;
@@ -1450,9 +1392,6 @@
       loadAllData(false);
     }
 
-    // =========================================================================
-    // UYGULAMA İÇİ GERÇEK ZAMANLI SOHBET SİSTEMİ
-    // =========================================================================
     async function openChatModal(bookingId) {
       const booking = allBookings.find(b => b.id === bookingId);
       if (!booking) return;
@@ -1566,9 +1505,6 @@
       return div.innerHTML;
     }
 
-    // =========================================================================
-    // KVKK & KİRALAMA ÇERÇEVE SÖZLEŞMESİ MODALI
-    // =========================================================================
     function openLegalModal(type) {
       const titleEl = document.getElementById('legal-modal-title');
       const bodyEl = document.getElementById('legal-modal-body');
@@ -1603,9 +1539,6 @@
       closeLegalModal();
     }
 
-    // =========================================================================
-    // CANLI GPS UYDU KONUM YAKALAMA (KADEMELİ YEDEKLİ)
-    // =========================================================================
     function captureLiveGPS() {
       const dot = document.getElementById('gps-pulse-dot');
       const title = document.getElementById('gps-status-title');
@@ -1680,9 +1613,6 @@
       `;
     }
 
-    // =========================================================================
-    // 81 İL VE 973 İLÇE YEREL BAŞLATMA MOTORU
-    // =========================================================================
     function initCityDropdowns() {
       if (typeof TURKEY_CITIES_DATA === 'undefined') return;
 
@@ -1747,9 +1677,6 @@
       if (box) box.classList.toggle('hidden', isIncluded);
     }
 
-    // =========================================================================
-    // CANLI VERİ ÇEKME & ROL BAZLI FİLTRELEME
-    // =========================================================================
     function isMachineAvailable(m) {
       if (typeof m.is_available === 'boolean') return m.is_available;
       if (typeof localAvailabilityMap[m.id] === 'boolean') return localAvailabilityMap[m.id];
@@ -1760,17 +1687,17 @@
       if (!currentUser) return;
 
       if (currentUser.id) {
-    const { data: validUser, error: userErr } = await db
-      .from('site_users')
-      .select('id')
-      .eq('id', currentUser.id)
-      .maybeSingle();
+        const { data: validUser, error: userErr } = await db
+          .from('site_users')
+          .select('id')
+          .eq('id', currentUser.id)
+          .maybeSingle();
 
-    if (!userErr && !validUser) {
-      logout();
-      return;
-    }
-  }
+        if (!userErr && !validUser) {
+          logout();
+          return;
+        }
+      }
 
       const { data: usersData } = await db.from('site_users').select('id, email, role, company_name, phone, tax_info, is_verified').order('created_at', { ascending: false });
       allUsersList = usersData || [];
@@ -1829,9 +1756,6 @@
       lucide.createIcons();
     }
 
-    // =========================================================================
-    // MÜTEAHHİT FONKSİYONLARI
-    // =========================================================================
     function renderMarketplace() {
       const cat = document.getElementById('filter-cat').value;
       const city = document.getElementById('filter-city').value;
@@ -1869,7 +1793,7 @@
           : `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase">Şantiyede / Kirada</span>`;
 
         const actionBtn = available
-          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "'")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
+          ? `<button onclick='openBookModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Şantiyeye Çağır</button>`
           : `<button disabled class="bg-slate-800 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl cursor-not-allowed">Şu An Meşgul</button>`;
 
         grid.innerHTML += `
@@ -2162,10 +2086,23 @@
       loadAllData(false);
     }
 
-    // =========================================================================
-    // MOBİL & MASAÜSTÜ PUANTAJ FİŞİ ÖNİZLEME (HOROMETRE FOTOĞRAF KANITLI)
-    // =========================================================================
-    function openReceiptById(bookingId) {
+    async function imageUrlToBase64(url) {
+      if (!url) return '';
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        const blob = await res.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result || url);
+          reader.onerror = () => resolve(url);
+          reader.readAsDataURL(blob);
+        });
+      } catch (e) {
+        return url;
+      }
+    }
+
+    async function openReceiptById(bookingId) {
       const b = allBookings.find(item => item.id === bookingId);
       if (!b) return alert("Puantaj kaydı bulunamadı.");
       activeReceiptBooking = b;
@@ -2207,7 +2144,6 @@
       document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
       document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
 
-      // Horometre Gösterge Fotoğraf Kanıtlarını Fişe Yerleştir
       const photosSec = document.getElementById('pdf-photos-section');
       const startBox = document.getElementById('pdf-start-photo-box');
       const endBox = document.getElementById('pdf-end-photo-box');
@@ -2217,28 +2153,28 @@
       const hasStartPhoto = Boolean(b.start_photo_url);
       const hasEndPhoto = Boolean(b.end_photo_url);
 
+      document.getElementById('modal-receipt').classList.remove('hidden');
+      lucide.createIcons();
+
       if (hasStartPhoto || hasEndPhoto) {
         photosSec.style.display = 'block';
         if (hasStartPhoto) {
           startBox.style.display = 'block';
           document.getElementById('pdf-photo-start-val').innerText = b.start_meter ?? '-';
-          startImg.src = b.start_photo_url;
+          startImg.src = await imageUrlToBase64(b.start_photo_url);
         } else {
           startBox.style.display = 'none';
         }
         if (hasEndPhoto) {
           endBox.style.display = 'block';
           document.getElementById('pdf-photo-end-val').innerText = b.end_meter ?? '-';
-          endImg.src = b.end_photo_url;
+          endImg.src = await imageUrlToBase64(b.end_photo_url);
         } else {
           endBox.style.display = 'none';
         }
       } else {
         photosSec.style.display = 'none';
       }
-
-      document.getElementById('modal-receipt').classList.remove('hidden');
-      lucide.createIcons();
     }
 
     function closeReceiptModal() {
@@ -2265,7 +2201,7 @@
             margin: 10,
             filename: fileName,
             image: { type: 'jpeg', quality: 0.95 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: false, backgroundColor: '#ffffff', scrollY: 0 },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', scrollY: 0 },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
           };
 
@@ -2339,9 +2275,6 @@
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
-    // =========================================================================
-    // TEDARİKÇİ & OPERATÖR FONKSİYONLARI + FİLO YÖNETİMİ
-    // =========================================================================
     function getSupplierMachines() {
       return allMachines.filter(m => m.supplier_name === currentUser.name || m.supplier_phone === currentUser.phone);
     }
@@ -2367,8 +2300,12 @@
       let imageUrl = CATEGORY_DEFAULT_IMAGES[category] || CATEGORY_DEFAULT_IMAGES.manitou;
 
       if (file) {
-        const fileName = `mach_${Date.now()}_${file.name}`;
-        const { error: upErr } = await db.storage.from('meter-photos').upload(fileName, file);
+        const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '');
+        const fileName = `mach_${Date.now()}.${ext}`;
+        const { error: upErr } = await db.storage.from('meter-photos').upload(fileName, file, {
+          contentType: file.type || 'image/jpeg',
+          upsert: true
+        });
         if (!upErr) {
           const { data: urlData } = db.storage.from('meter-photos').getPublicUrl(fileName);
           imageUrl = urlData.publicUrl;
@@ -2692,9 +2629,15 @@
 
       let photoUrl = null;
       if (file) {
-        const fileName = `meter_${activeMeterContext.mode}_${Date.now()}_${file.name}`;
-        const { error: upErr } = await db.storage.from('meter-photos').upload(fileName, file);
-        if (!upErr) {
+        const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '');
+        const fileName = `meter_${activeMeterContext.mode}_${Date.now()}.${ext}`;
+        const { error: upErr } = await db.storage.from('meter-photos').upload(fileName, file, {
+          contentType: file.type || 'image/jpeg',
+          upsert: true
+        });
+        if (upErr) {
+          alert("Fotoğraf yükleme hatası: " + upErr.message);
+        } else {
           const { data: urlData } = db.storage.from('meter-photos').getPublicUrl(fileName);
           photoUrl = urlData.publicUrl;
         }
@@ -2752,9 +2695,6 @@
       loadAllData(false);
     }
 
-    // =========================================================================
-    // YÖNETİCİ KOKPİTİ & DOĞRULANMIŞ FİRMA ONAYI
-    // =========================================================================
     async function toggleUserVerification(userId, nextVerified) {
       const { error } = await db.from('site_users').update({ is_verified: nextVerified }).eq('id', userId);
       if (error) {
@@ -2835,7 +2775,6 @@
       });
     }
 
-    // Mobil Uygulama (PWA) Service Worker Kaydı
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
