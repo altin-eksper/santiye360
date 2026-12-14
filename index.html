@@ -225,6 +225,7 @@
     </div>
 
     <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full no-print">
+      <!-- PANEL A: MÜTEAHHİT EKRANI -->
       <div id="panel-contractor" class="hidden space-y-8">
         <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -296,6 +297,7 @@
         </div>
       </div>
 
+      <!-- PANEL B: TEDARİKÇİ EKRANI -->
       <div id="panel-supplier" class="hidden space-y-8">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
@@ -341,7 +343,7 @@
                   <option value="lowbed">Lowbed Nakliye</option>
                 </select>
               </div>
-
+              
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-slate-400 mb-1">Bulunduğu İl *</label>
@@ -432,6 +434,7 @@
         </div>
       </div>
 
+      <!-- PANEL C: YÖNETİCİ KOKPİTİ -->
       <div id="panel-admin" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -801,7 +804,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: RESMİ PUANTAJ & HAKEDİŞ FİŞİ -->
+  <!-- MODAL 5: RESMİ PUANTAJ & HAKEDİŞ FİŞİ (KONTROL & ONAY/REDDET BARLI) -->
   <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div id="receipt-modal-card" class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 no-print">
@@ -902,6 +905,21 @@
             <div style="text-align: center; width: 45%; border-top: 1px solid #000; padding-top: 6px;">Tedarikçi / Operatör Kaşe & İmza</div>
             <div style="text-align: center; width: 45%; border-top: 1px solid #000; padding-top: 6px;">Müteahhit / Şantiye Şefi Kaşe & İmza</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Fiş Üzerinde Kontrol Sonrası Onayla / Reddet Barı -->
+      <div id="receipt-approval-bar" class="hidden bg-slate-950 border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="text-xs text-slate-300">
+          Sayaç fotoğraflarını, GPS bilgilerini ve KDV dahil tutarı kontrol ediniz.
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-receipt-reject" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 font-bold text-xs transition">
+            İtiraz Et / Reddet
+          </button>
+          <button type="button" id="btn-receipt-approve" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+            Sayacı & Tutarı Onayla
+          </button>
         </div>
       </div>
     </div>
@@ -1686,19 +1704,6 @@
     async function loadAllData(manualTrigger = false) {
       if (!currentUser) return;
 
-      if (currentUser.id) {
-        const { data: validUser, error: userErr } = await db
-          .from('site_users')
-          .select('id')
-          .eq('id', currentUser.id)
-          .maybeSingle();
-
-        if (!userErr && !validUser) {
-          logout();
-          return;
-        }
-      }
-
       const { data: usersData } = await db.from('site_users').select('id, email, role, company_name, phone, tax_info, is_verified').order('created_at', { ascending: false });
       allUsersList = usersData || [];
       verifiedCompanyNames = new Set();
@@ -1949,14 +1954,14 @@
           pending: `<span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-[11px]">Tedarikçi Onayı Bekliyor</span>`,
           accepted: `<span class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 text-[11px]">Kabul Edildi - Şantiyeye Geliyor</span>`,
           started: `<span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[11px]">Şantiyede Çalışıyor (Başlangıç: ${b.start_meter}h)</span>`,
-          completed: `<span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-bold animate-pulse">İş Bitti - GPS & KDV Onayınız Bekleniyor!</span>`,
+          completed: `<span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-bold animate-pulse">İş Bitti - Fişte Onayınız Bekleniyor!</span>`,
           approved: `<span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold">Onaylandı & Faturalandı</span>`,
           disputed: `<span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-400 text-[11px] font-bold">İtiraz Edildi</span>`,
           cancelled: `<span class="px-2.5 py-1 rounded bg-slate-800 text-rose-400 border border-rose-500/30 text-[11px] font-bold">İptal Edildi</span>`
         };
 
-        let startGpsHtml = b.start_gps ? `<div class="mt-1">${formatGpsBadge(b.start_gps)}</div>` : '';
-        let endGpsHtml = b.end_gps ? `<div class="mt-1">${formatGpsBadge(b.end_gps)}</div>` : '';
+        let startGpsHtml = b.start_gps ? `<span class="ml-1">${formatGpsBadge(b.start_gps)}</span>` : '';
+        let endGpsHtml = b.end_gps ? `<span class="ml-1">${formatGpsBadge(b.end_gps)}</span>` : '';
 
         let evidenceHtml = '';
         if (b.status === 'cancelled' && b.cancel_reason) {
@@ -1964,36 +1969,33 @@
         } else if (b.status === 'started') {
           evidenceHtml = `
             <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 mt-3 text-xs flex flex-wrap items-center justify-between gap-2">
-              <div>
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-slate-400">Sabah İş Başı Sayacı: <strong class="text-white font-mono">${b.start_meter} h</strong></span>
                 ${startGpsHtml}
               </div>
-              ${b.start_photo_url ? `<img src="${b.start_photo_url}" class="h-16 w-24 object-cover rounded-lg border border-slate-800">` : ''}
             </div>
           `;
         } else if (b.status === 'completed' || b.status === 'approved') {
           const fin = calcFinancials(b.total_amount);
           const tFee = Number(b.transport_fee || 0);
           evidenceHtml = `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 mt-3 text-xs">
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 mt-3 text-xs flex flex-wrap items-center justify-between gap-3">
               <div class="space-y-1.5">
-                <span class="text-slate-400 block">Sabah Başlangıç: <strong class="text-white font-mono">${b.start_meter} h</strong></span>
-                ${startGpsHtml}
-                ${b.start_photo_url ? `<img src="${b.start_photo_url}" class="h-28 w-full object-cover rounded-lg border border-slate-800 mt-1">` : ''}
-              </div>
-              <div class="space-y-1.5">
-                <span class="text-slate-400 block">Akşam Bitiş: <strong class="text-amber-400 font-mono">${b.end_meter} h</strong></span>
-                ${endGpsHtml}
-                ${b.end_photo_url ? `<img src="${b.end_photo_url}" class="h-28 w-full object-cover rounded-lg border border-slate-800 mt-1">` : ''}
-              </div>
-              <div class="col-span-full bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-slate-400">Sabah Başlangıç: <strong class="text-white font-mono">${b.start_meter} h</strong></span>
+                  ${startGpsHtml}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-slate-400">Akşam Bitiş: <strong class="text-amber-400 font-mono">${b.end_meter} h</strong></span>
+                  ${endGpsHtml}
+                </div>
                 <div class="text-slate-300">
                   Süre: <strong>${b.billed_hours} Saat</strong> ${tFee > 0 ? `• Nakliye: <span class="font-mono">${tFee.toLocaleString('tr-TR')} ₺</span>` : ''} • Matrah: <span class="font-mono">${fin.subtotal.toLocaleString('tr-TR')} ₺</span> + %20 KDV: <span class="font-mono">${fin.vat.toLocaleString('tr-TR')} ₺</span>
                 </div>
-                <div class="text-right">
-                  <span class="text-[10px] text-slate-400 block">KDV DAHİL GENEL TOPLAM</span>
-                  <span class="text-base font-black text-emerald-400 font-mono">${fin.grandTotal.toLocaleString('tr-TR')} ₺</span>
-                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 block">KDV DAHİL GENEL TOPLAM</span>
+                <span class="text-base font-black text-emerald-400 font-mono">${fin.grandTotal.toLocaleString('tr-TR')} ₺</span>
               </div>
             </div>
           `;
@@ -2016,15 +2018,16 @@
         if (b.status === 'completed') {
           actionBtns = `
             <div class="flex flex-wrap items-center gap-2 mt-3">
-              <button onclick="contractorApproveBooking('${b.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs">Sayacı & KDV Tutarı Onayla</button>
-              <button onclick="contractorDisputeBooking('${b.id}')" class="px-4 bg-rose-500/20 text-rose-400 border border-rose-500/30 font-semibold py-2 rounded-xl text-xs">İtiraz Et</button>
+              <button onclick="openReceiptById('${b.id}', true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Sayacı & KDV Tutarı Onayla (Fişi İncele)
+              </button>
               ${chatBtn}
             </div>
           `;
         } else if (b.status === 'approved') {
           actionBtns = `
             <div class="flex flex-wrap items-center gap-2 mt-3">
-              <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+              <button onclick="openReceiptById('${b.id}', false)" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
                 <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
               </button>
               ${chatBtn}
@@ -2069,6 +2072,7 @@
           message_text: `✓ Puantaj ve %20 KDV dahil fatura tutarı (${b.billed_hours} saat / ${fin.grandTotal.toLocaleString('tr-TR')} ₺) tarafımızca onaylanmıştır.`
         }]);
       }
+      closeReceiptModal();
       alert("Sayaç ve KDV dahil hakediş onaylandı!");
       loadAllData(false);
     }
@@ -2083,13 +2087,16 @@
         sender_name: currentUser.name,
         message_text: `⚠️ İTİRAZ KAYDI: ${reason}`
       }]);
+      closeReceiptModal();
       loadAllData(false);
     }
 
     async function imageUrlToBase64(url) {
       if (!url) return '';
+      if (url.startsWith('data:image')) return url;
       try {
-        const res = await fetch(url, { mode: 'cors' });
+        const res = await fetch(url, { mode: 'cors', cache: 'no-store' });
+        if (!res.ok) return url;
         const blob = await res.blob();
         return await new Promise((resolve) => {
           const reader = new FileReader();
@@ -2102,7 +2109,22 @@
       }
     }
 
-    async function openReceiptById(bookingId) {
+    function waitForImageLoad(imgEl) {
+      return new Promise((resolve) => {
+        if (!imgEl || !imgEl.getAttribute('src')) return resolve();
+        if (imgEl.complete && imgEl.naturalWidth > 0) return resolve();
+        const done = () => {
+          imgEl.removeEventListener('load', done);
+          imgEl.removeEventListener('error', done);
+          resolve();
+        };
+        imgEl.addEventListener('load', done);
+        imgEl.addEventListener('error', done);
+        setTimeout(done, 4000);
+      });
+    }
+
+    async function openReceiptById(bookingId, showApprovalActions = false) {
       const b = allBookings.find(item => item.id === bookingId);
       if (!b) return alert("Puantaj kaydı bulunamadı.");
       activeReceiptBooking = b;
@@ -2144,6 +2166,17 @@
       document.getElementById('pdf-grand-total').innerText = fin.grandTotal.toLocaleString('tr-TR');
       document.getElementById('pdf-payout').innerText = fin.grandTotal.toLocaleString('tr-TR');
 
+      const approvalBar = document.getElementById('receipt-approval-bar');
+      const btnApprove = document.getElementById('btn-receipt-approve');
+      const btnReject = document.getElementById('btn-receipt-reject');
+      if (showApprovalActions && currentUser && currentUser.role === 'contractor' && b.status === 'completed') {
+        approvalBar.classList.remove('hidden');
+        btnApprove.onclick = () => contractorApproveBooking(b.id);
+        btnReject.onclick = () => contractorDisputeBooking(b.id);
+      } else {
+        approvalBar.classList.add('hidden');
+      }
+
       const photosSec = document.getElementById('pdf-photos-section');
       const startBox = document.getElementById('pdf-start-photo-box');
       const endBox = document.getElementById('pdf-end-photo-box');
@@ -2162,6 +2195,7 @@
           startBox.style.display = 'block';
           document.getElementById('pdf-photo-start-val').innerText = b.start_meter ?? '-';
           startImg.src = await imageUrlToBase64(b.start_photo_url);
+          await waitForImageLoad(startImg);
         } else {
           startBox.style.display = 'none';
         }
@@ -2169,6 +2203,7 @@
           endBox.style.display = 'block';
           document.getElementById('pdf-photo-end-val').innerText = b.end_meter ?? '-';
           endImg.src = await imageUrlToBase64(b.end_photo_url);
+          await waitForImageLoad(endImg);
         } else {
           endBox.style.display = 'none';
         }
@@ -2179,6 +2214,7 @@
 
     function closeReceiptModal() {
       document.getElementById('modal-receipt').classList.add('hidden');
+      document.getElementById('receipt-approval-bar').classList.add('hidden');
       activeReceiptBooking = null;
     }
 
@@ -2476,7 +2512,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs text-amber-400 font-semibold">Müteahhit Sayaç & KDV Onayı Bekleniyor...</span>
               <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                <button onclick="openReceiptById('${b.id}', false)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5">
                   <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-400"></i> Puantaj Taslağı
                 </button>
                 ${chatBtn}
@@ -2488,7 +2524,7 @@
             <div class="space-y-2.5">
               <div class="text-xs text-emerald-400 font-bold">✓ Onaylandı | Hakediş (%0 Komisyon): ${fin.subtotal.toLocaleString('tr-TR')} ₺ + KDV = ${fin.grandTotal.toLocaleString('tr-TR')} ₺</div>
               <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openReceiptById('${b.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                <button onclick="openReceiptById('${b.id}', false)" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
                   <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Resmi KDV'li Puantaj Fişi / PDF
                 </button>
                 ${chatBtn}
@@ -2635,9 +2671,7 @@
           contentType: file.type || 'image/jpeg',
           upsert: true
         });
-        if (upErr) {
-          alert("Fotoğraf yükleme hatası: " + upErr.message);
-        } else {
+        if (!upErr) {
           const { data: urlData } = db.storage.from('meter-photos').getPublicUrl(fileName);
           photoUrl = urlData.publicUrl;
         }
@@ -2767,7 +2801,7 @@
                 <button onclick="openChatModal('${b.id}')" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold hover:bg-amber-500/30">
                   Sohbet (${msgCount})
                 </button>
-                ${b.total_amount ? `<button onclick="openReceiptById('${b.id}')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold hover:bg-emerald-500/30">Fiş</button>` : ''}
+                ${b.total_amount ? `<button onclick="openReceiptById('${b.id}', false)" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold hover:bg-emerald-500/30">Fiş</button>` : ''}
               </div>
             </td>
           </tr>
